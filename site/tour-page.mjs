@@ -1,0 +1,114 @@
+// Build the public device page from the published models and CAD films.
+import { writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { devices, family } from "./tour.mjs";
+
+const here = (path) => fileURLToPath(new URL(path, import.meta.url));
+const esc = (text) =>
+  String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+const arrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>';
+const play = '<svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.5-.9l12 7a1 1 0 0 1 0 1.8l-12 7A1 1 0 0 1 4 17Z"/></svg>';
+const turn = '<svg width="26" height="18" viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13c5-1 8-2 8-5 0-3-5-5-12-5S2 5 2 8s5 5 11 5m-3-3 3 3-3 3"/></svg>';
+
+const watch = (set, title, label = "Play film") => `<a class="watch" href="${set.film}" aria-label="Play ${title} film">${play}${label}</a>`;
+const film = (set, title) => `<dialog aria-label="${title} film">
+  <form method="dialog"><button aria-label="Close film" autofocus>×</button></form>
+  <a class="direct" href="${set.film}" hidden>Open film directly</a>
+  <video src="${set.film}" poster="${set.poster}" aria-label="${title} film" width="1280" height="720" muted playsinline preload="none" controls></video>
+</dialog>`;
+
+function chapter(device, i) {
+  const { id, name, model, orbit, point, normal, label, alt, hero } = device;
+  const title = "Olo " + name;
+  return `<section class="story" id="${id}" aria-labelledby="${id}-name" data-orbit="${orbit.join(" ")}">
+  <div class="pin">
+    <div class="scene">
+      <div class="copy">
+        <div class="index"><span aria-hidden="true">0${i + 1}</span><i aria-hidden="true"></i><span aria-hidden="true">0${devices.length}</span><a href="/devices/notes#${id}" aria-label="${title} design notes">${i ? "Design notes" : "Concept · No call service"} ↗</a></div>
+        <h2 id="${id}-name">${title}</h2>
+        <div class="lines">
+          <p class="lead">${esc(device.lead)}</p>
+          <p class="detail">${esc(device.detail)}</p>
+        </div>
+      </div>
+      <figure class="visual">
+        <div class="stage">
+          <model-viewer src="${model}" alt="${esc(alt)}" poster="${hero}" loading="${i ? "lazy" : "eager"}"
+            camera-controls disable-zoom disable-pan touch-action="pan-y" interaction-prompt="none"
+            camera-orbit="${orbit[0]}deg ${orbit[1]}deg auto" interpolation-decay="15"
+            environment-image="neutral" exposure="0.94">
+            <img slot="poster" src="${hero}" alt="${esc(alt)}" width="864" height="864" loading="${i ? "lazy" : "eager"}">
+            <span slot="hotspot-feature" class="point" data-visibility-attribute="visible"
+              data-position="${point}" data-normal="${normal || "0 1 0"}" aria-hidden="true"></span>
+          </model-viewer>
+        </div>
+        <div class="cutaway"><canvas width="864" height="864" role="img" aria-label="${esc(device.action)}"></canvas></div>
+        <figcaption>
+          <span class="drag">${turn} Drag to turn</span>
+          <span class="feature">${esc(label)}</span>
+          <span class="inside">${esc(device.reveal)}</span>
+        </figcaption>
+      </figure>
+      <div class="actions">
+        <button class="jump" type="button"><span>${esc(device.jump || "See inside")}</span>${arrow}</button>
+        ${watch(device, title)}
+      </div>
+      <div class="cue" aria-hidden="true">${arrow} Scroll to explore</div>
+    </div>
+  </div>
+  ${film(device, title)}
+</section>`;
+}
+
+const html = `<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef5f7">
+<meta name="robots" content="noindex, nofollow">
+<title>Olo devices · A 3D tour of four designs for home</title>
+<meta name="description" content="Explore four Olo designs for home. Turn each 3D model and see how it works. In development.">
+<link rel="canonical" href="https://olomedical.com/devices">
+<link rel="icon" href="/devices/brand/olo.svg">
+<link rel="preload" href="/devices/brand/type/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/devices/site.css">
+</head>
+<body>
+<a class="skip" href="/devices/notes">Skip to design notes</a>
+<header>
+  <nav aria-label="Olo devices">
+    <a class="brand" href="/" aria-label="Olo Medical home"><img src="/devices/brand/olo.svg" alt="" width="30" height="30">Olo</a>
+    <div class="menu">${devices.map(({ id, name }, i) => `<a href="#${id}"${i === 0 ? ' aria-current="location"' : ''}>${name}</a>`).join("")}</div>
+    <a class="status" href="/devices/notes">In development ↗</a>
+  </nav>
+</header>
+<main id="intro">
+  <h1 class="sr">Olo devices for home</h1>
+  ${devices.map(chapter).join("\n")}
+  <section class="family" aria-labelledby="set">
+    <h2 id="set">Olo at home</h2>
+    <img src="${family.hero}" alt="The scale, mirror, band and pill box shown together at the same scale" width="1600" height="1000" loading="lazy">
+    ${watch(family, "Olo family", "Watch all four")}
+    ${film(family, "Olo family")}
+    <div class="links">
+      <a href="/devices/notes#status" id="status">Prototype plan</a>
+      <a href="/devices/notes#record" id="record">Connections</a>
+      <a href="/devices/notes#help" id="help">Proposed call path</a>
+      <a href="/wristband/">Current band guide</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>In development. These renders show earlier designs. Nothing on this page has been built, tested or offered for sale.</p>
+  <a href="#band">Back to top ${arrow}</a>
+</footer>
+<script type="module" src="/devices/site.js"></script>
+<script type="module" src="/devices/vendor/model-viewer.min.js"></script>
+</body>
+</html>
+`;
+
+writeFileSync(here("public/devices.html"), html);
+console.log(`wrote public/devices.html (${html.length} characters)`);
