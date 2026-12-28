@@ -15,12 +15,19 @@ async function film(page, interact) {
     const v = document.querySelector(".cinema video");
     return v.closest("dialog").open && v.currentTime > .2 && !v.paused;
   });
-  await page.waitForFunction(() => document.querySelector("track").readyState === 2);
+  const cc = page.locator("[data-cc]");
+  await cc.waitFor();
+  if (await cc.getAttribute("aria-pressed") === "false") await interact("[data-cc]");
+  await page.waitForFunction(() => document.querySelector("track").readyState === 2 &&
+    document.querySelector("track").track.mode === "showing");
   const result = await story.evaluate(v => {
     const track = v.textTracks[0];
     return [v.videoWidth, v.videoHeight, Math.round(v.duration), track.kind, track.language, track.cues.length];
   });
   assert.deepEqual(result, [1200, 1000, 51, "captions", "en", 22]);
+  await interact("[data-cc]");
+  await page.waitForFunction(() => document.querySelector("track").track.mode === "disabled");
+  await interact("[data-cc]");
   await interact(".cinema [data-read]");
   await page.waitForFunction(() => !document.querySelector("dialog").open &&
     document.querySelector(".cinema video").paused && document.querySelector("#transcript").open);
@@ -34,8 +41,9 @@ async function compare(page, interact) {
     assert.equal(await page.locator("[data-version]:visible").count(), 1);
   }
   await interact('.chapters [href="#family"]');
+  assert.match(await page.locator(".phone").innerText(), /San Francisco/);
   const text = page.locator("[data-sample]");
-  for (const [key, expected] of [["note", /help with a call/], ["time", /8:06 am/]]) {
+  for (const [key, expected] of [["note", /join my call with the nurse/], ["time", /8:06 am/]]) {
     await interact("[data-share=" + key + "]");
     assert.match(await text.textContent(), expected);
     assert.equal(await page.locator("[data-share=" + key + "]").getAttribute("aria-pressed"), "true");

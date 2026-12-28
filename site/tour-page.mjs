@@ -42,6 +42,7 @@ const intro = `<section class="feature story" id="intro" aria-labelledby="headli
     <div class="cinema-bar">
       <a href="#transcript" data-read>Read the story</a>
       <button type="button" aria-label="Close film" autofocus>×</button>
+      <button type="button" data-cc aria-pressed="false" aria-label="English captions" hidden><span aria-hidden="true">CC</span></button>
     </div>
     <video src="${film}" aria-label="A daughter tells the story of her dad’s call after bypass surgery" width="1200" height="1000" controls playsinline preload="none">
       <track kind="captions" src="${captions}" srclang="en" label="English" default>
@@ -75,7 +76,7 @@ const after = `<div data-version="after" class="moment">
     <p>Dad saves his surgery team’s number in Olo Heart.</p>
     <h3>Two days home</h3>
     <p>Dad’s barely eating or sleeping. His check-in helps him find the words to call his team.</p>
-    <p>He texts her with “Help me follow up.” She calls back from San Francisco, pen in hand.</p>
+    <p>He chooses “Help me follow up” and texts her. She calls back, pen in hand.</p>
     <a class="more" href="/heart/#check-in">Try the check-in ${arrow}</a>
   </div>
 </div>`;
@@ -113,15 +114,19 @@ const familyStory = `<section id="family" class="distance" aria-labelledby="near
     <div class="idea">
       <p class="eyebrow">Family view · Concept only</p>
       <h3>What if Dad could share a check-in?</h3>
-      <div class="preview" aria-live="polite">
-        <div class="initial" aria-hidden="true">D</div>
-        <p><strong>Dad · 5:06 am in San Francisco</strong><span data-sample>Checked in at 8:06 am in North Carolina.</span></p>
+      <div class="phone">
+        <p>Her phone · San Francisco</p>
+        <p class="clock">5:06 am</p>
+        <div class="preview" aria-live="polite" aria-atomic="true">
+          <div class="initial" aria-hidden="true"></div>
+          <p><strong>Dad · North Carolina</strong><span data-sample>Checked in at 8:06 am.</span></p>
+        </div>
       </div>
       <div class="switch" role="group" aria-label="Imagine what Dad would choose to share" hidden>
         <button data-share="time" aria-pressed="true">Time only</button>
         <button data-share="note" aria-pressed="false">Add his note</button>
       </div>
-      <p class="fine">Dad would choose what she sees. This idea isn’t available in the app.</p>
+      <p class="fine">Dad would choose what she sees. This feature isn’t available.</p>
     </div>
   </div>
 </section>`;

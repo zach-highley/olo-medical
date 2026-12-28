@@ -219,6 +219,23 @@ function action(anchor, control) {
   });
 }
 
+// Some browsers wait for a viewer to choose captions, even with a default track.
+function captionsFor(video) {
+  const cc = dialog.querySelector("[data-cc]");
+  const source = video.querySelector("track");
+  if (!cc || !source?.track) return;
+  const sync = () => cc.setAttribute("aria-pressed", String(source.track.mode === "showing"));
+  cc.addEventListener("click", () => {
+    source.track.mode = source.track.mode === "showing" ? "disabled" : "showing";
+    sync();
+  });
+  video.textTracks.addEventListener("change", sync);
+  video.addEventListener("loadedmetadata", sync);
+  source.addEventListener("error", () => { cc.hidden = true; });
+  sync();
+  cc.hidden = source.readyState === source.ERROR;
+}
+
 function cinema() {
   if (!dialog.showModal) return;
   const button = document.querySelector("[data-watch]");
@@ -229,7 +246,8 @@ function cinema() {
     open();
     update();
   });
-  dialog.querySelector("button").addEventListener("click", () => dialog.close());
+  dialog.querySelector("[autofocus]").addEventListener("click", () => dialog.close());
+  captionsFor(video);
   dialog.querySelector("[data-read]").addEventListener("click", () => {
     document.querySelector("#transcript").open = true;
     dialog.close();
@@ -257,8 +275,8 @@ function switches() {
         for (const panel of versions) panel.hidden = panel.dataset.version !== current.dataset.compare;
       } else {
         answer.textContent = current.dataset.share === "note"
-          ? "“I could use help with a call.”"
-          : "Checked in at 8:06 am in North Carolina.";
+          ? "8:06 am · “Could you join my call with the nurse?”"
+          : "Checked in at 8:06 am.";
       }
     };
     select(group.querySelector('[aria-pressed="true"]'));
@@ -354,7 +372,8 @@ function update(changed = false) {
   queued = false;
   const top = header.offsetHeight;
   const available = Math.max(innerHeight - top, 1);
-  const center = top + available * .48;
+  // On tall tablets two complete films fit. Keep the first anchored one selected.
+  const center = top + Math.min(available * .48, clips[0].offsetHeight * .65);
   const active = !document.hidden && !dialog.open;
   let chosen = introPanel;
   for (const section of sections) {

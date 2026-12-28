@@ -15,6 +15,8 @@ test("the story connects two homes and compares both stages of care", () => {
   assert.ok(html.indexOf("San Francisco") < html.indexOf('id="band"'));
   const ask = "Could you help me follow up on a call and make sure I have the next step written down?";
   assert.ok(html.includes(ask));
+  assert.match(html, /Her phone · San Francisco/);
+  assert.match(html, /Dad · North Carolina/);
   assert.ok(bytes("for/patients/index.html").toString().includes(ask));
   assert.match(html, /href="\/heart\/#check-in"/);
   assert.match(html, /href="\/for\/patients\/#family"/);
@@ -35,6 +37,7 @@ test("a visitor can read the entire narrated story without audio or scripts", ()
   }
   assert.ok(at >= 50);
   assert.match(html, /<track kind="captions"[^>]+ default>/);
+  assert.match(html, /data-cc aria-pressed="false" aria-label="English captions"/);
   assert.ok(html.includes('href="/' + stem + '.mp4"'));
   const video = bytes(stem + ".mp4");
   assert.ok(video.length < 8_000_000);
