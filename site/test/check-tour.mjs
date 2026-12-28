@@ -20,6 +20,31 @@ async function go(page, id, position) {
   }, [id, position]);
 }
 
+async function checkShortcut(page) {
+  const requested = [];
+  const record = request => {
+    if (request.url().includes("-turn-")) requested.push(request.url());
+  };
+  page.on("request", record);
+  const jump = page.locator("#band .jump");
+  await jump.focus();
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => {
+    const band = document.getElementById("band");
+    const photo = band.querySelector(".at-home img");
+    return photo.complete && photo.naturalWidth && getComputedStyle(photo.parentElement).opacity === "1" &&
+      Number(band.style.getPropertyValue("--progress")) > .965;
+  });
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => {
+    const band = document.getElementById("band");
+    return getComputedStyle(band.querySelector(".stage")).opacity === "1" &&
+      Number(band.style.getPropertyValue("--progress")) < .004;
+  });
+  page.off("request", record);
+  assert.deepEqual(requested, [], "opening the photo directly should skip scroll frames");
+}
+
 async function checkStory(page, device) {
   const { id, orbit } = device;
   // The original check skipped lazy viewers on narrow screens by visiting only
@@ -97,6 +122,7 @@ async function run(engine, options) {
       return route.abort();
     });
     await page.goto(origin + "/devices");
+    await checkShortcut(page);
     for (const device of devices) {
       await checkStory(page, device);
       await checkFilm(page, "#" + device.id);

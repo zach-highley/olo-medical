@@ -37,7 +37,10 @@ function frames(section) {
   }
 
   return {
-    draw(frame, nearReveal) {
+    draw(frame, nearReveal, begin) {
+      // A shortcut can use the live camera alone. Once a scrub has started,
+      // keep its frames visible until the next scene has faded in.
+      if (!begin && shown < 0) return false;
       const index = Math.floor(frame / 8);
       if (frame !== last) direction = Math.sign(frame - last);
       last = frame;
@@ -47,8 +50,8 @@ function frames(section) {
       load(index);
       // Wait for the current frame before looking ahead on a slow connection.
       if (!nearReveal) return false;
-      load(next);
       const image = images.get(index);
+      if (image?.complete && image.naturalWidth) load(next);
       if (shown !== frame && image?.complete && image.naturalWidth) {
         const x = (frame % 4) * size;
         const y = (Math.floor(frame / 4) % 2) * size;
@@ -99,6 +102,8 @@ function story(section) {
   viewer.addEventListener("keydown", event => {
     if (event.key.startsWith("Arrow")) takeOver();
   });
+  let shortcut;
+  let resume;
   let manual = false;
   let previous = -1;
   let revealed = false;
@@ -121,7 +126,8 @@ function story(section) {
   ready();
 
   button.addEventListener("click", () => {
-    photo.loading = 'eager';
+    photo.fetchPriority = "high";
+    photo.loading = "eager";
     if (!motion) {
       manual = !manual;
       requestDraw();
@@ -129,7 +135,12 @@ function story(section) {
     }
     const start = scrollY + section.getBoundingClientRect().top - header.offsetHeight;
     const travel = section.offsetHeight - pin.offsetHeight;
-    scrollTo({ top: Math.round(start + (revealed ? 0 : 0.97 * travel)), behavior: "smooth" });
+    // A tap can cross all 64 frames in a fraction of a second. Avoid
+    // competing with the requested photo and 3D model for those bytes.
+    shortcut = revealed ? 0 : 0.97;
+    clearTimeout(resume);
+    resume = setTimeout(() => { shortcut = undefined; requestDraw(); }, 900);
+    scrollTo({ top: Math.round(start + shortcut * travel), behavior: "smooth" });
   });
 
   function paint(p) {
@@ -144,7 +155,10 @@ function story(section) {
     const step = motion ? clamp((p - .08) / .58) : 0;
     const frame = Math.round(63 * step);
     const failed = section.classList.contains("no-frames");
-    const hasFrame = !failed && motion && p > .005 && sequence.draw(frame, p > .06);
+    if (shortcut != null && Math.abs(shortcut - p) < .004) shortcut = undefined;
+    if (p > .12 && photo.loading === "lazy") photo.loading = "eager";
+    const scrubbing = shortcut == null && target > .005 && target < .745;
+    const hasFrame = !failed && motion && p > .005 && sequence.draw(frame, p > .06, scrubbing);
     // Scrub the actual motion. Let CSS finish each dissolve even if the
     // reader stops between scenes, so there is never a double image at rest.
     const open = p >= (revealed ? .723 : .745);
