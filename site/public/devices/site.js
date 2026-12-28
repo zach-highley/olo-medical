@@ -246,16 +246,22 @@ function cinema() {
     open();
     update();
   });
-  dialog.querySelector("[autofocus]").addEventListener("click", () => dialog.close());
+  function closeFilm() {
+    // The close event can arrive a frame after the transcript is visible.
+    video.pause();
+    dialog.close();
+  }
+  dialog.querySelector("[autofocus]").addEventListener("click", closeFilm);
+  dialog.addEventListener("cancel", () => video.pause());
   captionsFor(video);
   dialog.querySelector("[data-read]").addEventListener("click", () => {
+    closeFilm();
     document.querySelector("#transcript").open = true;
-    dialog.close();
   });
   dialog.addEventListener("click", e => {
     if (e.target !== dialog) return;
     const r = dialog.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeFilm();
   });
   dialog.addEventListener("close", queueUpdate);
   document.addEventListener("visibilitychange", () => {
@@ -267,6 +273,8 @@ function switches() {
   const groups = document.querySelectorAll(".switch");
   const versions = document.querySelectorAll("[data-version]");
   const answer = document.querySelector("[data-sample]");
+  const time = answer.textContent;
+  const note = answer.parentElement.dataset.note || time;
   for (const group of groups) {
     const options = group.querySelectorAll("button");
     const select = current => {
@@ -274,9 +282,7 @@ function switches() {
       if (current.dataset.compare) {
         for (const panel of versions) panel.hidden = panel.dataset.version !== current.dataset.compare;
       } else {
-        answer.textContent = current.dataset.share === "note"
-          ? "8:06 am · “Could you join my call with the nurse?”"
-          : "Checked in at 8:06 am.";
+        answer.textContent = current.dataset.share === "note" ? note : time;
       }
     };
     select(group.querySelector('[aria-pressed="true"]'));

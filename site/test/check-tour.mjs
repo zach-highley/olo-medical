@@ -28,7 +28,13 @@ async function film(page, interact) {
   await interact("[data-cc]");
   await page.waitForFunction(() => document.querySelector("track").track.mode === "disabled");
   await interact("[data-cc]");
+  await page.evaluate(() => {
+    document.querySelector("[data-read]").addEventListener("click", () => {
+      window.pausedOnRead = document.querySelector(".cinema video").paused;
+    }, { once: true });
+  });
   await interact(".cinema [data-read]");
+  assert.ok(await page.evaluate(() => window.pausedOnRead));
   await page.waitForFunction(() => !document.querySelector("dialog").open &&
     document.querySelector(".cinema video").paused && document.querySelector("#transcript").open);
   assert.match(await page.locator("#transcript").innerText(), /ask the nurse/);
@@ -43,9 +49,11 @@ async function compare(page, interact) {
   await interact('.chapters [href="#family"]');
   assert.match(await page.locator(".phone").innerText(), /San Francisco/);
   const text = page.locator("[data-sample]");
+  const height = await page.locator(".preview").evaluate(e => e.offsetHeight);
   for (const [key, expected] of [["note", /join my call with the nurse/], ["time", /8:06 am/]]) {
     await interact("[data-share=" + key + "]");
     assert.match(await text.textContent(), expected);
+    assert.equal(await page.locator(".preview").evaluate(e => e.offsetHeight), height);
     assert.equal(await page.locator("[data-share=" + key + "]").getAttribute("aria-pressed"), "true");
   }
   assert.match(await page.locator("#family").innerText(), /No remote monitoring/);

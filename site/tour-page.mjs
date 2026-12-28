@@ -41,8 +41,8 @@ const intro = `<section class="feature story" id="intro" aria-labelledby="headli
   <dialog aria-label="Dad’s text, a fictional story" class="cinema">
     <div class="cinema-bar">
       <a href="#transcript" data-read>Read the story</a>
-      <button type="button" aria-label="Close film" autofocus>×</button>
       <button type="button" data-cc aria-pressed="false" aria-label="English captions" hidden><span aria-hidden="true">CC</span></button>
+      <button type="button" aria-label="Close film" autofocus>×</button>
     </div>
     <video src="${film}" aria-label="A daughter tells the story of her dad’s call after bypass surgery" width="1200" height="1000" controls playsinline preload="none">
       <track kind="captions" src="${captions}" srclang="en" label="English" default>
@@ -109,7 +109,7 @@ const familyStory = `<section id="family" class="distance" aria-labelledby="near
       <p class="eyebrow">Today · Olo Heart private beta</p>
       <h2 id="near">What can she see?</h2>
       <p>Only his text. Dad reviews it in Messages and decides whether to send it. No remote monitoring or automatic alerts.</p>
-      <a class="more" href="/for/patients/#family">See what Dad can ask for ${arrow}</a>
+      <a class="more" href="/for/patients/#family">See Dad’s choices ${arrow}</a>
     </div>
     <div class="idea">
       <p class="eyebrow">Family view · Concept only</p>
@@ -119,14 +119,16 @@ const familyStory = `<section id="family" class="distance" aria-labelledby="near
         <p class="clock">5:06 am</p>
         <div class="preview" aria-live="polite" aria-atomic="true">
           <div class="initial" aria-hidden="true"></div>
-          <p><strong>Dad · North Carolina</strong><span data-sample>Checked in at 8:06 am.</span></p>
+          <p data-note="8:06 am · “Could you join my call with the nurse?”">
+            <strong>Dad · North Carolina</strong><span data-sample>Checked in at 8:06 am.</span>
+          </p>
         </div>
       </div>
       <div class="switch" role="group" aria-label="Imagine what Dad would choose to share" hidden>
         <button data-share="time" aria-pressed="true">Time only</button>
         <button data-share="note" aria-pressed="false">Add his note</button>
       </div>
-      <p class="fine">Dad would choose what she sees. This feature isn’t available.</p>
+      <p class="fine">Dad would decide what she sees. This isn’t in the app.</p>
     </div>
   </div>
 </section>`;
@@ -153,7 +155,7 @@ function chapter(device) {
       </div>
       <figure class="clip">
         <div class="window">
-          <img src="${home}" width="1254" height="1254" alt="${esc(photo)}" loading="lazy" decoding="async">
+          <img src="${home}" width="1254" height="1254" alt="${esc(photo)}" loading="lazy" fetchpriority="low" decoding="async">
           <video src="${routine}" width="1080" height="960" muted playsinline preload="none" aria-label="${esc(description)}"></video>
         </div>
         <figcaption class="sr">${esc(description)}</figcaption>
