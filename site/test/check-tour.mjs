@@ -26,6 +26,23 @@ async function film(page, interact) {
   });
   const tall = await page.evaluate(() => matchMedia("(orientation: portrait)").matches);
   assert.deepEqual(result, [...(tall ? [1080, 1920] : [1920, 1080]), 45, "captions", "en", 18]);
+  if (tall) {
+    const initial = page.viewportSize();
+    const elapsed = await story.evaluate(v => v.currentTime);
+    await page.setViewportSize({ width: 568, height: 320 });
+    await page.waitForFunction(t => document.querySelector(".cinema video").currentTime > t + .4, elapsed);
+    const layout = await story.evaluate(v => {
+      const dialog = v.closest("dialog");
+      return {
+        sameCut: v.currentSrc.endsWith("/their-call-phone.mp4"),
+        fits: dialog.scrollHeight <= dialog.clientHeight + 1 && v.getBoundingClientRect().bottom <= innerHeight + 1,
+        buttons: [...dialog.querySelectorAll("button")].every(button => button.getBoundingClientRect().width >= 44),
+      };
+    });
+    assert.deepEqual(layout, { sameCut: true, fits: true, buttons: true });
+    await page.setViewportSize(initial);
+    await page.waitForFunction(() => document.querySelector("[data-watch]").href.endsWith("/their-call-phone.mp4"));
+  }
   await interact("[data-cc]");
   await page.waitForFunction(() => document.querySelector("track").track.mode === "disabled");
   await interact("[data-cc]");
