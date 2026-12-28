@@ -3,3 +3,6 @@ node_modules/
 site/public/devices.html
 site/public/devices/notes.html
 __pycache__/
+site/public/**/index.html
+site/public/index.html
+site/public/join/offline.js

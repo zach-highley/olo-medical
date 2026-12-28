@@ -1,0 +1,51 @@
+/* Keep all three explanations visible, including the limitations on a wrist reading. */
+@media screen {
+  .band-intro .lead { max-width: 23em; }
+  .band-intro .band-film video { background: #0e1818; }
+  .guide-links { display: flex; gap: .45rem 2.2rem; flex-wrap: wrap; padding-block: 1rem; border-top: 1px solid var(--wire); }
+  .guide-links a { min-height: 44px; display: inline-flex; align-items: center; gap: .5em; color: var(--main); font-weight: 600; font-size: 1.1rem; }
+  .guide-links a::after { content: "↓"; }
+  .band-plate .screen-figure {
+    justify-content: center; padding: 2.4rem 1rem 1.4rem; border-radius: 2rem;
+    background: linear-gradient(140deg, #143c40, #071e21); color: #ebfffa;
+  }
+  .band-plate .screen-figure figcaption { color: inherit; font-size: 1rem; font-weight: 475; text-align: center; }
+  .demo-case {
+    width: min(88%, 13.5rem); padding: .68rem; border-radius: 50% / 21.5%;
+    background: linear-gradient(115deg,#0d1514,#c3d1cf 11%,#181e1d 25%,#070f0e 70%,#94a6a3 91%,#232c2b);
+    box-shadow: 0 1rem 2.3rem #00191da6, inset 1px 1px 2px #d1d7db;
+  }
+  .demo-face { position: relative; border-radius: 50% / 20.38%; box-shadow: 0 0 0 5px #050b0b; }
+  .demo-face img { width: 100%; }
+  .explain { position: absolute; left: 4%; right: 4%; border: 2px solid transparent; border-radius: .8rem; }
+  .explain.pulse { top: 22.4%; height: 34%; color: #ffaaa4; }
+  .explain.oxygen { top: 56.55%; height: 23.5%; color: #88efda; }
+  .explain.clock { top: 80.1%; height: 16.5%; left: 13%; right: 13%; color: #d4eff7; }
+  .explain:is(:hover,:focus-visible),
+  .band-plate:has(#read-pulse:target) .explain.pulse,
+  .band-plate:has(#read-oxygen:target) .explain.oxygen,
+  .band-plate:has(#read-clock:target) .explain.clock { border-color: currentColor; }
+  .readings > li { padding: 1rem 1.1rem; border-radius: 1rem; border-bottom: 0; scroll-margin-top: 18vh; }
+  .readings > li:last-child { padding-bottom: 1rem; }
+  .readings > li:target,
+  .band-plate:has(.pulse:is(:hover,:focus-visible)) #read-pulse,
+  .band-plate:has(.oxygen:is(:hover,:focus-visible)) #read-oxygen,
+  .band-plate:has(.clock:is(:hover,:focus-visible)) #read-clock {
+    background: #fff; box-shadow: 0 .6rem 1.6rem #0c433d10;
+  }
+  .readings li:target .reading-marker { width: .55rem; height: .55rem; border-radius: 50%; background: var(--main); margin-left: auto; }
+  .next-band { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 1rem; padding-block: var(--breath); }
+  .next-band img { width: 100%; max-height: 26rem; object-fit: contain; }
+  .next-band h2 { margin-bottom: 1rem; }
+  .next-band p { max-width: 32em; }
+  .next-band .action { margin-top: 1.4rem; }
+}
+@media screen and (max-width: 47em) {
+  .guide-links { gap: 0 1.2rem; }
+  .band-plate .demo-case { width: min(75%, 11.5rem); }
+  .band-plate h2 { max-width: 100%; }
+  .band-plate .readings { margin-top: 1rem; }
+  .next-band { grid-template-columns: 100%; }
+  .next-band img { grid-row: 1; max-height: 18rem; }
+}
+@media print { .explain { display: none; } }

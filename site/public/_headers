@@ -14,3 +14,123 @@
 /devices/brand/*
   ! Cache-Control
   Cache-Control: public, max-age=86400, no-transform
+
+/
+  ! Cache-Control
+  Cache-Control: public, no-transform, no-cache
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=()
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'
+
+/about/
+  ! Cache-Control
+  Cache-Control: public, no-transform, no-cache
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'
+
+/companion/
+  ! Cache-Control
+  Cache-Control: public, no-transform, no-cache
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'
+
+/evidence/
+  ! Cache-Control
+  Cache-Control: public, no-transform, no-cache
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'
+
+/for/doctors/
+  ! Cache-Control
+  Cache-Control: public, no-transform, no-cache
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=()
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'
+
+/for/hospitals/
+  ! Cache-Control
+  Cache-Control: public, no-transform, no-cache
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'
+
+/for/hospitals/rehearsal/
+  ! Cache-Control
+  Cache-Control: public, no-transform, no-cache
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'
+
+/for/investors/
+  ! Cache-Control
+  Cache-Control: public, no-transform, no-cache
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'
+
+/for/patients/
+  ! Cache-Control
+  Cache-Control: public, no-transform, no-cache
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=()
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'
+
+/heart/
+  ! Cache-Control
+  Cache-Control: public, no-transform, no-cache
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=()
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'
+
+/heart/record/
+  ! Cache-Control
+  Cache-Control: public, no-transform, no-cache
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'
+
+/join/
+  ! Cache-Control
+  Cache-Control: public, no-transform, no-cache
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'
+
+/join/heart/
+  ! Cache-Control
+  Cache-Control: public, no-transform, no-cache
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'
+
+/join/olo/
+  ! Cache-Control
+  Cache-Control: public, no-transform, no-cache
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'
+
+/wristband/
+  ! Cache-Control
+  Cache-Control: public, no-transform, no-cache
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'

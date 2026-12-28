@@ -1,0 +1,80 @@
+/* Shared public navigation. Existing guide, heart and print styles stay local. */
+@media screen {
+  :root { scroll-padding-top: 1.2rem; }
+  .mast { border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent); }
+  .mast .nav-row { min-height: 4.7rem; gap: clamp(.8rem, 2vw, 2rem); padding-block: .6rem; }
+  .mast .brand { gap: .4rem; }
+  .mast .brand-flower { width: 2.5rem; }
+  .mast .letters { width: 4.42rem; }
+  .mast .brand span { font-size: 1.8rem; }
+  .mast .nav-row nav { column-gap: clamp(.95rem, 1.84vw, 2.1rem); font-size: clamp(1rem, 1.05vw, 1.18rem); font-weight: 550; }
+  .mast .nav-row nav a { text-decoration: none; position: relative; }
+  .mast .nav-row nav a::after {
+    content: ""; position: absolute; inset: auto 0 2px; height: 2px;
+    background: currentColor; transform: scaleX(0); transform-origin: left;
+    transition: transform .2s ease-out;
+  }
+  .mast .nav-row nav :is(a[aria-current],a:hover)::after { transform: scaleX(1); }
+  .device-link { display: none; font-weight: 570; text-decoration: none; min-height: 44px; align-items: center; }
+  .nav-row .nav-action, main .action { border-radius: 2.4rem; }
+  .mast .nav-row .nav-action { font-size: 1rem; min-height: 44px; padding: .62rem 1.18rem; gap: .62rem; }
+  main .action { padding-inline: 1.35em; }
+  main :is(h1,h2) { text-wrap: balance; }
+  .field .photo, .everyday > .photo, .origin .photo, .case-proof .photo, .band-film video { border-radius: 1.25rem; }
+  .fine a { gap: .4rem; }
+  .fine a:hover { text-decoration: underline; }
+  .fine > span:first-of-type { order: -1; }
+  .foot-grid { padding-block: clamp(2rem, 4.6vw, 4.4rem) 2rem; }
+  [data-print], .reading-tools button, [data-again], [data-slower] { min-height: 44px; }
+}
+@media screen and (max-width: 77em) {
+  .mast .nav-row { gap: .75rem; }
+  .mast .nav-row nav { column-gap: .94rem; }
+  .mast .letters { width: 3.9rem; }
+  .mast .brand span { font-size: 1.42rem; }
+}
+@media screen and (max-width: 68em) {
+  .mast .nav-row { gap: .3rem 1.3rem; }
+  .device-link { display: inline-flex; }
+  .mast .nav-row nav a[href="/devices"] { display: none; }
+  .js-nav .mast .nav-row nav.is-open { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 1.4rem; padding-block: .7rem 0; }
+  .mast .nav-row nav a { min-height: 48px; }
+  .mast .nav-row nav a::after { display: none; }
+  .mast .nav-row nav a:is([aria-current],:hover) { text-decoration: underline; }
+}
+@media screen and (max-width: 40em) {
+  .mast .nav-row { gap: 0 .8rem; min-height: 4rem; padding-block: .42rem; }
+  .mast .nav-row > .brand { gap: .26rem; }
+  .mast .nav-row .brand-flower { width: 2rem; }
+  .mast .nav-row .letters { width: 3.55rem; }
+  .mast .nav-row .brand span { font-size: 1.33rem; }
+  .mast .nav-row .nav-action { padding: .56rem .9rem; }
+  .mast .nav-action .icon { display: none; }
+  .mast [data-menu] { font-size: 0; min-width: 44px; justify-content: center; margin-right: -.58rem; }
+  .mast [data-menu] svg { width: 1.55rem; height: 1.55rem; }
+  .mast .nav-row nav { font-size: 1.04rem; }
+  main .action { padding-inline: 1.1em; }
+  .field .photo, .everyday > .photo, .origin .photo, .band-film video { border-radius: .88rem; }
+}
+@media screen and (max-width: 27em) {
+  .mast .nav-row { column-gap: .62rem; }
+  .heart-brand .mast .nav-row .brand span { display: none; }
+}
+@media screen and (max-width: 22.5em) {
+  .mast .nav-row { column-gap: .5rem; }
+  .mast .nav-row .letters { width: 2.85rem; }
+  .mast .nav-row .brand-flower { width: 1.86rem; }
+  .mast .nav-row .nav-action { padding-inline: .66rem; }
+  .js-nav .mast .nav-row nav.is-open { column-gap: .75rem; }
+}
+@media screen and (max-width: 21em) {
+  .mast .nav-row .letters { display: none; }
+}
+@media screen and (max-width: 18em) {
+  .mast .nav-row > .brand { flex-basis: auto; }
+  .mast .nav-row .device-link { display: none; }
+  .mast .nav-row nav a[href="/devices"] { display: inline-flex; }
+  .js-nav .mast .nav-row nav.is-open { grid-template-columns: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .mast .nav-row nav a::after { transition: none; } }
+@media print { .device-link { display: none; } }
