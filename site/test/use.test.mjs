@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { devices } from "../tour.mjs";
+import { devices, exposure, family, studioFov } from "../tour.mjs";
 
 const read = source => readFileSync(new URL("../public" + source, import.meta.url));
 const html = read("/devices.html").toString();
@@ -61,5 +61,44 @@ test("display overlays are local meshes with valid buffer ranges and indices", (
         assert.ok(span.byteOffset % 4 === 0 && span.byteOffset + span.byteLength <= glb.length - size - 28);
       }
     }
+  }
+});
+
+test("camera fits every vertex at every rotation, including portrait screens", () => {
+  for (const { id, model, aim, distance } of devices) {
+    const glb = read(model);
+    const size = glb.readUInt32LE(12);
+    const doc = JSON.parse(glb.toString("utf8", 20, 20 + size));
+    // The cone from the eye to the image edges contains this sphere.
+    const radius = distance * Math.sin(studioFov * Math.PI / 360);
+    let furthest = 0;
+    for (const node of doc.nodes) {
+      assert.ok(!node.matrix && !node.rotation && !node.scale && !node.translation);
+      for (const part of doc.meshes[node.mesh].primitives) {
+        const positions = doc.accessors[part.attributes.POSITION];
+        const view = doc.bufferViews[positions.bufferView];
+        assert.equal(positions.componentType, 5126);
+        assert.equal(positions.type, "VEC3");
+        const start = 28 + size + (view.byteOffset || 0) + (positions.byteOffset || 0);
+        for (let i = 0; i < positions.count; i++) {
+          const p = start + i * (view.byteStride || 12);
+          furthest = Math.max(furthest, Math.hypot(
+            glb.readFloatLE(p) - aim[0], glb.readFloatLE(p + 4) - aim[1], glb.readFloatLE(p + 8) - aim[2],
+          ));
+        }
+      }
+    }
+    assert.ok(furthest > radius * 0.8 && furthest < radius * 0.99, id);
+    assert.ok(html.includes(`camera-target="${aim.map(t => t + "m").join(" ")}"`));
+    for (const page of [html, gallery]) assert.ok(page.includes(`exposure="${exposure[id]}"`));
+  }
+});
+
+test("each film starts with metadata and fits within two megabytes", () => {
+  for (const { film } of [family, ...devices]) {
+    const bytes = read(film);
+    const header = bytes.indexOf("moov");
+    assert.ok(header > 0 && header < bytes.indexOf("mdat"), film);
+    assert.ok(bytes.length < 2_000_000, film);
   }
 });

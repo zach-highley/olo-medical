@@ -34,6 +34,13 @@ async function checkStory(page, device) {
   // Even a short first scroll should turn the product by several degrees.
   await go(page, id, 0.034);
   await page.waitForFunction(([m, start]) => Math.abs(m.getCameraOrbit().theta - start) > 0.07, [v, start]);
+  // Pausing halfway through either handoff must leave a single clear image.
+  await go(page, id, 0.104);
+  await page.waitForFunction(id => {
+    const chapter = document.getElementById(id);
+    const opacity = selector => getComputedStyle(chapter.querySelector(selector)).opacity;
+    return opacity(".demo") === "1" && opacity(".stage") === "0";
+  }, id);
   await go(page, id, 0.225);
   await page.waitForFunction(([m, start]) => Math.abs(m.getCameraOrbit().theta - start) > 0.25, [v, start]);
   const canvas = await story.locator(".demo canvas").elementHandle();
@@ -41,6 +48,12 @@ async function checkStory(page, device) {
     const pixels = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
     return pixels[3] === 0 && pixels.some((v, i) => i % 4 === 3 && v === 255);
   }, canvas);
+  await go(page, id, 0.75);
+  await page.waitForFunction(id => {
+    const chapter = document.getElementById(id);
+    const opacity = selector => getComputedStyle(chapter.querySelector(selector)).opacity;
+    return opacity(".at-home") === "1" && opacity(".demo") === "0" && opacity(".stage") === "0";
+  }, id);
   await go(page, id, 0.97);
   await page.waitForFunction(id => {
     const chapter = document.getElementById(id);

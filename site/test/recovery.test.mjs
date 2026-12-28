@@ -105,7 +105,7 @@ test("the first buffered frame can wake once even after an interrupted WebKit ra
     buffered: { length: 1, start: () => 0, end: () => 8 },
   });
   fire(video, "stalled");
-  assert.equal(video.currentTime, 1 / 60);
+  assert.equal(video.currentTime, 0.05);
   assert.equal(video.loads, 1);
   assert.ok(direct.hidden);
   fire(video, "stalled");
@@ -119,8 +119,9 @@ test("the first buffered frame can wake once even after an interrupted WebKit ra
   start();
   video.readyState = 2;
   video.currentTime = 0;
-  t.mock.timers.tick(6000);
-  assert.equal(video.currentTime, 1 / 60);
+  fire(video, "loadeddata");
+  t.mock.timers.tick(1500);
+  assert.equal(video.currentTime, 0.05);
   assert.equal(video.loads, 1);
 });
 
@@ -155,10 +156,10 @@ test("inline films get one forward-only recovery per fully buffered start", asyn
   });
   watchStart(video);
   t.mock.timers.tick(1500);
-  assert.equal(video.currentTime, .020);
+  assert.equal(video.currentTime, 0.05);
   fire(video, "waiting");
   t.mock.timers.tick(3000);
-  assert.equal(video.currentTime, .020);
+  assert.equal(video.currentTime, 0.05);
   fire(video, "emptied");
   video.currentTime = .011;
   fire(video, "play");
@@ -173,11 +174,52 @@ test("inline films get one forward-only recovery per fully buffered start", asyn
   document.hidden = false;
   fire(document, "visibilitychange");
   t.mock.timers.tick(1500);
-  assert.equal(video.currentTime, 1 / 60);
+  assert.equal(video.currentTime, 0.05);
   fire(video, "ended");
   video.currentTime = 2;
   fire(video, "waiting");
   t.mock.timers.tick(3000);
   assert.equal(video.currentTime, 2);
+  assert.equal(video.loads, 0);
+});
+
+test("a buffered stall crosses frame one promptly and still has a bounded retry", t => {
+  const { video, direct, fire, close } = fixture(t);
+  Object.assign(video, {
+    readyState: 2, currentTime: 0.001, duration: 12,
+    buffered: { length: 1, start: () => 0, end: () => 12 },
+  });
+  fire(video, "waiting");
+  t.mock.timers.tick(1499);
+  assert.equal(video.currentTime, 0.001);
+  t.mock.timers.tick(1);
+  assert.equal(video.currentTime, 0.05);
+  assert.equal(video.loads, 0);
+  t.mock.timers.tick(1500);
+  assert.equal(video.loads, 1);
+  assert.equal(video.currentTime, 0);
+  fire(video, "loadeddata");
+  t.mock.timers.tick(1500);
+  assert.equal(video.currentTime, 0.05);
+  assert.equal(direct.hidden, true);
+  t.mock.timers.tick(1500);
+  assert.equal(direct.hidden, false);
+  t.mock.timers.tick(60000);
+  assert.equal(video.loads, 1);
+  close();
+});
+
+test("a partial download has the full grace period and gaps are never skipped", t => {
+  const { video, fire, close } = fixture(t);
+  Object.assign(video, {
+    readyState: 2, currentTime: 0, duration: 12,
+    buffered: { length: 2, start: i => i ? 6 : 0, end: i => i ? 12 : 5 },
+  });
+  fire(video, "waiting");
+  t.mock.timers.tick(5999);
+  assert.equal(video.currentTime, 0);
+  assert.equal(video.loads, 0);
+  close();
+  t.mock.timers.tick(6000);
   assert.equal(video.loads, 0);
 });

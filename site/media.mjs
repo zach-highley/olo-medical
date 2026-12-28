@@ -1,4 +1,4 @@
-// The stills, films and GLBs are the original design renders.
+import { exposure } from "./tour.mjs";
 import { devices, family } from "./content.mjs";
 
 export const esc = (s) =>
@@ -55,7 +55,7 @@ export const gallery = (d) => `<figure class="gallery device-media" data-gallery
       <template>
         <model-viewer src="${d.model}" alt="${esc(d.alt)}" loading="eager" camera-controls
           touch-action="pan-y" interaction-prompt="none" camera-orbit="${d.orbit}"
-          environment-image="neutral" exposure="0.85" shadow-intensity="0.8" shadow-softness="0.9">
+          environment-image="neutral" exposure="${exposure[d.id]}" shadow-intensity="0.8" shadow-softness="0.9">
         </model-viewer>
       </template>
     </div>

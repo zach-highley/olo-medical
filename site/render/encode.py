@@ -40,7 +40,7 @@ def make(dir, output, label):
         encode("-framerate", "30", "-loop", "1", "-i", temp/"paper.png",
                "-framerate", "30", "-i", temp/"film-%03d.png",
                "-filter_complex", filters, "-frames:v", str(count), "-an", "-c:v", "libx264",
-               "-crf", "17", "-preset", "slow", "-g", "30", "-threads", "6",
+               "-crf", "20" if group else "19", "-preset", "slow", "-g", "30", "-threads", "6",
                "-movflags", "+faststart", movie)
         if not group:
             for i in range(64):

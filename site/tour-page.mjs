@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { mast, footer } from "./edition/navigation.mjs";
-import { devices, family } from "./tour.mjs";
+import { devices, exposure, family, studioFov } from "./tour.mjs";
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
 const esc = (text) =>
@@ -26,9 +26,9 @@ const readout = `<button class="readout" type="button" aria-label="Hear an examp
 </button><audio src="/edition/scale-example.mp3" preload="none"></audio>`;
 
 function chapter(device, i) {
-  const { id, name, model, orbit, point, normal, label, alt, hero } = device;
+  const { id, name, model, orbit, point, normal, label, alt, hero, aim, distance, arc } = device;
   const title = "Olo " + name;
-  return `<section class="story" id="${id}" aria-labelledby="${id}-name" data-orbit="${orbit.join(" ")}">
+  return `<section class="story" id="${id}" aria-labelledby="${id}-name" data-orbit="${orbit.join(" ")}" data-arc="${arc}" data-distance="${distance}">
   <div class="pin">
     <div class="scene">
       <div class="copy">
@@ -43,8 +43,10 @@ function chapter(device, i) {
         <div class="stage">
           <model-viewer src="${model}" alt="${esc(alt)}" poster="${hero}" loading="${i ? "lazy" : "eager"}"
             camera-controls disable-zoom disable-pan touch-action="pan-y" interaction-prompt="none"
-            camera-orbit="${orbit[0]}deg ${orbit[1]}deg auto" interpolation-decay="15"
-            environment-image="neutral" exposure="0.94">
+            camera-orbit="${orbit[0]}deg ${orbit[1]}deg ${distance}m" interpolation-decay="15"
+            camera-target="${aim.map(t => t + "m").join(" ")}" field-of-view="${studioFov.toFixed(6)}deg"
+            max-camera-orbit="auto auto ${(distance * 1.2).toFixed(6)}m"
+            environment-image="neutral" exposure="${exposure[id]}">
             <img slot="poster" src="${hero}" alt="${esc(alt)}" width="864" height="864" loading="${i ? "lazy" : "eager"}" fetchpriority="${i ? "auto" : "high"}">
             <span slot="hotspot-feature" class="point" data-visibility-attribute="visible"
               data-position="${point}" data-normal="${normal || "0 1 0"}" aria-hidden="true"></span>
@@ -129,5 +131,5 @@ console.log(`wrote public/devices.html (${html.length} characters)`);
 
 // Build one small client file so a page cannot mix two releases during a rollout.
 const player = ["public/edition/playback.js", "recovery.mjs", "tour-player.mjs"]
-  .map(path => readFileSync(here(path), "utf8").replace('import { resumeBuffered } from "./public/edition/playback.js";\n', ''));
+  .map(path => readFileSync(here(path), "utf8").replace('import { bufferedStart, resumeBuffered } from "./public/edition/playback.js";\n', ''));
 writeFileSync(here("public/devices/site.js"), "// Generated from playback.js, recovery.mjs and tour-player.mjs.\n" + player.join("\n"));

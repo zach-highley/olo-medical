@@ -1,14 +1,23 @@
 // Generated from playback.js, recovery.mjs and tour-player.mjs.
 // A few WebKit decoders stop on frame one with the entire file in memory.
-// Ask for the next instant once, without downloading or restarting the film.
-export function resumeBuffered(video) {
-  if (video.paused || video.ended || video.seeking || document.hidden ||
-      video.currentTime >= 0.05 || video.readyState < 2 || !Number.isFinite(video.duration)) return false;
+// Moving less than a frame can leave the decoder on the identical image.
+// Cross the first frame boundary only if the entire film has already arrived.
+export function bufferedStart(video) {
+  if (video.paused || video.ended || document.hidden || video.readyState < 2 ||
+      !Number.isFinite(video.duration) || video.duration < 0.1 || video.currentTime >= 0.15) return false;
   try {
     const ranges = video.buffered;
-    if (!ranges?.length || ranges.start(0) > video.currentTime ||
-        ranges.end(0) < video.duration - 0.02) return false;
-    video.currentTime = Math.max(1 / 60, video.currentTime + 0.001);
+    return ranges?.length === 1 && ranges.start(0) <= video.currentTime &&
+      ranges.end(0) >= video.duration - 0.02;
+  } catch {
+    return false;
+  }
+}
+
+export function resumeBuffered(video) {
+  if (video.seeking || video.currentTime >= 0.05 || !bufferedStart(video)) return false;
+  try {
+    video.currentTime = 0.05;
     return true;
   } catch {
     return false;
@@ -34,6 +43,7 @@ export function watchStart(video) {
   video.addEventListener("error", clear);
   video.addEventListener("ended", reset);
   video.addEventListener("emptied", reset);
+  video.closest?.("dialog")?.addEventListener("close", reset);
   document.addEventListener("visibilitychange", arm);
   arm();
 }
@@ -80,7 +90,9 @@ export function filmControl(dialog, video, direct) {
   function watch() {
     clear();
     if (dialog.open && !document.hidden && !video.paused && !video.ended) {
-      timer = setTimeout(recover, 6000);
+      // A buffered decoder needs no network grace period. Leave a slower
+      // connection time to fetch the first bytes before a single fresh load.
+      timer = setTimeout(recover, bufferedStart(video) ? 1500 : 6000);
     }
   }
   function play() {
@@ -102,6 +114,7 @@ export function filmControl(dialog, video, direct) {
     }
     if (retried) return fail();
     retried = true;
+    nudged = false;
     // Avoid reusing a stuck partial response in the media loader.
     video.setAttribute("src", original + "?retry=1");
     video.load();
@@ -111,6 +124,7 @@ export function filmControl(dialog, video, direct) {
     if (video.readyState < video.HAVE_FUTURE_DATA) recover();
   });
   video.addEventListener("waiting", watch);
+  video.addEventListener("loadeddata", watch);
   video.addEventListener("play", watch);
   video.addEventListener("playing", () => { direct.hidden = true; watch(); });
   video.addEventListener("timeupdate", () => {
@@ -124,7 +138,7 @@ export function filmControl(dialog, video, direct) {
   video.addEventListener("error", fail);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) clear();
-    else if (video.readyState < video.HAVE_FUTURE_DATA) watch();
+    else if (video.readyState < video.HAVE_FUTURE_DATA || video.currentTime < 0.15) watch();
   });
   dialog.addEventListener("close", () => {
     visit++;
@@ -218,6 +232,9 @@ function story(section) {
   const jump = label.textContent;
   const link = header.querySelector(`[href="#${section.id}"]`);
   const [from, elevation, first, high, to, end] = section.dataset.orbit.split(" ").map(Number);
+  // A tab opened during rollout may still have the previous HTML.
+  const arc = Number(section.dataset.arc || 0);
+  const distance = section.dataset.distance ? section.dataset.distance + "m" : "auto";
   const sequence = frames(section);
   const photo = section.querySelector(".at-home img");
   const lead = section.querySelector(".lead");
@@ -271,7 +288,7 @@ function story(section) {
     }
     const start = scrollY + section.getBoundingClientRect().top - header.offsetHeight;
     const travel = section.offsetHeight - pin.offsetHeight;
-    scrollTo({ top: start + (revealed ? 0 : 0.97 * travel), behavior: "smooth" });
+    scrollTo({ top: Math.round(start + (revealed ? 0 : 0.97 * travel)), behavior: "smooth" });
   });
 
   function paint(p) {
@@ -287,22 +304,25 @@ function story(section) {
     const frame = Math.round(63 * step);
     const failed = section.classList.contains("no-frames");
     const hasFrame = !failed && motion && p > .005 && sequence.draw(frame, p > .06);
-    const open = ease(clamp((p - .68) / .13));
+    // Scrub the actual motion. Let CSS finish each dissolve even if the
+    // reader stops between scenes, so there is never a double image at rest.
+    const open = p >= (revealed ? .723 : .745);
     const hasPhoto = photo.complete && photo.naturalWidth > 0;
-    const blend = hasFrame ? ease(clamp((p - .08) / .048)) : 0;
+    const studio = hasFrame && p >= .092;
+    view.ariaHidden = String(!studio || open || userOrbit);
     view.hidden = canvas.hidden = !hasFrame;
-    section.style.setProperty("--studio", blend.toFixed(3));
-    section.style.setProperty("--home", hasPhoto ? open.toFixed(3) : 0);
+    section.style.setProperty("--studio", studio ? "1" : "0");
+    section.style.setProperty("--home", hasPhoto && open ? "1" : "0");
     if (!userOrbit && turn + step !== previous) {
       previous = turn + step;
       const path = .7 * ease(step) + .3 * step;
       const angle = from + (first - from) * turn + (to - first) * path;
-      const polar = elevation + (high - elevation) * turn + (end - high) * path;
-      viewer.setAttribute("camera-orbit", `${angle.toFixed(2)}deg ${polar.toFixed(2)}deg auto`);
+      const polar = elevation + (high - elevation) * turn + (end - high) * path - arc * Math.sin(Math.PI * path);
+      viewer.setAttribute("camera-orbit", `${angle.toFixed(2)}deg ${polar.toFixed(2)}deg ${distance}`);
     }
     // Keep manual rotation available between scrolls, including on touchscreens.
-    if (revealed !== (open > 0.5)) {
-      revealed = open > 0.5;
+    if (revealed !== open) {
+      revealed = open;
       section.classList.toggle("revealed", revealed);
       viewer.inert = revealed;
       lead.setAttribute("aria-hidden", String(revealed));
@@ -310,7 +330,7 @@ function story(section) {
       photo.setAttribute("aria-hidden", String(!revealed));
       label.textContent = revealed ? (viewer.loaded ? "Back to 3D" : "Back to view") : jump;
     }
-    section.classList.toggle("focus", p > .022 && p < .55 && (userOrbit || blend < .4));
+    section.classList.toggle("focus", p > .022 && p < .55 && (userOrbit || !studio));
     section.style.setProperty("--progress", p.toFixed(3));
     section.style.setProperty("--zoom", (1 + (turn+step) * .02).toFixed(3));
     section.style.setProperty("--float", `${motion ? -Math.sin(p * Math.PI) * 9 : 0}px`);

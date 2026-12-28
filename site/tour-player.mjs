@@ -73,6 +73,9 @@ function story(section) {
   const jump = label.textContent;
   const link = header.querySelector(`[href="#${section.id}"]`);
   const [from, elevation, first, high, to, end] = section.dataset.orbit.split(" ").map(Number);
+  // A tab opened during rollout may still have the previous HTML.
+  const arc = Number(section.dataset.arc || 0);
+  const distance = section.dataset.distance ? section.dataset.distance + "m" : "auto";
   const sequence = frames(section);
   const photo = section.querySelector(".at-home img");
   const lead = section.querySelector(".lead");
@@ -126,7 +129,7 @@ function story(section) {
     }
     const start = scrollY + section.getBoundingClientRect().top - header.offsetHeight;
     const travel = section.offsetHeight - pin.offsetHeight;
-    scrollTo({ top: start + (revealed ? 0 : 0.97 * travel), behavior: "smooth" });
+    scrollTo({ top: Math.round(start + (revealed ? 0 : 0.97 * travel)), behavior: "smooth" });
   });
 
   function paint(p) {
@@ -142,22 +145,25 @@ function story(section) {
     const frame = Math.round(63 * step);
     const failed = section.classList.contains("no-frames");
     const hasFrame = !failed && motion && p > .005 && sequence.draw(frame, p > .06);
-    const open = ease(clamp((p - .68) / .13));
+    // Scrub the actual motion. Let CSS finish each dissolve even if the
+    // reader stops between scenes, so there is never a double image at rest.
+    const open = p >= (revealed ? .723 : .745);
     const hasPhoto = photo.complete && photo.naturalWidth > 0;
-    const blend = hasFrame ? ease(clamp((p - .08) / .048)) : 0;
+    const studio = hasFrame && p >= .092;
+    view.ariaHidden = String(!studio || open || userOrbit);
     view.hidden = canvas.hidden = !hasFrame;
-    section.style.setProperty("--studio", blend.toFixed(3));
-    section.style.setProperty("--home", hasPhoto ? open.toFixed(3) : 0);
+    section.style.setProperty("--studio", studio ? "1" : "0");
+    section.style.setProperty("--home", hasPhoto && open ? "1" : "0");
     if (!userOrbit && turn + step !== previous) {
       previous = turn + step;
       const path = .7 * ease(step) + .3 * step;
       const angle = from + (first - from) * turn + (to - first) * path;
-      const polar = elevation + (high - elevation) * turn + (end - high) * path;
-      viewer.setAttribute("camera-orbit", `${angle.toFixed(2)}deg ${polar.toFixed(2)}deg auto`);
+      const polar = elevation + (high - elevation) * turn + (end - high) * path - arc * Math.sin(Math.PI * path);
+      viewer.setAttribute("camera-orbit", `${angle.toFixed(2)}deg ${polar.toFixed(2)}deg ${distance}`);
     }
     // Keep manual rotation available between scrolls, including on touchscreens.
-    if (revealed !== (open > 0.5)) {
-      revealed = open > 0.5;
+    if (revealed !== open) {
+      revealed = open;
       section.classList.toggle("revealed", revealed);
       viewer.inert = revealed;
       lead.setAttribute("aria-hidden", String(revealed));
@@ -165,7 +171,7 @@ function story(section) {
       photo.setAttribute("aria-hidden", String(!revealed));
       label.textContent = revealed ? (viewer.loaded ? "Back to 3D" : "Back to view") : jump;
     }
-    section.classList.toggle("focus", p > .022 && p < .55 && (userOrbit || blend < .4));
+    section.classList.toggle("focus", p > .022 && p < .55 && (userOrbit || !studio));
     section.style.setProperty("--progress", p.toFixed(3));
     section.style.setProperty("--zoom", (1 + (turn+step) * .02).toFixed(3));
     section.style.setProperty("--float", `${motion ? -Math.sin(p * Math.PI) * 9 : 0}px`);

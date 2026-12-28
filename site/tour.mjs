@@ -1,5 +1,8 @@
 // Words and real CAD media for /devices. Camera angles are in degrees.
-// Hotspots use metres in the published GLBs' coordinate system.
+// The studio uses a square 36 mm sensor and 82 mm lens. Aim and distance
+// are the first Blender camera pose in glTF metres, in X, Z, -Y order.
+export const studioFov = 2 * Math.atan(18 / 82) * 180 / Math.PI;
+export const exposure = { band: 0.52, scale: 0.87, pillbox: 0.45, mirror: 0.53 };
 const media = (id) => ({
   film: `/devices/media/film/${id}.mp4`,
   poster: `/devices/media/film/${id}.jpg`,
@@ -12,6 +15,9 @@ export const family = media("family");
 export const devices = [
   {
     id: "band",
+    aim: [-0.00027291756, 0.031838596, 0.0011969088],
+    distance: 0.1808602,
+    arc: -18,
     name: "Band",
     headline: "Phone out of reach?",
     lead: "Hold the orange button for a hands-free call.",
@@ -26,6 +32,9 @@ export const devices = [
   },
   {
     id: "scale",
+    aim: [-0.003533185, -0.003895171, 0.023110582],
+    distance: 1.6759765,
+    arc: -15,
     name: "Scale",
     headline: "Hear your weight.",
     lead: "Step on. Listen. No bending down.",
@@ -40,6 +49,9 @@ export const devices = [
   },
   {
     id: "pillbox",
+    aim: [0.006611117, 0.03933116, 0.010906883],
+    distance: 0.7619215,
+    arc: 20,
     name: "Pill Box",
     headline: "Which cup is next?",
     lead: "The blue button opens one scheduled cup.",
@@ -54,6 +66,9 @@ export const devices = [
   },
   {
     id: "mirror",
+    aim: [0.013852365, 0.1994197, 0.01659863],
+    distance: 1.2429006,
+    arc: -4,
     name: "Mirror",
     headline: "Same spot. Same light.",
     lead: "Take a photo you can compare with yesterday’s.",

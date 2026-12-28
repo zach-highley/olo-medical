@@ -1,4 +1,4 @@
-import { resumeBuffered } from "./public/edition/playback.js";
+import { bufferedStart, resumeBuffered } from "./public/edition/playback.js";
 
 // Keep the poster and the original film URL usable even on a bad connection.
 // Discard callbacks when the visitor scrolls away or changes direction.
@@ -34,7 +34,9 @@ export function filmControl(dialog, video, direct) {
   function watch() {
     clear();
     if (dialog.open && !document.hidden && !video.paused && !video.ended) {
-      timer = setTimeout(recover, 6000);
+      // A buffered decoder needs no network grace period. Leave a slower
+      // connection time to fetch the first bytes before a single fresh load.
+      timer = setTimeout(recover, bufferedStart(video) ? 1500 : 6000);
     }
   }
   function play() {
@@ -56,6 +58,7 @@ export function filmControl(dialog, video, direct) {
     }
     if (retried) return fail();
     retried = true;
+    nudged = false;
     // Avoid reusing a stuck partial response in the media loader.
     video.setAttribute("src", original + "?retry=1");
     video.load();
@@ -65,6 +68,7 @@ export function filmControl(dialog, video, direct) {
     if (video.readyState < video.HAVE_FUTURE_DATA) recover();
   });
   video.addEventListener("waiting", watch);
+  video.addEventListener("loadeddata", watch);
   video.addEventListener("play", watch);
   video.addEventListener("playing", () => { direct.hidden = true; watch(); });
   video.addEventListener("timeupdate", () => {
@@ -78,7 +82,7 @@ export function filmControl(dialog, video, direct) {
   video.addEventListener("error", fail);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) clear();
-    else if (video.readyState < video.HAVE_FUTURE_DATA) watch();
+    else if (video.readyState < video.HAVE_FUTURE_DATA || video.currentTime < 0.15) watch();
   });
   dialog.addEventListener("close", () => {
     visit++;
