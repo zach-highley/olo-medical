@@ -16,16 +16,15 @@ test("four patient actions connect the home page, tour, and gallery", () => {
     assert.ok(photo.length < 275 * 1024, device.home);
     assert.ok(html.includes(device.headline));
     assert.ok(html.includes(device.photo));
-    assert.ok(html.includes(device.detail));
     assert.ok(html.includes(device.lead));
-    assert.ok(device.detail.split(" ").length <= 13);
+    assert.ok(html.includes(device.description));
     assert.ok(device.lead.split(" ").length <= 12);
   }
   assert.doesNotMatch(html + gallery, /see inside|cutaway|circuit board|components|exploded|sensors|electronics|carousel/i);
-  assert.equal(html.match(/See it at home/g)?.length, 4);
+  assert.equal(html.match(/data-routine=/g)?.length, 4);
   assert.match(html, /Concept · No call service/);
   assert.match(gallery, /An empty cup cannot tell us/);
-  assert.match(html, /Example screens and voice/);
+  assert.match(html, /Fictional story/);
   assert.match(read("/about/index.html").toString(), /synthetic Scale voice/);
 });
 
@@ -89,13 +88,12 @@ test("camera fits every vertex at every rotation, including portrait screens", (
       }
     }
     assert.ok(furthest > radius * 0.8 && furthest < radius * 0.99, id);
-    assert.ok(html.includes(`camera-target="${aim.map(t => t + "m").join(" ")}"`));
-    for (const page of [html, gallery]) assert.ok(page.includes(`exposure="${exposure[id]}"`));
+    assert.ok(gallery.includes(`exposure="${exposure[id]}"`));
   }
 });
 
 test("each film starts with metadata and fits within two megabytes", () => {
-  for (const { film } of [family, ...devices]) {
+  for (const { film } of [family, ...devices, ...devices.map(d => ({ film: d.routine }))]) {
     const bytes = read(film);
     const header = bytes.indexOf("moov");
     assert.ok(header > 0 && header < bytes.indexOf("mdat"), film);

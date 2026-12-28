@@ -66,7 +66,7 @@ const showroom = `<section id="designs" class="horizon" aria-labelledby="designs
     <p class="label">In development</p>
     <h2 id="designs-title">Life at home.</h2>
   </div>
-  <a class="solid" href="/devices">See all four in 3D ${arrow}</a>
+  <a class="solid" href="/devices#band">See the four ideas ${arrow}</a>
   <nav aria-label="Device chapters">
     ${devices.map(d => `<a href="/devices#${d.id}" id="design-${d.id}">
       <img src="${d.home}" alt="" width="1254" height="1254" loading="lazy">

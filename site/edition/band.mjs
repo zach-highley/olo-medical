@@ -68,7 +68,7 @@ export function band(html) {
     `<aside class="next-band measure screen-only">
       <div><p class="kicker">Separate concept</p><h2>Olo Band.</h2>
       <p>This design is still in development. It has no working call service.</p>
-      <a class="action" href="/devices#band">Turn the model ${arrow}</a></div>
+      <a class="action" href="/devices#band">See the idea at home ${arrow}</a></div>
       <img width="864" height="864" loading="lazy" decoding="async" src="/devices/media/motion/band-poster.webp" alt="Olo Band concept with a coral button">
     </aside>`,
   ]);

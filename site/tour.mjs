@@ -1,4 +1,4 @@
-// Words and real CAD media for /devices. Camera angles are in degrees.
+// Short films for the tour and the geometry behind the optional gallery.
 // The studio uses a square 36 mm sensor and 82 mm lens. Aim and distance
 // are the first Blender camera pose in glTF metres, in X, Z, -Y order.
 export const studioFov = 2 * Math.atan(18 / 82) * 180 / Math.PI;
@@ -20,9 +20,8 @@ export const devices = [
     arc: -18,
     name: "Band",
     headline: "Phone out of reach?",
-    lead: "Hold the orange button for a hands-free call.",
-    detail: "Talk from your wrist while your phone stays on the table.",
-    reveal: "Hands-free calling",
+    lead: "Hold one button to call for help from your wrist.",
+    description: "A finger presses an illustrated orange button on a band. A call symbol lights up.",
     photo: "A hand reaches for the orange button on a wristband at home.",
     alt: "Olo Band with an orange help button on the wristband",
     action: "The wristband turns to show a glowing call icon.",
@@ -37,9 +36,8 @@ export const devices = [
     arc: -15,
     name: "Scale",
     headline: "Hear your weight.",
-    lead: "Step on. Listen. No bending down.",
-    detail: "You can also read the number in large digits.",
-    reveal: "Example · 163.5 pounds",
+    lead: "Step on and hear the number without bending down.",
+    description: "A person steps onto a scale. An example display reads 163.5 pounds.",
     photo: "Feet on a scale with a large display reading 163.5 pounds.",
     alt: "Olo Scale with a wide display at the toe",
     action: "A dark glass scale turns to show the same reading in large digits.",
@@ -53,10 +51,9 @@ export const devices = [
     distance: 0.7619215,
     arc: 20,
     name: "Pill Box",
-    headline: "Which cup is next?",
-    lead: "The blue button opens one scheduled cup.",
-    detail: "At 8 a.m., only the morning cup comes to the door.",
-    reveal: "One cup at a time",
+    headline: "Just the morning cup.",
+    lead: "One button would open only the cup that’s due.",
+    description: "Hands sort a weekly organizer. At 8 a.m., the blue button would open the morning cup.",
     photo: "A finger hovers over the blue button beside one small cup.",
     alt: "Olo Pill Box with a blue TAKE button and one small door",
     action: "The door lifts at the front of the pill box beside the blue button.",
@@ -70,10 +67,9 @@ export const devices = [
     distance: 1.2429006,
     arc: -4,
     name: "Mirror",
-    headline: "Same spot. Same light.",
-    lead: "Take a photo you can compare with yesterday’s.",
-    detail: "Tilt to match the angle. Choose who sees it.",
-    reveal: "Guided framing",
+    headline: "What changed since yesterday?",
+    lead: "Match the angle and light for two photos you can compare.",
+    description: "A woman turns toward her mirror. Guides line up the next photo.",
     photo: "A woman lines up her face with the lit mirror at home.",
     alt: "Olo Mirror photo stand with a tilting head and lens shutter",
     action: "The round light tilts toward the person taking the photo.",
@@ -82,8 +78,14 @@ export const devices = [
     normal: "0 0 1",
     label: "Lens shutter",
   },
-].map((device) => ({ ...device, ...media(device.id), home: `/edition/at-home-${device.id}.webp`, model: `/devices/media/models/${device.id}.glb` }));
+].map((device) => ({ ...device, ...media(device.id), routine: `/devices/media/film/${device.id}-home.mp4`, home: `/edition/at-home-${device.id}.webp`, model: `/devices/media/models/${device.id}.glb` }));
 
-export const mediaPaths = [family, ...devices].flatMap((set) => [
+const galleryPaths = [family, ...devices].flatMap((set) => [
   set.film, set.poster, set.still, set.hero, ...(set.model ? [set.model] : []),
 ]);
+
+export const film = "/devices/media/film/five-fifteen.mp4";
+export const captions = film.replace(/mp4$/, "vtt");
+export const images = Object.fromEntries(["carolina", "sanfrancisco", "papers", "pen"]
+  .map(name => [name, `/devices/media/img/${name}.webp`]));
+export const mediaPaths = [...galleryPaths, film, captions, ...Object.values(images), ...devices.map(d => d.routine)];

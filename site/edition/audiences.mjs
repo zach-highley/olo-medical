@@ -115,11 +115,12 @@ function rehearsal([intro, exercise, repeat]) {
 }
 
 function about([hero, people, heart, privacy, images, contact]) {
-  const credit = "<p>The four devices are concepts. The 3D views use design drawings. The scenes at home, screen examples and synthetic Scale voice illustrate how they might work.</p>";
+  const credit = `<p>Our family stories use AI-generated illustrations and computer voices. The people in those stories are fictional. The device films combine licensed footage of everyday routines with digital illustrations. The four custom devices are unbuilt concepts. The 3D views, screen examples and synthetic Scale voice show design ideas.</p>
+      <p><a href="https://github.com/zach-highley/olo-medical/tree/main/site/film" rel="noreferrer">Film credits</a></p>`;
   return [
     edit(hero, "Between visits.", "We’re building Olo Heart to help people explain what changed after bypass surgery."),
     people, fold("Why start with the heart?", heart),
-    fold("Privacy and sharing", privacy), fold("About the images", images.replace("<p>The screen", credit + "<p>The screen")), contact,
+    fold("Privacy and sharing", privacy), fold("About the images", images.replace(/<p>The scenes on this site[\s\S]*?<\/p>/, credit)), contact,
   ];
 }
 

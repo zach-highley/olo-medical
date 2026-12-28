@@ -1,14 +1,17 @@
 # Olo Medical
 
-[Try the devices at home](https://olomedical.com/devices) · [Hear the scale](https://olomedical.com/devices#scale) · [Read a wristband screen](https://olomedical.com/wristband/)
+[Watch Dad’s story](https://olomedical.com/devices) · [What can his daughter see?](https://olomedical.com/devices#family) · [Hear the scale](https://olomedical.com/devices#scale) · [Read a wristband screen](https://olomedical.com/wristband/)
+
+It’s 5:15 am in San Francisco and Dad’s text has just arrived from North Carolina. Watch the [51-second fictional story](site/public/devices/media/film/five-fifteen.mp4) or [read the transcript](https://olomedical.com/devices#transcript). Olo Heart is in private testing. Dad reviews a request and can send it himself in Messages. Sharing a check-in with his daughter is a concept.
 
 The four custom devices are design studies. The illustrations show intended use. No call, monitoring, diagnosis or treatment service is available here. The wristband guide covers a separate device.
 
 ## Explore
 
-- Scroll to turn a device and see an example at home. Scroll back, tap the buttons or use the [gallery](https://olomedical.com/devices/notes) for stills, films and 3D controls.
+- Compare [before and after Olo](https://olomedical.com/devices#message). Watch [four ideas for home](https://olomedical.com/devices#ideas). See the [film credits and editing source](site/film).
+- Use the [gallery](https://olomedical.com/devices/notes) for stills, films and 3D controls.
 - On the wristband page, tap a number for an explanation. Print the page to keep all three explanations.
-- View the [at-home screenshots, phone timing and live checks](reports/at-home.md).
+- The [earlier 3D tour report](reports/at-home.md) documents a previous release.
 - See the [design research](reports/design-research.md), [rendering process](site/render) and [Band development checks](band).
 
 ## Check the site

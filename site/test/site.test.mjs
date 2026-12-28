@@ -7,6 +7,7 @@ import { devices, family, mediaPaths } from "../tour.mjs";
 
 const pub = (path) => fileURLToPath(new URL(`../public${path}`, import.meta.url));
 const html = readFileSync(pub("/devices.html"), "utf8");
+const gallery = readFileSync(pub("/devices/notes.html"), "utf8");
 const count = (dir, ext) => readdirSync(pub(dir)).filter((name) => name.endsWith(ext)).length;
 
 test("every film, still and model on the page is in the folder, and nothing extra", () => {
@@ -15,16 +16,18 @@ test("every film, still and model on the page is in the folder, and nothing extr
   const on = (ext) => mediaPaths.filter((path) => path.endsWith(ext)).length;
   assert.equal(count("/devices/media/models", ".glb"), on(".glb"));
   assert.equal(count("/devices/media/film", ".mp4"), on(".mp4"));
+  assert.equal(count("/devices/media/film", ".vtt"), 1);
   assert.equal(count("/devices/media/film", ".jpg"), on(".jpg"));
-  assert.equal(count("/devices/media/img", ".webp"), devices.length + 1);
+  assert.equal(count("/devices/media/img", ".webp"), mediaPaths.filter(s => s.startsWith("/devices/media/img/")).length);
   assert.equal(count("/devices/media/motion", ".webp"), devices.length * 9 + 1);
 });
 
-test("the page shows every device with a model and a film", () => {
+test("the story shows each routine and leaves every model and original film in the gallery", () => {
   for (const device of devices) {
     assert.ok(html.includes(`id="${device.id}"`), device.id);
-    assert.ok(html.includes(`src="${device.model}"`), device.model);
-    assert.ok(html.includes(`src="${device.film}"`), device.film);
+    assert.ok(html.includes('src="' + device.routine + '"'), device.routine);
+    assert.ok(gallery.includes('src="' + device.model + '"'), device.model);
+    assert.ok(gallery.includes('src="' + device.film + '"'), device.film);
   }
 });
 
@@ -40,8 +43,8 @@ test("every file the page loads is on this site and exists", () => {
   }
 });
 
-test("the page says plainly that nothing is built and asks search engines to skip it", () => {
-  assert.ok(html.includes("Nothing on this page has been built, tested or offered for sale."));
+test("the story separates the app and the unbuilt concepts and asks search engines to skip it", () => {
+  assert.ok(html.includes("These four designs haven’t been built or tested. They’re not for sale."));
   assert.ok(html.includes('<meta name="robots" content="noindex, nofollow">'));
   assert.match(readFileSync(pub("/_headers"), "utf8"), /X-Robots-Tag: noindex, nofollow/);
   // No crawler file of our own: the Olo Medical site's answer is passed through,
@@ -73,7 +76,7 @@ test("each device has a film and 64 transparent square frames, eight to a sheet"
   transparentWebP(family.hero, 1600, 1000);
   for (const d of devices) {
     assert.ok(html.includes(`href="#${d.id}"`));
-    assert.ok(html.includes(`href="${d.film}"`));
+    assert.ok(gallery.includes(`href="${d.film}"`));
     assert.ok(d.orbit.length === 6 && d.orbit.every(Number.isFinite));
     transparentWebP(d.hero, 864, 864);
     for (let i = 0; i < 8; i++) {
@@ -82,17 +85,14 @@ test("each device has a film and 64 transparent square frames, eight to a sheet"
   }
 });
 
-test("the tour keeps visible fallbacks, model annotations and accessible film controls", () => {
-  assert.equal(html.match(/<canvas width="864" height="864" role="img"/g)?.length, devices.length);
-  assert.equal(html.match(/data-visibility-attribute="visible"/g)?.length, devices.length);
-  assert.equal(html.match(/<dialog aria-label=/g)?.length, devices.length + 1);
-  assert.equal(html.match(/muted playsinline preload="none" controls/g)?.length, devices.length + 1);
-  for (const { film } of [family, ...devices]) {
-    assert.ok(html.includes(`<a class="direct" href="${film}" hidden>`), film);
-  }
-  for (const { hero, label } of devices) {
-    assert.ok(html.includes(`slot="poster" src="${hero}"`), hero);
-    assert.ok(html.includes(`<span class="feature">${label}</span>`), label);
+test("the family film has no model dependency and each short has a fallback", () => {
+  assert.doesNotMatch(html, /model-viewer|\.glb|media\/motion|<canvas|Drag to turn|Play 3D/);
+  assert.equal(html.match(/<dialog /g)?.length, 1);
+  assert.equal(html.match(/muted playsinline preload="none"/g)?.length, devices.length);
+  assert.equal(html.match(/<video /g)?.length, devices.length + 1);
+  for (const { home, routine } of devices) {
+    assert.ok(html.includes('src="' + home + '"'));
+    assert.ok(html.includes('href="' + routine + '"'));
   }
 });
 

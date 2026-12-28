@@ -2,135 +2,103 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { devices } from "../tour.mjs";
-
 const web = createRequire(import.meta.url);
 const { chromium, webkit, devices: profiles } = web(process.env.PLAYWRIGHT_CORE || "@playwright/test");
 const origin = "https://olomedical.com";
+const files = ["/nav.js", "/edition/site.css", "/edition/scale-example.mp3", ...devices.map(d => d.home)];
 
-async function go(page, id, position) {
-  await page.evaluate(([id, position]) => {
-    const story = document.getElementById(id);
-    const first = scrollY + story.getBoundingClientRect().top - document.querySelector("header").offsetHeight;
-    const distance = story.offsetHeight - story.querySelector(".pin").offsetHeight;
-    scrollTo({ top: first + distance * position, behavior: "instant" });
-  }, [id, position]);
-  await page.waitForFunction(([id, target]) => {
-    const p = document.getElementById(id).style.getPropertyValue("--progress");
-    return p && Math.abs(Number(p) - target) < 0.004;
-  }, [id, position]);
-}
-
-async function checkShortcut(page) {
-  const requested = [];
-  const record = request => {
-    if (request.url().includes("-turn-")) requested.push(request.url());
-  };
-  page.on("request", record);
-  const jump = page.locator("#band .jump");
-  await jump.focus();
-  await page.keyboard.press("Enter");
+async function film(page, interact) {
+  const story = page.locator(".cinema video");
+  assert.equal(await story.evaluate(v => v.paused && !v.autoplay), true);
+  await interact("[data-watch]");
   await page.waitForFunction(() => {
-    const band = document.getElementById("band");
-    const photo = band.querySelector(".at-home img");
-    return photo.complete && photo.naturalWidth && getComputedStyle(photo.parentElement).opacity === "1" &&
-      Number(band.style.getPropertyValue("--progress")) > .965;
+    const v = document.querySelector(".cinema video");
+    return v.closest("dialog").open && v.currentTime > .2 && !v.paused;
   });
-  await page.keyboard.press("Enter");
-  await page.waitForFunction(() => {
-    const band = document.getElementById("band");
-    return getComputedStyle(band.querySelector(".stage")).opacity === "1" &&
-      Number(band.style.getPropertyValue("--progress")) < .004;
+  await page.waitForFunction(() => document.querySelector("track").readyState === 2);
+  const result = await story.evaluate(v => {
+    const track = v.textTracks[0];
+    return [v.videoWidth, v.videoHeight, Math.round(v.duration), track.kind, track.language, track.cues.length];
   });
-  page.off("request", record);
-  assert.deepEqual(requested, [], "opening the photo directly should skip scroll frames");
+  assert.deepEqual(result, [1200, 1000, 51, "captions", "en", 22]);
+  await interact(".cinema [data-read]");
+  await page.waitForFunction(() => !document.querySelector("dialog").open &&
+    document.querySelector(".cinema video").paused && document.querySelector("#transcript").open);
+  assert.match(await page.locator("#transcript").innerText(), /ask the nurse/);
 }
 
-async function checkStory(page, device) {
-  const { id, orbit } = device;
-  // The original check skipped lazy viewers on narrow screens by visiting only
-  // the films. Require a visible canvas and a changed camera for each device.
-  await go(page, id, 0);
-  const story = page.locator("#" + id);
-  const v = await story.locator("model-viewer").elementHandle();
-  await page.waitForFunction((m) => m.loaded && m.modelIsVisible &&
-    [...m.shadowRoot.querySelectorAll("canvas")].some(c => c.width && c.height && c.clientWidth) &&
-    !m.querySelector('img[slot="poster"]').getClientRects().length, v);
-  const start = await v.evaluate(m => m.getCameraOrbit().theta);
-  // Even a short first scroll should turn the product by several degrees.
-  await go(page, id, 0.034);
-  await page.waitForFunction(([m, start]) => Math.abs(m.getCameraOrbit().theta - start) > 0.07, [v, start]);
-  // Pausing halfway through either handoff must leave a single clear image.
-  await go(page, id, 0.104);
-  await page.waitForFunction(id => {
-    const chapter = document.getElementById(id);
-    const opacity = selector => getComputedStyle(chapter.querySelector(selector)).opacity;
-    return opacity(".demo") === "1" && opacity(".stage") === "0";
-  }, id);
-  await go(page, id, 0.225);
-  await page.waitForFunction(([m, start]) => Math.abs(m.getCameraOrbit().theta - start) > 0.25, [v, start]);
-  const canvas = await story.locator(".demo canvas").elementHandle();
-  await page.waitForFunction(c => {
-    const pixels = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
-    return pixels[3] === 0 && pixels.some((v, i) => i % 4 === 3 && v === 255);
-  }, canvas);
-  await go(page, id, 0.75);
-  await page.waitForFunction(id => {
-    const chapter = document.getElementById(id);
-    const opacity = selector => getComputedStyle(chapter.querySelector(selector)).opacity;
-    return opacity(".at-home") === "1" && opacity(".demo") === "0" && opacity(".stage") === "0";
-  }, id);
-  await go(page, id, 0.97);
-  await page.waitForFunction(id => {
-    const chapter = document.getElementById(id);
-    return chapter.classList.contains("revealed") && chapter.querySelector(".at-home img").naturalWidth &&
-      parseFloat(getComputedStyle(chapter.querySelector(".at-home")).opacity) > .98;
-  }, id);
-  assert.equal(await story.locator(".detail").innerText(), device.detail);
-  await go(page, id, 0);
-  await page.waitForFunction(([m, angle]) => !m.inert &&
-    Math.abs(m.getCameraOrbit().theta - angle) < 0.02, [v, orbit[0] * Math.PI / 180]);
-  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, id);
+async function compare(page, interact) {
+  for (const side of ["before", "after"]) {
+    await interact("[data-compare=" + side + "]");
+    assert.equal(await page.locator("[data-version=" + side + "]").isVisible(), true);
+    assert.equal(await page.locator("[data-version]:visible").count(), 1);
+  }
+  await interact('.chapters [href="#family"]');
+  const text = page.locator("[data-sample]");
+  for (const [key, expected] of [["note", /help with a call/], ["time", /8:06 am/]]) {
+    await interact("[data-share=" + key + "]");
+    assert.match(await text.textContent(), expected);
+    assert.equal(await page.locator("[data-share=" + key + "]").getAttribute("aria-pressed"), "true");
+  }
+  assert.match(await page.locator("#family").innerText(), /No remote monitoring/);
 }
 
-async function checkFilm(page, selector) {
-  const section = page.locator(selector);
-  const button = section.locator(".watch");
-  await button.focus();
-  await page.keyboard.press("Enter");
-  const video = await section.locator("dialog[open] video").elementHandle();
-  await page.waitForFunction(v => v.currentTime > 0.2 && !v.paused, video);
-  await page.keyboard.press("Escape");
-  await page.waitForFunction(v => v.paused && !v.closest("dialog").open, video);
-  assert.ok(await button.evaluate(b => b === document.activeElement), selector);
+async function routines(page, interact) {
+  for (const { id } of devices) {
+    const selector = "#" + id;
+    await interact('.chapters [href="' + selector + '"]');
+    await page.locator(selector + " .clip").evaluate(e => e.scrollIntoView({ block: "center" }));
+    const v = await page.locator(selector + " video").elementHandle();
+    await page.waitForFunction(m => m.classList.contains("show") && m.currentTime > .2 && !m.paused, v);
+    assert.deepEqual(await v.evaluate(m => [m.videoWidth, m.videoHeight, m.muted, m.loop]), [1080, 960, true, false]);
+    await interact(selector + " .toggle");
+    await page.waitForFunction(m => m.paused && !m.ended, v);
+    const t = await v.evaluate(m => m.currentTime);
+    await interact(selector + " .toggle");
+    await page.waitForFunction(([m, t]) => !m.paused && m.currentTime > t + .18, [v, t]);
+    assert.equal(await page.locator(".routine video").evaluateAll(all => all.filter(m => !m.paused).length), 1);
+  }
 }
 
-async function run(engine, options) {
+async function run(engine, profile) {
   const browser = await engine.launch();
   try {
-    const page = await browser.newPage({ ...options, reducedMotion: "no-preference", serviceWorkers: "block" });
-    const errors = [];
-    page.on("pageerror", error => errors.push(error.message));
+    const page = await browser.newPage({ ...profile, reducedMotion: "no-preference", serviceWorkers: "block" });
+    const errors = [], requests = [];
+    page.on("pageerror", e => errors.push(e.message));
+    page.on("response", r => { if (r.status() >= 400) errors.push(r.status()); });
     page.setDefaultTimeout(20_000);
     await page.route("**/*", route => {
-      const request = route.request();
-      const url = new URL(request.url());
-      const files = ["/nav.js", "/edition/site.css", "/edition/scale-example.mp3", ...devices.map(d => d.home)];
+      const r = route.request(), url = new URL(r.url());
+      if (["data:", "blob:"].includes(url.protocol)) return route.continue();
       const allowed = url.origin === origin && (/^\/devices(\/|$)/.test(url.pathname) ||
-        files.includes(url.pathname)) && request.method() === "GET";
-      if (allowed || ["data:", "blob:"].includes(url.protocol)) return route.continue();
+        files.includes(url.pathname)) && r.method() === "GET";
+      if (allowed) {
+        requests.push(url.pathname);
+        return route.continue();
+      }
       errors.push("Unexpected request outside the public tour");
       return route.abort();
     });
     await page.goto(origin + "/devices");
-    await checkShortcut(page);
-    for (const device of devices) {
-      await checkStory(page, device);
-      await checkFilm(page, "#" + device.id);
-    }
-    await page.locator(".family").scrollIntoViewIfNeeded();
-    await checkFilm(page, ".family");
+    await page.waitForSelector("[data-compare=after]", {state: "attached"});
+    assert.equal(requests.some(p => p.endsWith(".mp4")), false, "videos wait for interest");
+    const interact = async selector => {
+      const node = page.locator(selector);
+      if (profile.hasTouch) await node.tap();
+      else {
+        await node.focus();
+        await page.keyboard.press("Enter");
+      }
+    };
+    await film(page, interact);
+    await compare(page, interact);
+    await routines(page, interact);
+    assert.equal(requests.some(p => /\.glb$|model-viewer|-turn-/.test(p)), false);
+    assert.deepEqual(await page.context().cookies(), []);
     assert.deepEqual(errors, []);
-    console.log("TEST", engine.name(), page.viewportSize(), "4 turns, at-home scenes, reversals and 5 film controls passed");
+    console.log("TEST", engine.name(), browser.version(), page.viewportSize(),
+      "caption track, transcript, before/after, family choices and four play/pause controls passed");
   } finally {
     await browser.close();
   }
