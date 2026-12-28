@@ -1,44 +1,71 @@
-// These controls only choose a design. All four destinations work without JavaScript.
-const section = document.querySelector("#designs");
-if (section) {
-  const buttons = Array.from(section.querySelectorAll("button[aria-controls]"));
-  const objects = buttons.map(button => document.getElementById(button.getAttribute("aria-controls")));
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let active = -1;
-  function show(index) {
-    if (active === index) return;
-    const previous = active;
-    active = index;
-    buttons.forEach((button, i) => {
-      button.setAttribute("aria-pressed", (i === active).toString());
-      objects[i].hidden = i !== active;
-    });
-    section.dataset.design = objects[index].id.slice(7);
-    const visual = objects[index].querySelector("img");
-    if (previous !== -1 && !reduced.matches) {
-      visual.animate?.([
-        { opacity: .4, translate: (index > previous ? "18px" : "-18px") + " 0" },
-        { opacity: 1, translate: "0 0" }
-      ], { duration: 270, easing: "ease-out" });
+// A fictional check-in. No form fields, cookies, analytics, storage or requests.
+const phone = document.querySelector(".handset");
+if (phone) {
+  const choices = phone.querySelector(".try-options");
+  const value = phone.querySelector(".slip strong");
+  choices.addEventListener("click", event => {
+    const selected = event.target.closest("button");
+    if (!selected) return;
+    for (const option of choices.children) option.setAttribute("aria-pressed", String(option === selected));
+    value.textContent = selected.dataset.answer;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      value.parentElement.animate?.([{ opacity: .7, transform: "translateY(3px)" }, { opacity: 1 }], { duration: 250 });
     }
+  });
+  choices.hidden = false;
+
+  // Only the studio objects move. Track the document, never capture a scroll or pointer.
+  const studio = phone.closest(".studio");
+  const opening = studio.closest(".opening");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let frame;
+  function position() {
+    frame = undefined;
+    const { y, height } = opening.getBoundingClientRect();
+    const progress = reduce.matches ? 0 : Math.min(1, Math.max(0, -y / height));
+    studio.style.setProperty("--travel", progress.toFixed(4));
   }
-  buttons.forEach((button, i) => {
-    button.addEventListener("click", () => show(i));
-    button.addEventListener("keydown", event => {
-      if (event.altKey || event.metaKey || event.ctrlKey) return;
-      const total = buttons.length;
-      const index = { ArrowLeft: (i + total - 1) % total, ArrowRight: (i + 1) % total, Home: 0, End: total - 1 }[event.key];
-      if (index === undefined) return;
-      event.preventDefault();
-      show(index);
-      buttons[index].focus({ preventScroll: true });
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(position);
+  }
+  function follow() {
+    if (reduce.matches) removeEventListener("scroll", schedule);
+    else addEventListener("scroll", schedule, { passive: true });
+    schedule();
+  }
+  reduce.addEventListener?.("change", follow);
+  follow();
+  addEventListener("resize", schedule);
+
+  const film = document.querySelector(".top-film");
+  if (film?.showModal) {
+    const player = film.querySelector("video");
+    const link = document.querySelector("[data-story]");
+    link.addEventListener("click", e => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      e.preventDefault();
+      film.showModal();
+      player.currentTime = 0;
+      player.play().catch(() => { player.controls = true; });
     });
-  });
-  const initial = objects.findIndex(node => "#" + node.id === location.hash);
-  show(Math.max(0, initial));
-  section.querySelector(".switches").hidden = false;
-  addEventListener("hashchange", () => {
-    const i = objects.findIndex(node => "#" + node.id === location.hash);
-    if (i >= 0) show(i);
-  });
+    film.addEventListener("click", e => {
+      if (e.target === film || e.target.closest("[data-close-film]")) film.close();
+    });
+    film.addEventListener("close", () => player.pause());
+    addEventListener("pagehide", () => film.close());
+    document.addEventListener("visibilitychange", () => { if (document.hidden) player.pause(); });
+  }
 }
+
+// Open the correct section on direct, in-page and history navigation.
+function reveal() {
+  const el = document.getElementById(location.hash.slice(1));
+  if (!el) return;
+  let changed = false;
+  for (let parent = el; parent; parent = parent.parentElement) {
+    if (parent.tagName === "DETAILS" && !parent.open) { parent.open = true; changed = true; }
+  }
+  if (changed) el.scrollIntoView({ block: "start" });
+}
+addEventListener("hashchange", reveal);
+reveal();

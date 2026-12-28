@@ -1,41 +1,85 @@
-import { devices } from "../tour.mjs";
+import { devices, family } from "../tour.mjs";
+import { arrow, play } from "./navigation.mjs";
+import { render, sections, fold } from "./parts.mjs";
 
-const note = {
-  band: "A large button, a speaker and two microphones for a hands-free call.",
-  scale: "Four corner sensors and a display designed to read your weight aloud.",
-  pillbox: "A carousel brings one of 28 cups to the door.",
-  mirror: "A tilting light and a sliding shutter help frame the same photo again.",
-};
-const designs = devices.map(({ id, name, hero, alt }) => `
-  <article id="design-${id}" class="object" aria-labelledby="name-${id}">
-    <div class="object-copy">
-      <h3 id="name-${id}">Olo ${name}</h3>
-      <p>${note[id]}</p>
-      <a class="action" href="/devices#${id}">Explore in 3D <span aria-hidden="true">↗</span><span class="sr"> · Olo ${name}</span></a>
+const kit = `<div class="studio">
+  <a class="worn" href="/wristband/#readings" aria-label="Explore the example wristband screen">
+    <span class="strap"></span><span class="dial">
+      <img src="/assets/reading.png" alt="Example wristband screen with heart rate, estimated oxygen and time" width="212" height="520" fetchpriority="high">
+    </span>
+  </a>
+  <section class="handset" aria-labelledby="try-title">
+    <div class="phone-screen">
+      <div class="phone-time" aria-hidden="true">10:09<span></span></div>
+      <p class="day"><img src="/heart/mark.svg" width="30" height="30" alt=""> Day 7 at home</p>
+      <h2 id="try-title">How do I feel since leaving the hospital?</h2>
+      <div class="try-options" role="group" aria-label="Change the example note" hidden>
+        <button type="button" aria-pressed="false" data-answer="somewhat worse">Worse</button>
+        <button type="button" aria-pressed="false" data-answer="about the same">Same</button>
+        <button type="button" aria-pressed="true" data-answer="somewhat better">Better</button>
+      </div>
+      <div class="slip">
+        <p>Note for my call</p>
+        <p aria-live="polite" aria-atomic="true">I feel <strong>somewhat better</strong>. Yesterday I got dressed mostly on my own.</p>
+      </div>
+      <a class="full-check" href="/heart/#check-in">Try both questions ${arrow}</a>
+      <span class="example-stamp">Example · Nothing is sent</span>
     </div>
-    <a class="object-photo" href="/devices#${id}" tabindex="-1" aria-hidden="true">
-      <img src="${hero}" alt="${alt}" width="864" height="864" loading="lazy" decoding="async">
-    </a>
-  </article>`).join("");
+  </section>
+</div>`;
 
-export const showroom = `<section id="designs" class="display-case screen-only" aria-labelledby="designs-title">
-  <div class="measure showcase">
-    <div class="shelf-header">
-      <h2 id="designs-title">Designs for home</h2>
-      <a href="/devices/notes#status">Prototype plan <span aria-hidden="true">↗</span></a>
+const start = `<section class="opening" aria-labelledby="headline">
+  <div class="launch">
+    <div class="promise">
+      <p class="label">Olo Heart</p>
+      <h1 id="headline">Home after <br>bypass.</h1>
+      <p class="intro-line">Your wristband counts steps. A daily check-in helps you tell your doctor how you feel.</p>
+      <div class="routes-home">
+        <a class="solid" href="#example-call">${play} Hear a call</a>
+        <a href="#example-chat">Try a chat ${arrow}</a>
+      </div>
+      <p class="honest">Fictional examples · No live care</p>
     </div>
-    <div class="switches" aria-label="Choose a design" role="group" hidden>
-      ${devices.map(({ id, name }, i) => `<button type="button" aria-controls="design-${id}" aria-pressed="${i === 0}">${name}</button>`).join("")}
-    </div>
-    <div class="objects">${designs}</div>
-    <p class="disclosure">Concepts only. No devices for sale or active call service.</p>
+    ${kit}
   </div>
 </section>`;
 
+const story = `<section id="example" class="patient-film">
+  <img loading="lazy" src="/assets/heart.webp" alt="Thomas fastening his shirt in the morning" width="1921" height="819">
+  <div class="story-words">
+    <p class="label">Thomas’s story</p>
+    <h2>More steps.<br>Still tired.</h2>
+    <a class="solid" data-story href="/heart/#call">${play} Watch 45 seconds</a>
+  </div>
+  <dialog class="top-film" aria-label="Thomas’s fictional call">
+    <button type="button" data-close-film aria-label="Close film" autofocus>×</button>
+    <video width="1200" height="1500" controls playsinline preload="none" aria-label="Thomas’s check-in and his call to the surgery team">
+      <source src="/assets/the-call.mp4" type="video/mp4">
+      <track kind="descriptions" src="/assets/the-call.vtt" srclang="en" label="English">
+    </video>
+    <a href="/heart/#call">Read the five steps ${arrow}</a>
+  </dialog>
+</section>`;
+
+const showroom = `<section id="designs" class="horizon" aria-labelledby="designs-title">
+  <div>
+    <p class="label">In development</p>
+    <h2 id="designs-title">Meet the devices.</h2>
+    <a class="solid" href="/devices">Explore in 3D ${arrow}</a>
+    <p class="honest">Concepts only · No sales or call service</p>
+  </div>
+  <a class="set" href="/devices" tabindex="-1" aria-hidden="true">
+    <img src="${family.hero}" alt="" width="1600" height="1000" loading="lazy">
+  </a>
+  <nav aria-label="Device chapters">
+    ${devices.map(d => `<a href="/devices#${d.id}" id="design-${d.id}">${d.name} ${arrow}</a>`).join("")}
+  </nav>
+</section>`;
+
 export function home(html) {
-  return html
-    .replace("When something feels different, it can be hard to know what to say. Olo Heart helps you find the words to call your surgery team.",
-      "Practice describing how you feel before you call your surgery team.")
-    .replace('  <section class="measure block field" id="example">', `  ${showroom}
-  <section class="measure block field" id="example">`);
+  const [, , , familyGuide, , voice, room] = sections(html);
+  if (!voice?.includes("data-static-voice") || !room?.includes("<dialog")) throw Error("Voice panels moved");
+  return render(html, [start, story, showroom, fold("For family and friends", familyGuide), voice, room])
+    .replace(/  <(?:link|script) [^>]*\/for\/hospitals\/value\.(?:css|mjs)">(?:<\/script>)?\n/g, "")
+    .replace('<a href="/for/hospitals/">Hospitals', '<a id="readmissions" href="/for/hospitals/#readmissions"><span id="case-question">Hospitals</span>');
 }

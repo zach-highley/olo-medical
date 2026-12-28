@@ -9,7 +9,7 @@
   --ink: #102830;
   --sub: #394f56;
   --teal: #006c61;
-  --nav: 68px;
+  --nav: calc(var(--bar-height, 70px) + 46px);
   --gutter: clamp(24px, 6.6vw, 128px);
   --height: calc(100vh - var(--nav));
   --height: calc(100svh - var(--nav));
@@ -27,30 +27,15 @@ a { color: inherit; text-decoration: none }
 button { border: 0; font: inherit; color: inherit; padding: 0; background: transparent; cursor: pointer }
 a:focus-visible, button:focus-visible, model-viewer:focus-within { outline: 3px solid var(--teal); outline-offset: 4px }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-header {
-  height: var(--nav);
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: rgb(249 251 251 / 96%);
-  -webkit-backdrop-filter: blur(22px);
-  backdrop-filter: blur(22px);
-  border-bottom: 1px solid #132d3212;
+.chapters, .menu, .index, .actions, .watch, .jump, .cue, figcaption span, .disclosure, .disclosure a {
+  display: flex; align-items: center;
 }
-nav, .menu, .brand, .status, .index, .actions, .watch, .jump, .cue, figcaption span, footer, footer a {
-  display: flex;
-  align-items: center;
-}
-nav, footer, .wrap { width: var(--page); margin-inline: auto; justify-content: space-between }
-nav, .menu { height: 100% }
-.brand { gap: 9px; font-size: 1.625rem; font-weight: 680; letter-spacing: -.056em }
-.brand img { border-radius: 27% }
-.menu { position: absolute; left: 50%; transform: translateX(-50%); gap: clamp(25px, 3.4vw, 64px) }
+.chapters { height: 46px; justify-content: center; background: #f5f9f9; }
+.disclosure, .wrap { width: var(--page); margin-inline: auto; justify-content: space-between }
+.menu { height: 100%; gap: clamp(25px, 3.4vw, 64px) }
 .menu a { display: grid; place-items: center; height: 100%; font-size: .98rem; font-weight: 540; white-space: nowrap; color: var(--sub); position: relative }
 .menu a[aria-current], .menu a:hover { color: var(--teal) }
 .menu a[aria-current]::before { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: currentColor }
-.status { font-size: .9rem; gap: 8px; color: var(--sub) }
-.status::before { content: ""; width: 7px; height: 7px; background: var(--teal); border-radius: 50% }
 
 /* The document scrolls normally. Only the device and its caption stay put. */
 #band { --tint: #cee5eb; --light: #f1fafb; --pop: #de5139 }
@@ -83,7 +68,7 @@ nav, .menu { height: 100% }
 .index span:first-child { font-weight: 700; color: var(--ink) }
 .index i { width: 72px; height: 2px; position: relative; background: #112d331e }
 .index i::after { content: ""; position: absolute; inset: 0; background: var(--teal); transform-origin: left; transform: scaleX(calc(.09 + .91 * var(--progress))) }
-h2 { font-size: clamp(3rem, 7vw, 8rem); font-weight: 620; line-height: .99; letter-spacing: -.054em; margin-left: -.045em; text-wrap: balance }
+h2 { font-size: clamp(3rem, 7vw, 8rem); font-weight: 490; line-height: .99; letter-spacing: -.054em; margin-left: -.045em; text-wrap: balance }
 .lines { display: grid; margin-top: clamp(16px, 2vw, 30px); font-size: clamp(1.25rem, 1.83vw, 2rem); line-height: 1.26; color: var(--sub); letter-spacing: -.026em; text-wrap: balance }
 .lines p { grid-area: 1/1; max-width: 27ch; align-self: start; transition: opacity .22s, transform .28s }
 .lines .lead { max-width: 23ch }
@@ -94,8 +79,8 @@ h2 { font-size: clamp(3rem, 7vw, 8rem); font-weight: 620; line-height: .99; lett
 .watch, .jump { font-size: 1rem; font-weight: 580; min-height: 48px; gap: .6em; white-space: nowrap }
 .jump { display: none; border-radius: 100px; padding-inline: 1.25em 1.05em; background: var(--ink); color: white; gap: .7em }
 .enhanced .story:not(.no-frames) .jump { display: flex }
-.revealed .jump svg, footer svg { transform: rotate(180deg) }
-.watch:hover, footer a:hover { color: var(--teal); text-decoration: underline; text-underline-offset: .28em }
+.revealed .jump svg, .disclosure svg { transform: rotate(180deg) }
+.watch:hover, .disclosure a:hover { color: var(--teal); text-decoration: underline; text-underline-offset: .28em }
 .jump:hover { background: var(--teal) }
 .cue { display: none; gap: 8px; color: var(--sub); position: absolute; left: 0; bottom: 5%; font-size: .94rem; opacity: calc(1 - 9 * var(--progress)) }
 .motion #band .cue { display: flex }
@@ -142,9 +127,9 @@ figcaption span { justify-content: center; gap: 9px }
 .family { display: grid; justify-items: center; background: linear-gradient(#f5faf9, #dfefeb); padding: 10vh 20px 7vh; text-align: center }
 .family h2 { font-size: clamp(3rem, 6vw, 6.5rem) }
 .family img { width: min(100%, 1000px); height: auto; max-height: 64svh; object-fit: contain; filter: drop-shadow(0 20px 16px #112f3521) }
-footer { padding-block: 36px; color: var(--sub); font-size: .95rem; gap: 1.5rem }
-footer p { max-width: 65ch }
-footer a { gap: .6em; white-space: nowrap; font-weight: 600; min-height: 44px }
+.disclosure { padding-block: 36px; color: var(--sub); font-size: .95rem; gap: 1.5rem }
+.disclosure p { max-width: 65ch }
+.disclosure a { gap: .6em; white-space: nowrap; font-weight: 600; min-height: 44px }
 body:has(dialog[open]) { overflow: hidden }
 dialog { position: fixed; padding: 0; border: none; width: min(96vw, 140vh, 1200px); max-width: none; border-radius: 22px; background: #101517; color: white }
 dialog::backdrop { background: #051317cf; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px) }
@@ -155,10 +140,7 @@ dialog video { display: block; width: 100%; height: auto; max-height: 86svh }
 .missing a { display: inline-block; margin-top: 1rem; text-decoration: underline }
 
 @media (max-width: 820px) {
-  :root { --nav: 56px; --gutter: clamp(16px, 5vw, 32px) }
-  .brand { font-size: 1.3rem; gap: .35em }
-  .brand img { width: 26px; height: 26px }
-  .status { display: none }
+  :root { --gutter: clamp(16px, 5vw, 32px) }
   .menu { position: static; transform: none; gap: clamp(14px, 4vw, 28px) }
   .menu a { font-size: .9rem }
 
@@ -167,7 +149,7 @@ dialog video { display: block; width: 100%; height: auto; max-height: 86svh }
 
 @media (max-width: 820px) and (orientation: portrait), (max-width: 620px) {
   .scene {
-    min-height: max(510px, var(--height));
+    min-height: max(434px, var(--height));
     grid-template-columns: 100%;
     grid-template-rows: auto minmax(215px, 1fr) auto;
     text-align: center;
@@ -185,22 +167,22 @@ dialog video { display: block; width: 100%; height: auto; max-height: 86svh }
   .watch, .jump { font-size: .96rem; min-height: 46px }
   .cue { bottom: 2%; font-size: .8rem; left: 50%; transform: translateX(-50%); white-space: nowrap }
   .cue svg { width: 14px }
-  footer { flex-direction: column; text-align: center; padding-block: 28px; gap: .6rem }
+  .disclosure { flex-direction: column; text-align: center; padding-block: 28px; gap: .6rem }
 }
 @media (max-width: 365px) {
-  .brand { font-size: 0; gap: 0 }
   .menu a { font-size: .86rem }
   .actions { gap: 1rem }
   .watch, .jump { font-size: .9rem }
 }
 @media (max-height: 560px) and (min-width: 621px) {
-  :root { --nav: 48px }
+  :root { --nav: calc(var(--bar-height, 48px) + 44px) }
+  .chapters { height: 44px }
   h2 { font-size: clamp(2.4rem, 6.1vw, 4.6rem) }
   .lines { font-size: 1.04rem; margin-top: 12px }
   .index { margin-bottom: 12px }
   .actions { margin-top: 14px }
   .jump, .watch { font-size: .9rem; min-height: 44px }
-  .scene { min-height: max(320px, var(--height)) }
+  .scene { min-height: max(267px, var(--height)) }
   .motion #band .cue { display: none }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -212,9 +194,23 @@ dialog video { display: block; width: 100%; height: auto; max-height: 86svh }
 .index a { pointer-events: auto; letter-spacing: 0; border-left: 1px solid #10283044; padding: 10px 0 10px 14px; margin: -10px 0 -10px 2px; font-weight: 520 }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 2rem; justify-content: center; margin-top: 28px; font-weight: 540 }
 .links a { padding-block: 12px }
-.index a:hover, .status:hover, .links a:hover { text-decoration: underline; text-underline-offset: .25em; color: var(--teal) }
+.index a:hover, .links a:hover { text-decoration: underline; text-underline-offset: .25em; color: var(--teal) }
 @media (max-width: 365px) {
   .index i { width: 26px }
   .index a { font-size: .78rem; padding-left: 10px }
   .links { gap: .25rem 1rem }
+}
+
+:root:has(.chapters) { scroll-padding-top: var(--nav); }
+@media (max-height: 670px) and (max-width: 620px) {
+  .scene { padding-block: 14px 29px; grid-template-rows: auto minmax(168px, 1fr) auto; }
+  .lines { margin-top: 9px; font-size: 1.04rem; }
+  .index { margin-bottom: 9px; }
+  .visual { margin-bottom: 6px; }
+  .cue { font-size: .75rem; bottom: 1%; }
+}
+@media (max-height: 440px) and (min-width: 621px) {
+  .index { margin-bottom: 8px; }
+  .actions { margin-top: 8px; }
+  .lines { margin-top: 8px; }
 }

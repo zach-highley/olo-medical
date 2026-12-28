@@ -145,20 +145,6 @@ export function setupPage(doc) {
   for (const video of films) video.addEventListener("play", () => stopOthers(video));
   doc.addEventListener("visibilitychange", () => { if (doc.hidden) stopOthers(); });
 
-  const menu = doc.querySelector(".compact");
-  doc.addEventListener("click", (event) => {
-    if (!menu.contains(event.target) || event.target.closest("a")) menu.open = false;
-  });
-  doc.addEventListener("focusin", (event) => {
-    if (!menu.contains(event.target)) menu.open = false;
-  });
-  doc.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menu.open) {
-      menu.open = false;
-      menu.querySelector("summary").focus();
-    }
-  });
-
   if (!("IntersectionObserver" in window)) return;
   const offscreen = new IntersectionObserver((entries) => {
     for (const { isIntersecting, target } of entries) {
@@ -167,7 +153,7 @@ export function setupPage(doc) {
   });
   for (const video of films) offscreen.observe(video);
 
-  const links = doc.querySelectorAll("nav a");
+  const links = doc.querySelectorAll(".map a");
   const sections = doc.querySelectorAll("main > section");
   let here;
   function observeChapter() {

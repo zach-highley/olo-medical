@@ -1,6 +1,7 @@
 // Build the public device page from the published models and CAD films.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { mast, footer } from "./edition/navigation.mjs";
 import { devices, family } from "./tour.mjs";
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
@@ -25,7 +26,7 @@ function chapter(device, i) {
   <div class="pin">
     <div class="scene">
       <div class="copy">
-        <div class="index"><span aria-hidden="true">0${i + 1}</span><i aria-hidden="true"></i><span aria-hidden="true">0${devices.length}</span><a href="/devices/notes#${id}" aria-label="${title} design notes">${i ? "Design notes" : "Concept · No call service"} ↗</a></div>
+        <div class="index"><span aria-hidden="true">0${i + 1}</span><i aria-hidden="true"></i><span aria-hidden="true">0${devices.length}</span><a href="/devices/notes#${id}" aria-label="${i ? title + ' concept' : 'Concept · No call service'}">${i ? "Concept" : "Concept · No call service"} ↗</a></div>
         <h2 id="${id}-name">${title}</h2>
         <div class="lines">
           <p class="lead">${esc(device.lead)}</p>
@@ -61,12 +62,15 @@ function chapter(device, i) {
 </section>`;
 }
 
+const chapters = `
+  <nav class="chapters" aria-label="Olo devices"><div class="menu">${devices.map(({ id, name }, i) => `<a href="#${id}"${i === 0 ? ' aria-current="location"' : ''}>${name}</a>`).join("")}</div></nav>`;
+
 const html = `<!doctype html>
-<html lang="en" id="top">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#eef5f7">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow">
 <title>Olo devices · A 3D tour of four designs for home</title>
 <meta name="description" content="Explore four Olo designs for home. Turn each 3D model and see how it works. In development.">
@@ -75,16 +79,12 @@ const html = `<!doctype html>
 <link rel="preload" href="/devices/brand/type/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/devices/site.css">
 <link rel="modulepreload" href="/devices/vendor/model-viewer.min.js">
+<link rel="stylesheet" href="/edition/site.css">
+<script defer src="/nav.js"></script>
 </head>
 <body>
-<a class="skip" href="/devices/notes">Skip to design notes</a>
-<header>
-  <nav aria-label="Olo devices">
-    <a class="brand" href="/" aria-label="Olo Medical home"><img src="/devices/brand/olo.svg" alt="" width="30" height="30">Olo</a>
-    <div class="menu">${devices.map(({ id, name }, i) => `<a href="#${id}"${i === 0 ? ' aria-current="location"' : ''}>${name}</a>`).join("")}</div>
-    <a class="status" href="/devices/notes">In development ↗</a>
-  </nav>
-</header>
+<a class="skip" href="/devices/notes">Skip to the still gallery</a>
+${mast("/devices", chapters)}
 <main id="intro">
   <h1 class="sr">Olo devices for home</h1>
   ${devices.map(chapter).join("\n")}
@@ -94,17 +94,18 @@ const html = `<!doctype html>
     ${watch(family, "Olo family", "Watch all four")}
     ${film(family, "Olo family")}
     <div class="links">
-      <a href="/devices/notes#status" id="status">Prototype plan</a>
-      <a href="/devices/notes#record" id="record">Connections</a>
-      <a href="/devices/notes#help" id="help">Proposed call path</a>
-      <a href="/wristband/">Current band guide</a>
+      <a href="/devices/notes#status" id="status">About the designs</a>
+      <a href="/devices/notes#record" id="record">Sharing</a>
+      <a href="/devices/notes#help" id="help">Call limits</a>
+      <a href="/wristband/">Wristband guide</a>
     </div>
   </section>
 </main>
-<footer>
-  <p>In development. These renders show earlier designs. Nothing on this page has been built, tested or offered for sale.</p>
+<div class="disclosure">
+  <p>These are earlier designs. Nothing on this page has been built, tested or offered for sale.</p>
   <a href="#band">Back to top ${arrow}</a>
-</footer>
+</div>
+${footer}
 <script type="module" src="/devices/site.js"></script>
 <script type="module" src="/devices/vendor/model-viewer.min.js"></script>
 </body>

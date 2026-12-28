@@ -14,11 +14,11 @@ test("all chapter, menu, skip and return links have a unique target", () => {
   for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(target), target);
   for (const [, target] of html.matchAll(/aria-labelledby="([^"]+)"/g)) assert.ok(ids.includes(target), target);
   assert.equal(html.match(/<h1 /g)?.length, 1);
-  for (const { id, status, figures, question } of devices) {
+  for (const { id, intent, limit } of devices) {
     assert.ok(html.includes(`class="pin pin-${id}" href="#${id}"`));
-    assert.ok(html.includes(status));
-    assert.ok(html.includes(question));
-    for (const [value, label] of figures) assert.ok(html.includes(`<dt>${label}</dt><dd>${value}</dd>`));
+    assert.ok(html.includes(intent));
+    assert.ok(html.includes(limit));
+    assert.doesNotMatch(html, /circuit board|sensor voltage|prototype plan|layout|[0-9] dBA|[0-9] open connections/i);
   }
 });
 
@@ -32,7 +32,7 @@ test("local fonts, scripts and media only, with no submission, storage or motion
     assert.match(path, /^brand\/type\/[a-z\d-]+\.woff2$/);
     assert.ok(file("devices/" + path).length);
   }
-  assert.equal(html.match(/<script\b/g)?.length, 1);
+  assert.equal(html.match(/<script\b/g)?.length, 2);
   assert.match(html, /<script type="module" src="\/devices\/notes\.js"><\/script>/);
   assert.match(script, /import\("\.\/vendor\/model-viewer\.min\.js"\)/);
   assert.ok(file("devices/vendor/model-viewer.min.js").length);
@@ -61,7 +61,7 @@ test("disclosures, call limits, cup and photo limits stay with the relevant desi
   const body = html.split("<body>")[1];
   assert.equal(body.match(/Nothing on this page has been built, tested or offered for sale\./g)?.length, 2);
   assert.match(body, /computer renders of earlier designs/);
-  assert.match(body, /No custom circuit board is ready to order/);
+  assert.match(body, /No readings, photos or calls are sent/);
   const paths = body.match(/<p>[^<]*(?:monitoring centre|help line)[^<]*<\/p>/gi);
   assert.ok(paths?.length);
   for (const p of paths) {

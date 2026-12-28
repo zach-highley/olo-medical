@@ -286,7 +286,7 @@ reduced.addEventListener("change", setMode);
 short.addEventListener("change", setMode);
 setMode();
 
-// Older links to the engineering tables retain their original destination.
+// Preserve saved links to device questions.
 function openNotes() {
   if (["#record", "#status", "#help"].includes(location.hash)) {
     location.replace("/devices/notes" + location.hash);

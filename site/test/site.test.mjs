@@ -34,7 +34,8 @@ test("every file the page loads is on this site and exists", () => {
     .filter((ref) => ref !== "https://olomedical.com/devices");
   assert.ok(refs.length > 20);
   for (const ref of refs) {
-    assert.ok(ref.startsWith("/devices/"), `outside the devices folder: ${ref}`);
+    if (ref === "/nav.js") continue; // Same-origin navigation shared by every signed-out route.
+    assert.ok(ref.startsWith("/devices/") || ref === "/edition/site.css", `unexpected asset: ${ref}`);
     assert.ok(existsSync(pub(ref)), `missing: ${ref}`);
   }
 });

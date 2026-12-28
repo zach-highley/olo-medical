@@ -46,7 +46,7 @@ test("microphone access stays limited to the four existing voice practice docume
 test("the offline setup worker pins the actual setup pages and stylesheet", () => {
   const worker = read("/join/offline.js");
   const files = JSON.parse(worker.match(/const fingerprints = (\{[\s\S]*?\n\})/)[1]);
-  for (const path of ["/join/", "/join/heart/", "/join/olo/", "/edition/site.css"]) {
+  for (const path of ["/join/", "/join/heart/", "/join/olo/", "/edition/site.css", "/edition/pages.css", "/edition/showcase.js"]) {
     assert.equal(createHash("sha256").update(readFileSync(file(path))).digest("hex"), files[path]);
   }
   assert.ok(Object.keys(files).every(path => !/founder|devices|voice|\?/.test(path)));
@@ -88,4 +88,48 @@ test("each public document and asset has exactly one policy rule even on a mergi
     }
     assert.equal(rules[0].includes("microphone=(self)"), speech.has(path), path);
   }
+});
+
+const published = [...routes, "/devices", "/devices/notes"];
+const idsOn = route => [...read(route.endsWith("/") ? route : route + ".html").matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+
+test("the main menu, wordmark, setup action and footer stay in the same order on all 17 routes", () => {
+  const frame = html => {
+    const mast = html.match(/<div class="olo-bar">[\s\S]+?<\/div>/)[0];
+    const footer = html.match(/<footer class="olo-foot">[\s\S]+?<\/footer>/)[0];
+    assert.ok(mast.includes('aria-controls="menu"'));
+    assert.equal(mast.match(/<a /g).length, 7);
+    return [mast.replaceAll(/ aria-current="[^"]+"/g, ""), footer.replace(' id="readmissions"', "")
+      .replace('<span id="case-question">Hospitals</span>', "Hospitals").replace("/for/hospitals/#readmissions", "/for/hospitals/")];
+  };
+  const expected = frame(read("/heart/"));
+  for (const path of published) {
+    const source = read(path.endsWith("/") ? path : path + ".html");
+    assert.deepEqual(frame(source), expected, path);
+    assert.equal(source.match(/<script defer src="\/nav.js"/g)?.length, 1);
+    assert.equal(idsOn(path).length, new Set(idsOn(path)).size);
+  }
+});
+
+test("links to reading explanations, films, print steps and resources all have targets", () => {
+  const pages = new Map(published.map(p => [p, idsOn(p)]));
+  for (const path of published) {
+    const source = read(path.endsWith("/") ? path : path + ".html");
+    for (const [, href] of source.matchAll(/href="([\/#][^"]*#[^"]+|#[^"]+)"/g)) {
+      const target = new URL(href, "https://olomedical.com" + path);
+      if (pages.has(target.pathname)) assert.ok(pages.get(target.pathname).includes(target.hash.slice(1)), href);
+    }
+  }
+});
+
+test("home offers voice and example interaction, with institutional modeling on its own page", () => {
+  const start = read("/");
+  assert.ok(start.includes('class="try-options"'));
+  for (const key of ["example-call", "example-chat", "practice", "listen-home"]) assert.ok(idsOn("/").includes(key));
+  assert.match(start, /Nothing is sent/);
+  assert.doesNotMatch(start, /data-budget|data-example-case|value\.mjs|circuit board|readmitted in/i);
+  assert.match(read("/for/hospitals/"), /data-example-case/);
+  assert.match(read("/for/hospitals/"), /data-budget/);
+  assert.match(read("/wristband/"), /id="accuracy"/);
+  assert.doesNotMatch(read("/edition/showcase.js"), /fetch\(|XMLHttpRequest|sendBeacon|localStorage|document\.cookie/);
 });

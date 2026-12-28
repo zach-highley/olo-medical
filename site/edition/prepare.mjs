@@ -44,8 +44,10 @@ function offline(input) {
     assert.equal(files[path], pins[path], "Offline and web inputs must match");
     files[path] = digest(readFileSync(publicPath(path)));
   }
-  const css = "/edition/site.css";
-  files[css] = digest(readFileSync(publicPath(css)));
+  for (const name of ["site.css", "pages.css", "showcase.js"]) {
+    const path = "/edition/" + name;
+    files[path] = digest(readFileSync(publicPath(path)));
+  }
   const list = JSON.stringify(files, null, 2);
   const rev = digest(list + worker).slice(0, 24);
   save(setupWorker, `// Generated from the public setup worker by edition/prepare.mjs.
@@ -62,7 +64,7 @@ export async function prepare(base) {
     assert.equal(digest(bytes), pins[path], "Review the new public page before building " + path);
     input.set(path, bytes.toString());
   }
-  for (const path of routes) save(path, present(path, input.get(path)));
+  for (const path of routes) save(path, present(path, input.get(path), input.get("/")));
   offline(input.get(setupWorker));
   console.log("Built", routes.length, "verified public documents and the offline guide.");
 }
