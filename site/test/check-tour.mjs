@@ -1,10 +1,12 @@
 // Signed-out TEST on the public page. Use the Playwright installation resolved from site/.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { devices } from "../tour.mjs";
+import { readFileSync } from "node:fs";
+import { devices, captions } from "../tour.mjs";
 const web = createRequire(import.meta.url);
 const { chromium, webkit, devices: profiles } = web(process.env.PLAYWRIGHT_CORE || "@playwright/test");
 const origin = "https://olomedical.com";
+const cueCount = readFileSync(new URL("../public" + captions, import.meta.url), "utf8").split(" --> ").length - 1;
 const files = ["/nav.js", "/edition/site.css", "/edition/scale-example.mp3", ...devices.map(d => d.home)];
 
 async function film(page, interact) {
@@ -25,7 +27,7 @@ async function film(page, interact) {
     return [v.videoWidth, v.videoHeight, Math.round(v.duration), track.kind, track.language, track.cues.length];
   });
   const tall = await page.evaluate(() => matchMedia("(orientation: portrait)").matches);
-  assert.deepEqual(result, [...(tall ? [1080, 1920] : [1920, 1080]), 45, "captions", "en", 18]);
+  assert.deepEqual(result, [...(tall ? [1080, 1920] : [1920, 1080]), 60, "captions", "en", cueCount]);
   if (tall) {
     const initial = page.viewportSize();
     const elapsed = await story.evaluate(v => v.currentTime);
@@ -34,14 +36,14 @@ async function film(page, interact) {
     const layout = await story.evaluate(v => {
       const dialog = v.closest("dialog");
       return {
-        sameCut: v.currentSrc.endsWith("/their-call-phone.mp4"),
+        sameCut: v.currentSrc.endsWith("/coffee-phone.mp4"),
         fits: dialog.scrollHeight <= dialog.clientHeight + 1 && v.getBoundingClientRect().bottom <= innerHeight + 1,
         buttons: [...dialog.querySelectorAll("button")].every(button => button.getBoundingClientRect().width >= 44),
       };
     });
     assert.deepEqual(layout, { sameCut: true, fits: true, buttons: true });
     await page.setViewportSize(initial);
-    await page.waitForFunction(() => document.querySelector("[data-watch]").href.endsWith("/their-call-phone.mp4"));
+    await page.waitForFunction(() => document.querySelector("[data-watch]").href.endsWith("/coffee-phone.mp4"));
   }
   await interact("[data-cc]");
   await page.waitForFunction(() => document.querySelector("track").track.mode === "disabled");
@@ -55,7 +57,7 @@ async function film(page, interact) {
   assert.ok(await page.evaluate(() => window.pausedOnRead));
   await page.waitForFunction(() => !document.querySelector("dialog").open &&
     document.querySelector(".cinema video").paused && document.querySelector("#transcript").open);
-  assert.match(await page.locator("#transcript").innerText(), /You got a pen/);
+  assert.match(await page.locator("#transcript").innerText(), /Coffee’s on me/);
 }
 
 async function compare(page, interact) {

@@ -1,0 +1,55 @@
+{
+  "footage": {
+    "6620395": {
+      "author": "KoolShooters",
+      "sha256": "6bc427c118af91e03a5d26df631f186346ff7dabeac7bf9f696cf6be5894afd6",
+      "url": "https://www.pexels.com/video/video-of-a-person-using-a-smartphone-6620395/"
+    },
+    "6620404": {
+      "author": "KoolShooters",
+      "sha256": "059546015b492246d25587270e7f7d0f65cfb51a125f94ff2071ae0e494e96cc",
+      "url": "https://www.pexels.com/video/video-of-a-person-using-a-phone-6620404/"
+    },
+    "7301093": {
+      "author": "Taryn Elliott",
+      "sha256": "e01c5ef5681b9dab4a9868d4e4e17fca96668329cbf7b63fbd6dc0b02afecfc1",
+      "url": "https://www.pexels.com/video/a-woman-pouring-coffee-7301093/"
+    },
+    "7670136": {
+      "author": "Ivan S",
+      "sha256": "d9bb9fead7855832bee19d3870167504ecb423e4b986362acfe6dc2240b0bfe4",
+      "url": "https://www.pexels.com/video/woman-using-a-smartphone-by-the-window-7670136/"
+    },
+    "8516625": {
+      "author": "Hanna Pad",
+      "sha256": "673b0c25b976111e22d08f7168993042baa933fb21b4ba347c0499571e7142de",
+      "url": "https://www.pexels.com/video/a-shadow-of-leaves-swaying-in-the-wind-8516625/"
+    },
+    "8631661": {
+      "author": "Milko Robles",
+      "sha256": "b5e0f1400dd4d805da1e6e7c8a85f0494aa5b3bc6346152c0dda020303cdc914",
+      "url": "https://www.pexels.com/video/close-up-video-of-a-person-writing-on-a-paper-8631661/"
+    },
+    "12742745": {
+      "author": "Jaxon Matthew Willis",
+      "sha256": "02096af0f528603dc5344273f5fec1c3c28ddeeca4be2f7e21cd068fdbb24520",
+      "url": "https://www.pexels.com/video/drone-footage-of-a-mountain-landscape-at-sunrise-12742745/"
+    },
+    "17082576": {
+      "author": "yudith djo",
+      "sha256": "cf679a2efe9a780f6e67d9d7e87c792aa671fb00b24c2f7522c1bb291997a203",
+      "url": "https://www.pexels.com/video/morning-sunlight-shining-through-tree-branches-17082576/"
+    },
+    "34024355": {
+      "author": "Asad Mehmood",
+      "sha256": "53bfb83a3ac67d3bbb10e9cc35f571568bbc3102cc2cf8bb18034705d9bd41d3",
+      "url": "https://www.pexels.com/video/golden-gate-bridge-at-dusk-aerial-view-34024355/"
+    }
+  },
+  "app_captures": {
+    "testAPlan": "303f96da7aed18d22ce06e44bdd406ab92320242f9e13c835efbea770cc8bdef",
+    "testDToday": "f3f4c98a0ffbb56455db4a17c27dfa43b64625beeb581656cd6c34b05753a4a1",
+    "testCFamily": "18ae7b5a0d545220e3b73a9d43bdb107a579e053e8df24d8d31e3df791c19b45"
+  },
+  "mixed_audio": "dee37229e15179dc40c9155d75ce3ea16f35f1b1f6f293b4a587f49ff09a5d7d"
+}

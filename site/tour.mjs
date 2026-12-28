@@ -85,8 +85,8 @@ const galleryPaths = [family, ...devices].flatMap((set) => [
 ]);
 
 const feature = name => `/devices/media/film/${name}.mp4`;
-export const film = feature("their-call");
-export const portraitFilm = feature("their-call-phone");
+export const film = feature("coffee");
+export const portraitFilm = feature("coffee-phone");
 export const preview = feature("morning");
 export const requestFilm = feature("his-request");
 export const captions = film.replace(/mp4$/, "vtt");
@@ -96,8 +96,9 @@ export const images = {
   after: picture("written-down"), request: picture("his-request"),
 };
 
-// The first film remains available at its original URL for older links.
+// Earlier films remain available at their original URLs for older links.
 const earlier = [feature("five-fifteen"), "/devices/media/film/five-fifteen.vtt",
+  feature("their-call"), feature("their-call-phone"), "/devices/media/film/their-call.vtt",
   ...["carolina", "sanfrancisco", "papers", "pen"].map(picture)];
 export const mediaPaths = [
   ...galleryPaths, ...earlier, film, portraitFilm, preview, requestFilm, captions,

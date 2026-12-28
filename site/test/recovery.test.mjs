@@ -44,7 +44,7 @@ test("reopening in portrait retries the new file, including after an earlier ret
   const { video, start, close, fire } = fixture(t);
   fire(video, "stalled");
   close();
-  const portrait = "/devices/media/film/their-call-phone.mp4";
+  const portrait = "/devices/media/film/coffee-phone.mp4";
   video.src = portrait;
   start();
   fire(video, "stalled");
