@@ -16,7 +16,7 @@ test("every film, still and model on the page is in the folder, and nothing extr
   const on = (ext) => mediaPaths.filter((path) => path.endsWith(ext)).length;
   assert.equal(count("/devices/media/models", ".glb"), on(".glb"));
   assert.equal(count("/devices/media/film", ".mp4"), on(".mp4"));
-  assert.equal(count("/devices/media/film", ".vtt"), 1);
+  assert.equal(count("/devices/media/film", ".vtt"), on(".vtt"));
   assert.equal(count("/devices/media/film", ".jpg"), on(".jpg"));
   assert.equal(count("/devices/media/img", ".webp"), mediaPaths.filter(s => s.startsWith("/devices/media/img/")).length);
   assert.equal(count("/devices/media/motion", ".webp"), devices.length * 9 + 1);
@@ -88,8 +88,8 @@ test("each device has a film and 64 transparent square frames, eight to a sheet"
 test("the family film has no model dependency and each short has a fallback", () => {
   assert.doesNotMatch(html, /model-viewer|\.glb|media\/motion|<canvas|Drag to turn|Play 3D/);
   assert.equal(html.match(/<dialog /g)?.length, 1);
-  assert.equal(html.match(/muted playsinline preload="none"/g)?.length, devices.length);
-  assert.equal(html.match(/<video /g)?.length, devices.length + 1);
+  assert.equal(html.match(/muted playsinline preload="none"/g)?.length, devices.length + 1);
+  assert.equal(html.match(/<video /g)?.length, devices.length + 3);
   for (const { home, routine } of devices) {
     assert.ok(html.includes('src="' + home + '"'));
     assert.ok(html.includes('href="' + routine + '"'));

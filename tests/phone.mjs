@@ -42,10 +42,10 @@ async function visit([engine, profile, origin, mbps]) {
       const trace = window.oloTest = {};
       const stamp = key => { trace[key] ??= Math.round(performance.now()); };
       const observe = () => {
-        const photos = [...document.querySelectorAll(".pair img")];
-        if (photos.length === 2 && photos.every(i => i.complete && i.naturalWidth)) stamp("portraits");
+        const photos = [...document.querySelectorAll(".opening-shot img")];
+        if (photos.length === 1 && photos.every(i => i.complete && i.naturalWidth)) stamp("openingFrame");
         if (document.querySelector("[data-watch][role=button]")) stamp("controls");
-        if (!trace.portraits || !trace.controls) requestAnimationFrame(observe);
+        if (!trace.openingFrame || !trace.controls) requestAnimationFrame(observe);
       };
       requestAnimationFrame(observe);
       document.addEventListener("click", event => {
@@ -60,18 +60,21 @@ async function visit([engine, profile, origin, mbps]) {
       }, true);
     });
     await page.goto(origin + "/devices", { waitUntil: "commit" });
-    await page.waitForFunction(() => window.oloTest.controls && window.oloTest.portraits);
-    assert.ok(!paths.some(p => /\.(mp3|mp4|glb)$|model-viewer/.test(p)), "Media on initial view");
+    await page.waitForFunction(() => window.oloTest.controls && window.oloTest.openingFrame);
+    assert.ok(!paths.some(p => /\.(mp3|mp4|glb)$|model-viewer/.test(p) && !p.endsWith("/morning.mp4")), "Media on initial view");
     await page.locator("[data-watch]").tap();
     await page.waitForFunction(() => document.querySelector("dialog video").currentTime >= .25);
     const cc = page.locator("[data-cc]");
     if (await cc.getAttribute("aria-pressed") === "false") await cc.tap();
     await page.waitForFunction(() => document.querySelector("track").track.activeCues?.length);
     await page.waitForFunction(() => window.oloTest.storyFrame && document.querySelector("dialog video").currentTime > 2);
+    const actual = await page.locator("dialog video").evaluate(v => [v.videoWidth, v.videoHeight, v.duration, v.textTracks[0].cues.length]);
+    assert.deepEqual(actual, [1080, 1920, 45, 18]);
     await page.locator("dialog [autofocus]").tap();
     await page.waitForFunction(() => document.querySelector("dialog video").paused);
     await page.locator('.chapters [href="#family"]').tap();
     assert.match(await page.locator(".idea").innerText(), /Concept only/);
+    await page.locator(".idea summary").tap();
     await page.locator("[data-share=note]").tap();
     assert.match(await page.locator("[data-sample]").textContent(), /join my call/);
     await page.locator('.chapters [href="#scale"]').tap();
@@ -82,7 +85,7 @@ async function visit([engine, profile, origin, mbps]) {
     assert.ok(!paths.some(p => /\.glb$|model-viewer|-turn-/.test(p)));
     assert.deepEqual(errors, []);
     assert.deepEqual(await page.context().cookies(), []);
-    console.log("TEST", JSON.stringify({ ...report, controlsMs: trace.controls, portraitsMs: trace.portraits,
+    console.log("TEST", JSON.stringify({ ...report, controlsMs: trace.controls, openingFrameMs: trace.openingFrame,
       storyTapToFrameMs: trace.storyFrame - trace.storyTap,
       scaleTapToFrameMs: trace.scaleFrame - trace.scaleTap, scaleVideoFrames: frames }));
   } finally {

@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { mast, footer, arrow, play } from "./edition/navigation.mjs";
 import { esc, icon } from "./media.mjs";
-import { devices, family, film, captions, images } from "./tour.mjs";
+import { devices, family, film, portraitFilm, preview, requestFilm, captions, images } from "./tour.mjs";
 
 const here = path => fileURLToPath(new URL(path, import.meta.url));
 const request = "Could you help me follow up on a call and make sure I have the next step written down?";
@@ -12,39 +12,40 @@ const chapters = `<nav class="chapters" aria-label="Story and devices">
   ${devices.map(d => `<a href="#${d.id}">${d.name}</a>`).join("")}
 </nav>`;
 
-function portrait(place, time, src, alt) {
-  return `<figure>
-    <img src="${src}" width="1586" height="992" fetchpriority="high" alt="${alt}">
-    <figcaption><span>${place}</span><span>${time}</span></figcaption>
-  </figure>`;
-}
-
 const lines = readFileSync(here("public" + captions), "utf8").trim().split("\n\n").slice(1)
   .map(cue => cue.split("\n").slice(1).join(" "));
-const transcript = [0, 4, 7, 11, 16, 19].map((start, i, all) =>
-  `<p>${esc(lines.slice(start, all[i + 1]).join(" "))}</p>`).join("\n");
+const said = (a, b) => esc(lines.slice(a, b).join(" "));
+const transcript = `<p>It’s 5:15 am in San Francisco and 8:15 am in North Carolina. ${said(0, 1)}</p>
+  <p><strong>Daughter</strong> “${said(1, 3)}”</p>
+  <p><strong>Dad</strong> “I’m fine, honey.” ${said(3, 4)}</p>
+  <p>${said(4, 9)} ${said(9, 10)}</p>
+  <p>In Olo Heart, Dad checks off “Your home &amp; support.”</p>
+  <p>${said(10, 15)}</p>
+  <p>Dad chooses “Help me follow up.” His draft reads “${esc(request)}”</p>
+  <p><strong>Dad</strong> “You got a pen?”</p>
+  <p><strong>Daughter</strong> “${said(15, 17)}” ${said(17)}</p>`;
 
 const intro = `<section class="feature story" id="intro" aria-labelledby="headline">
-  <div class="pair">
-    ${portrait("North Carolina", "8:15 am", images.carolina, "Dad on the phone at breakfast in North Carolina")}
-    ${portrait("San Francisco", "5:15 am", images.sanfrancisco, "His daughter picking up in San Francisco before sunrise")}
+  <div class="opening-shot">
+    <img src="${images.opening}" width="1280" height="1000" fetchpriority="high" alt="A hand holds a phone showing Thomas’s plan in Olo Heart">
+    <video muted playsinline aria-hidden="true" preload="none" data-intro="${preview}"></video>
   </div>
   <div class="opening">
     <p class="eyebrow">Olo Heart · Fictional story</p>
-    <h1 id="headline">“I’m fine, honey.”</h1>
-    <p>Dad’s home after heart bypass. His daughter’s across the country.</p>
+    <h1 id="headline">“I’m fine, <span>honey.”</span></h1>
+    <p>Dad’s home after heart bypass in North Carolina. His daughter calls from San Francisco at 5:15 am.</p>
     <div class="actions">
-      <a class="solid" href="${film}" data-watch>${play} Watch their story <span>0:51</span></a>
+      <a class="solid" href="${film}" data-watch data-portrait="${portraitFilm}">${play} Watch their story <span>0:45</span></a>
       <a href="#message">See his text ${icon("down")}</a>
     </div>
   </div>
-  <dialog aria-label="Dad’s text, a fictional story" class="cinema">
+  <dialog aria-label="The morning call, a fictional story" class="cinema">
     <div class="cinema-bar">
       <a href="#transcript" data-read>Read the story</a>
       <button type="button" data-cc aria-pressed="false" aria-label="English captions" hidden><span aria-hidden="true">CC</span></button>
       <button type="button" aria-label="Close film" autofocus>×</button>
     </div>
-    <video src="${film}" aria-label="A daughter tells the story of her dad’s call after bypass surgery" width="1200" height="1000" controls playsinline preload="none">
+    <video src="${film}" aria-label="A daughter tells the story of her dad’s call after bypass surgery" width="1920" height="1080" controls playsinline preload="none">
       <track kind="captions" src="${captions}" srclang="en" label="English" default>
     </video>
     <a class="direct" href="${film}" hidden>Open film directly</a>
@@ -53,30 +54,29 @@ const intro = `<section class="feature story" id="intro" aria-labelledby="headli
 
 const before = `<div data-version="before" class="moment">
   <div class="conversation">
-    <img src="${images.papers}" width="1586" height="992" loading="lazy" alt="Dad and his daughter look through his paperwork before surgery">
+    <img src="${images.before}" width="1248" height="994" loading="lazy" alt="The Golden Gate Bridge before sunrise and tea pouring into a cup in the morning light">
     <div class="messages">
       <p class="sent">How are you, Dad?</p><p>I’m fine, honey.</p>
     </div>
   </div>
   <div class="steps">
     <h3>Before surgery</h3>
-    <p>His team’s phone number is somewhere in that stack of papers.</p>
-    <h3>Two days home</h3>
-    <p>She hears “I’m fine.” She can’t see the toast he’s barely touched.</p>
+    <p>She keeps meaning to ask who’ll drive Dad home.</p>
+    <h3>Four days home</h3>
+    <p>She hangs up wondering what “fine” means.</p>
   </div>
 </div>`;
 
 const after = `<div data-version="after" class="moment">
   <div class="conversation">
-    <img src="${images.pen}" width="1586" height="992" loading="lazy" alt="A pen in his daughter’s hand as she calls him back">
+    <img src="${images.after}" width="1248" height="994" loading="lazy" alt="His daughter reads her phone, then picks up a pen">
     <div class="messages"><p><strong>Dad · 5:15 am</strong>${request}</p></div>
   </div>
   <div class="steps">
     <h3>Before surgery</h3>
-    <p>Dad saves his surgery team’s number in Olo Heart.</p>
-    <h3>Two days home</h3>
-    <p>Dad’s barely eating or sleeping. His check-in helps him find the words to call his team.</p>
-    <p>He chooses “Help me follow up” and texts her. She calls back, pen in hand.</p>
+    <p>They go through Dad’s plan together. Her brother will drive. She’ll take the morning calls.</p>
+    <h3>Four days home</h3>
+    <p>Dad checks “Tired.” After he calls his nurse, he asks his daughter to help write down the next step.</p>
     <a class="more" href="/heart/#check-in">Try the check-in ${arrow}</a>
   </div>
 </div>`;
@@ -96,9 +96,9 @@ const comparison = `<section class="difference wrap" id="message" aria-labelledb
   <details id="transcript">
     <summary>Read the story</summary>
     <div class="script">
-      <h3>As told by his daughter</h3>
+      <h3>The morning call</h3>
       ${transcript}
-      <p class="fine">This fictional story about coronary artery bypass grafting (CABG) uses illustrated scenes and a computer voice. Olo Heart is in private testing.</p>
+      <p class="fine">This is a fictional story about heart bypass surgery (CABG). We combined filmed scenes with recordings of Olo Heart running in the iPhone Simulator. The voice is synthetic. Olo Heart is in private testing. Sample mode can’t send a message.</p>
     </div>
   </details>
 </section>`;
@@ -106,13 +106,12 @@ const comparison = `<section class="difference wrap" id="message" aria-labelledb
 const familyStory = `<section id="family" class="distance" aria-labelledby="near">
   <div class="wrap future">
     <div>
-      <p class="eyebrow">Today · Olo Heart private beta</p>
+      <p class="eyebrow">Olo Heart · Private testing</p>
       <h2 id="near">What can she see?</h2>
       <p>Only his text. Dad reviews it in Messages and decides whether to send it. No remote monitoring or automatic alerts.</p>
       <a class="more" href="/for/patients/#family">See Dad’s choices ${arrow}</a>
-    </div>
-    <div class="idea">
-      <p class="eyebrow">Family view · Concept only</p>
+      <details class="idea">
+      <summary>Family view · Concept only</summary>
       <h3>What if Dad could share a check-in?</h3>
       <div class="phone">
         <p>Her phone · San Francisco</p>
@@ -129,7 +128,14 @@ const familyStory = `<section id="family" class="distance" aria-labelledby="near
         <button data-share="note" aria-pressed="false">Add his note</button>
       </div>
       <p class="fine">Dad would decide what she sees. This isn’t in the app.</p>
+      </details>
     </div>
+    <figure class="app-recording">
+      <video width="804" height="1748" src="${requestFilm}" poster="${images.request}"
+        controls muted playsinline preload="none" aria-label="Dad selects Help me follow up and reads his draft in Olo Heart. No message is sent."></video>
+      <figcaption class="fine">iPhone Simulator · Sample data</figcaption>
+      <a href="${requestFilm}">Open the app recording ${arrow}</a>
+    </figure>
   </div>
 </section>`;
 
@@ -188,7 +194,7 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow">
-<title>Dad’s text · Olo Heart and devices for home</title>
+<title>The morning call · Olo Heart and devices for home</title>
 <meta name="description" content="A daughter in San Francisco helps her dad after heart bypass in North Carolina. Watch their fictional story and see four ideas for life at home.">
 <link rel="canonical" href="https://olomedical.com/devices">
 <link rel="icon" href="/devices/brand/olo.svg">

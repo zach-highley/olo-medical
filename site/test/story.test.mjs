@@ -4,11 +4,11 @@ import { readFileSync } from "node:fs";
 
 const bytes = path => readFileSync(new URL("../public/" + path, import.meta.url));
 const html = bytes("devices.html").toString();
-const stem = "devices/media/film/five-fifteen";
+const stem = "devices/media/film/their-call";
 
 test("the story connects two homes and compares both stages of care", () => {
   for (const phrase of ["North Carolina", "San Francisco", "8:15", "5:15", "Before Olo", "After Olo",
-    "Before surgery", "Two days home", "heart bypass", "Help me follow up", "Messages",
+    "Before surgery", "Four days home", "heart bypass", "Help me follow up", "Messages",
     "Olo Heart is in private testing", "Only his text", "No remote monitoring", "Family view", "Concept only"]) {
     assert.ok(html.includes(phrase), phrase);
   }
@@ -26,23 +26,44 @@ test("a visitor can read the entire narrated story without audio or scripts", ()
   const cues = bytes(stem + ".vtt").toString().trim().split("\n\n");
   assert.equal(cues.shift(), "WEBVTT");
   const text = html.replace(/\s+/g, " ");
-  assert.ok(cues.length >= 20);
+  assert.equal(cues.length, 18);
   let at = 0;
   for (const cue of cues) {
     const [line, ...words] = cue.split("\n");
     const [start, end] = line.split(" --> ").map(t => Number(t.replace(/^00:00:/, "")));
-    assert.ok(start >= at && end > start && end <= 51);
+    assert.ok(start >= at && end > start && end <= 45);
     at = end;
     assert.ok(text.includes(words.join(" ")), words.join(" "));
   }
-  assert.ok(at >= 50);
+  assert.ok(at >= 44.5);
   assert.match(html, /<track kind="captions"[^>]+ default>/);
   assert.match(html, /data-cc aria-pressed="false" aria-label="English captions"/);
   assert.ok(html.includes('href="/' + stem + '.mp4"'));
-  const video = bytes(stem + ".mp4");
-  assert.ok(video.length < 8_000_000);
-  assert.ok(video.indexOf("moov") > 0 && video.indexOf("moov") < video.indexOf("mdat"));
-  assert.ok(video.includes("mp4a") && video.includes("avc1"));
+  assert.ok(html.includes('data-portrait="/' + stem + '-phone.mp4"'));
+  for (const variant of ["", "-phone"]) {
+    const video = bytes(stem + variant + ".mp4");
+    assert.ok(video.length < 9 * 1024 ** 2);
+    assert.ok(video.indexOf("moov") > 0 && video.indexOf("moov") < video.indexOf("mdat"));
+    assert.ok(video.includes("mp4a") && video.includes("avc1"));
+    const box = video.indexOf("avc1", video.indexOf("stsd"));
+    assert.ok(box > 0);
+    const dimensions = [video.readUInt16BE(box + 28), video.readUInt16BE(box + 30)];
+    assert.deepEqual(dimensions, variant ? [1080, 1920] : [1920, 1080]);
+  }
+});
+
+test("the filmed opening is separate from the uninterrupted app recording", () => {
+  assert.match(html, /iPhone Simulator · Sample data/);
+  assert.match(html, /<video muted playsinline aria-hidden="true" preload="none" data-intro="[^"]+morning.mp4"/);
+  assert.match(html, /<details class="idea">\s*<summary>Family view · Concept only/);
+  assert.match(html, /<video width="804" height="1748"[^>]+controls muted playsinline/);
+  assert.doesNotMatch(html, /five-fifteen|(?:papers|pen|carolina|sanfrancisco)\.webp|illustrated scenes|Two days home/);
+  for (const name of ["morning", "his-request"]) {
+    const data = bytes("devices/media/film/" + name + ".mp4");
+    assert.ok(data.length < 850_000 && data.includes("avc1") && !data.includes("mp4a"));
+    assert.ok(data.indexOf("moov") < data.indexOf("mdat"));
+    assert.ok(bytes("devices/media/img/" + name + ".webp").length < 80_000);
+  }
 });
 
 test("the comparison and the fictional family view keep personal information off this page", () => {

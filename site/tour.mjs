@@ -84,8 +84,22 @@ const galleryPaths = [family, ...devices].flatMap((set) => [
   set.film, set.poster, set.still, set.hero, ...(set.model ? [set.model] : []),
 ]);
 
-export const film = "/devices/media/film/five-fifteen.mp4";
+const feature = name => `/devices/media/film/${name}.mp4`;
+export const film = feature("their-call");
+export const portraitFilm = feature("their-call-phone");
+export const preview = feature("morning");
+export const requestFilm = feature("his-request");
 export const captions = film.replace(/mp4$/, "vtt");
-export const images = Object.fromEntries(["carolina", "sanfrancisco", "papers", "pen"]
-  .map(name => [name, `/devices/media/img/${name}.webp`]));
-export const mediaPaths = [...galleryPaths, film, captions, ...Object.values(images), ...devices.map(d => d.routine)];
+const picture = name => `/devices/media/img/${name}.webp`;
+export const images = {
+  opening: picture("morning"), before: picture("first-call"),
+  after: picture("written-down"), request: picture("his-request"),
+};
+
+// The first film remains available at its original URL for older links.
+const earlier = [feature("five-fifteen"), "/devices/media/film/five-fifteen.vtt",
+  ...["carolina", "sanfrancisco", "papers", "pen"].map(picture)];
+export const mediaPaths = [
+  ...galleryPaths, ...earlier, film, portraitFilm, preview, requestFilm, captions,
+  ...Object.values(images), ...devices.map(d => d.routine),
+];

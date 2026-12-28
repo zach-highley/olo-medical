@@ -24,7 +24,8 @@ async function film(page, interact) {
     const track = v.textTracks[0];
     return [v.videoWidth, v.videoHeight, Math.round(v.duration), track.kind, track.language, track.cues.length];
   });
-  assert.deepEqual(result, [1200, 1000, 51, "captions", "en", 22]);
+  const tall = await page.evaluate(() => matchMedia("(orientation: portrait)").matches);
+  assert.deepEqual(result, [...(tall ? [1080, 1920] : [1920, 1080]), 45, "captions", "en", 18]);
   await interact("[data-cc]");
   await page.waitForFunction(() => document.querySelector("track").track.mode === "disabled");
   await interact("[data-cc]");
@@ -37,7 +38,7 @@ async function film(page, interact) {
   assert.ok(await page.evaluate(() => window.pausedOnRead));
   await page.waitForFunction(() => !document.querySelector("dialog").open &&
     document.querySelector(".cinema video").paused && document.querySelector("#transcript").open);
-  assert.match(await page.locator("#transcript").innerText(), /ask the nurse/);
+  assert.match(await page.locator("#transcript").innerText(), /You got a pen/);
 }
 
 async function compare(page, interact) {
@@ -47,6 +48,14 @@ async function compare(page, interact) {
     assert.equal(await page.locator("[data-version]:visible").count(), 1);
   }
   await interact('.chapters [href="#family"]');
+  const clip = page.locator(".app-recording video");
+  assert.equal(await clip.evaluate(v => v.paused && !v.autoplay), true);
+  await clip.evaluate(v => v.play());
+  await page.waitForFunction(() => document.querySelector(".app-recording video").currentTime > 2.5);
+  assert.deepEqual(await clip.evaluate(v => [v.videoWidth, v.videoHeight]), [804, 1748]);
+  await clip.evaluate(v => v.pause());
+  assert.equal(await page.locator(".phone").isVisible(), false);
+  await interact(".idea summary");
   assert.match(await page.locator(".phone").innerText(), /San Francisco/);
   const text = page.locator("[data-sample]");
   const height = await page.locator(".preview").evaluate(e => e.offsetHeight);
@@ -98,7 +107,8 @@ async function run(engine, profile) {
     });
     await page.goto(origin + "/devices");
     await page.waitForSelector("[data-compare=after]", {state: "attached"});
-    assert.equal(requests.some(p => p.endsWith(".mp4")), false, "videos wait for interest");
+    assert.equal(requests.some(p => p.endsWith(".mp4") && !p.endsWith("/morning.mp4")), false,
+      "only the brief muted introduction may play without a gesture");
     const interact = async selector => {
       const node = page.locator(selector);
       if (profile.hasTouch) await node.tap();

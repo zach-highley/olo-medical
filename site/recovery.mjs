@@ -25,7 +25,7 @@ export function filmControl(dialog, video, direct) {
   let nudged = false;
   let timer;
   let visit = 0;
-  const original = video.getAttribute("src");
+  let original = video.getAttribute("src");
   const clear = () => clearTimeout(timer);
   function fail() {
     clear();
@@ -92,6 +92,8 @@ export function filmControl(dialog, video, direct) {
     else video.currentTime = 0;
   });
   return () => {
+    // The story chooses a new cut between visits if the screen has rotated.
+    original = video.getAttribute("src");
     visit++;
     retried = false;
     nudged = false;

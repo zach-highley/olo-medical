@@ -2,7 +2,7 @@
 
 [Watch Dad’s story](https://olomedical.com/devices) · [What can his daughter see?](https://olomedical.com/devices#family) · [Hear the scale](https://olomedical.com/devices#scale) · [Read a wristband screen](https://olomedical.com/wristband/)
 
-It’s 5:15 am in San Francisco and Dad’s text has just arrived from North Carolina. Watch the [51-second fictional story with captions](reports/five-fifteen/Olo-Five-Fifteen.mp4) or [read the transcript](https://olomedical.com/devices#transcript). Olo Heart is in private testing. Dad reviews a request and can send it himself in Messages. Sharing a check-in with his daughter is a concept.
+It’s 5:15 am in San Francisco. Her dad is in North Carolina, four days home after heart bypass. Watch their 45-second story in [portrait](site/public/devices/media/film/their-call-phone.mp4) or [landscape](site/public/devices/media/film/their-call.mp4). [Read the transcript](https://olomedical.com/devices#transcript) or watch the [uncut request screen](site/public/devices/media/film/his-request.mp4). We recorded Olo Heart in the iPhone Simulator with sample data. The family is fictional. Olo Heart is in private testing. Dad decides what to send in Messages. The proposed family view is a concept.
 
 The four custom devices are design studies. The illustrations show intended use. No call, monitoring, diagnosis or treatment service is available here. The wristband guide covers a separate device.
 
@@ -11,7 +11,7 @@ The four custom devices are design studies. The illustrations show intended use.
 - Compare [before and after Olo](https://olomedical.com/devices#message). Watch [four ideas for home](https://olomedical.com/devices#ideas). See the [film credits and editing source](site/film).
 - Use the [gallery](https://olomedical.com/devices/notes) for stills, films and 3D controls.
 - On the wristband page, tap a number for an explanation. Print the page to keep all three explanations.
-- View [the family story, downloadable films, screenshots and production checks](reports/five-fifteen).
+- Find the [current edit and credits](site/film/morning/) and the [earlier illustrated film and production checks](reports/five-fifteen).
 - The [earlier 3D tour report](reports/at-home.md) documents a previous release.
 - See the [design research](reports/design-research.md), [rendering process](site/render) and [Band development checks](band).
 

@@ -44,9 +44,19 @@ function cinema() {
   if (!dialog.showModal) return;
   const button = document.querySelector("[data-watch]");
   const video = dialog.querySelector("video");
-  const open = filmControl(dialog, video, dialog.querySelector(".direct"));
+  const direct = dialog.querySelector(".direct");
+  const wide = button.getAttribute("href");
+  const portrait = matchMedia("(orientation: portrait)");
+  const open = filmControl(dialog, video, direct);
+  const choose = () => button.setAttribute("href", portrait.matches ? button.dataset.portrait : wide);
+  choose();
+  portrait.addEventListener("change", choose);
   action(button, () => {
     if (dialog.open) return;
+    const url = button.getAttribute("href");
+    dialog.toggleAttribute("data-tall", portrait.matches);
+    if (video.getAttribute("src") !== url) video.setAttribute("src", url);
+    direct.setAttribute("href", url);
     open();
     update();
   });
@@ -176,6 +186,23 @@ function routine(section) {
   };
 }
 
+// Play the 4.8-second silent opening once. Use the still for slow connections,
+// visitors who prefer less motion, and direct links to other chapters.
+const openingShot = introPanel.querySelector("[data-intro]");
+const picker = document.querySelector(".app-recording video");
+let canStart = !saver && !reduced.matches && ["", "#intro"].includes(location.hash);
+openingShot.addEventListener("playing", () => openingShot.classList.add("visible"));
+openingShot.addEventListener("error", () => openingShot.classList.remove("visible"));
+function opening(visible) {
+  if (!visible || reduced.matches) {
+    openingShot.pause();
+  } else if (canStart) {
+    canStart = false;
+    openingShot.src = openingShot.dataset.intro;
+    openingShot.play().catch(() => {});
+  }
+}
+
 const players = clips.map(routine);
 let queued = false, lastSection = null;
 function update(changed = false) {
@@ -196,7 +223,12 @@ function update(changed = false) {
       else link.removeAttribute("aria-current");
     }
   }
-  const offset = introPanel.getBoundingClientRect().top;
+  const { top: offset, bottom } = introPanel.getBoundingClientRect();
+  opening(active && bottom > top + 32);
+  if (!picker.paused) {
+    const bounds = picker.getBoundingClientRect();
+    if (!active || bounds.bottom < top || bounds.top > innerHeight) picker.pause();
+  }
   if (!reduced.matches && offset > -innerHeight) {
     introPanel.style.setProperty("--slide", Math.max(0, top - offset) * .14 + "px");
   }

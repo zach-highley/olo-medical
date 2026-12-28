@@ -1,0 +1,56 @@
+{
+  "footage": {
+    "6620395": {
+      "author": "KoolShooters",
+      "sha256": "6bc427c118af91e03a5d26df631f186346ff7dabeac7bf9f696cf6be5894afd6",
+      "url": "https://www.pexels.com/video/video-of-a-person-using-a-smartphone-6620395/"
+    },
+    "6620404": {
+      "author": "KoolShooters",
+      "sha256": "059546015b492246d25587270e7f7d0f65cfb51a125f94ff2071ae0e494e96cc",
+      "url": "https://www.pexels.com/video/video-of-a-person-using-a-phone-6620404/"
+    },
+    "7301093": {
+      "author": "Taryn Elliott",
+      "sha256": "e01c5ef5681b9dab4a9868d4e4e17fca96668329cbf7b63fbd6dc0b02afecfc1",
+      "url": "https://www.pexels.com/video/a-woman-pouring-coffee-7301093/"
+    },
+    "7670136": {
+      "author": "Ivan S",
+      "sha256": "d9bb9fead7855832bee19d3870167504ecb423e4b986362acfe6dc2240b0bfe4",
+      "url": "https://www.pexels.com/video/woman-using-a-smartphone-by-the-window-7670136/"
+    },
+    "9391663": {
+      "author": "cottonbro studio",
+      "sha256": "45fcf09d41362c4b089be575a262fcfdb2e0127201e9fba3a628a83d1c2fb3cb",
+      "url": "https://www.pexels.com/video/close-up-of-a-person-writing-on-a-notepad-9391663/"
+    },
+    "10224032": {
+      "author": "Ron Lach",
+      "sha256": "70a6f5c8a9041418275eabbdfbb9ed3a947e8d1be063e48d6c32b95f094bbe02",
+      "url": "https://www.pexels.com/video/elderly-man-using-cellphone-while-sitting-on-sofa-10224032/"
+    },
+    "12742745": {
+      "author": "Jaxon Matthew Willis",
+      "sha256": "02096af0f528603dc5344273f5fec1c3c28ddeeca4be2f7e21cd068fdbb24520",
+      "url": "https://www.pexels.com/video/drone-footage-of-a-mountain-landscape-at-sunrise-12742745/"
+    },
+    "34024355": {
+      "author": "Asad Mehmood",
+      "sha256": "53bfb83a3ac67d3bbb10e9cc35f571568bbc3102cc2cf8bb18034705d9bd41d3",
+      "url": "https://www.pexels.com/video/golden-gate-bridge-at-dusk-aerial-view-34024355/"
+    },
+    "8516625": {
+      "author": "Hanna Pad",
+      "sha256": "673b0c25b976111e22d08f7168993042baa933fb21b4ba347c0499571e7142de",
+      "url": "https://www.pexels.com/video/a-shadow-of-leaves-swaying-in-the-wind-8516625/"
+    },
+    "17082576": {
+      "author": "yudith djo",
+      "sha256": "cf679a2efe9a780f6e67d9d7e87c792aa671fb00b24c2f7522c1bb291997a203",
+      "url": "https://www.pexels.com/video/morning-sunlight-shining-through-tree-branches-17082576/"
+    }
+  },
+  "app_capture": "6320b6b8d2054a8173b970cdaaaf56dd168079d16c831e96759faf5b6dcf9a61",
+  "mixed_audio": "81f0fa8dd9b512e26ec970a666985130318c3bd074248dd62c25a7e8fb186a9d"
+}

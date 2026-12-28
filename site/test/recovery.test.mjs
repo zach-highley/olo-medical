@@ -40,6 +40,19 @@ test("silent startup stall gets one fresh range request and a direct fallback", 
   assert.equal(video.loads, 1);
 });
 
+test("reopening in portrait retries the new file, including after an earlier retry", t => {
+  const { video, start, close, fire } = fixture(t);
+  fire(video, "stalled");
+  close();
+  const portrait = "/devices/media/film/their-call-phone.mp4";
+  video.src = portrait;
+  start();
+  fire(video, "stalled");
+  assert.equal(video.src, portrait + "?retry=1");
+  close();
+  assert.equal(video.src, portrait);
+});
+
 test("a second stalled event never loops and a successful start clears the link", t => {
   const { video, direct, fire } = fixture(t);
   fire(video, "stalled");

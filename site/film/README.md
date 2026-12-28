@@ -1,8 +1,12 @@
-# Five fifteen
+# Olo films
 
-[Watch the story with captions](https://olomedical.com/devices) · [Read the transcript](https://olomedical.com/devices#transcript) · [See the four examples](https://olomedical.com/devices#ideas)
+[The morning call](morning/) is the current family film. It shows Olo Heart in the iPhone Simulator with sample data, edited into two 45-second cuts. The [portrait film](../public/devices/media/film/their-call-phone.mp4) and [landscape film](../public/devices/media/film/their-call.mp4) share the same audio and captions.
 
-A daughter in San Francisco gets a text from her dad in North Carolina. This 51-second fictional story follows their calls before and after his heart bypass. The dialogue and family are invented. Character illustrations were made with OpenAI image generation. The daughter's voice is synthetic, generated with Sound. The screen illustrations are examples. The in-page transcript comes from [the English caption file](../public/devices/media/film/five-fifteen.vtt).
+## Earlier illustrated version and the four routines
+
+[Earlier story](../public/devices/media/film/five-fifteen.mp4) · [See the four examples](https://olomedical.com/devices#ideas)
+
+A daughter in San Francisco gets a text from her dad in North Carolina. This 51-second fictional story follows their calls before and after his heart bypass. The dialogue and family are invented. Character illustrations were made with OpenAI image generation. The daughter's voice is synthetic, generated with Sound. The screen illustrations are examples. Its transcript is available in [the English caption file](../public/devices/media/film/five-fifteen.vtt).
 
 The current [family request](https://olomedical.com/for/patients/#family) lets Dad choose a fixed message and review it in Messages. He decides whether to send it. The optional family view on the website demonstrates an idea with fictional text. There is no remote monitoring or automatic alert.
 
