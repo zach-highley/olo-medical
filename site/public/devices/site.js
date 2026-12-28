@@ -24,25 +24,62 @@ export function resumeBuffered(video) {
   }
 }
 
+// These downloads normally start only when someone presses Play. A Linux
+// WebKit run can report "seeked" and remain at 50 ms indefinitely. Give a
+// fully buffered, motionless player one fresh decoder and offer the file if
+// it still cannot play. Never restart after a real frame sequence or a pause.
 export function watchStart(video) {
-  let tried = false;
-  let timer;
+  let moved = false, reloaded = false, started = false;
+  let timer, link;
   const clear = () => clearTimeout(timer);
-  const arm = () => {
+  const visible = () => !document.hidden && !video.ended && !video.paused;
+  function offerFile() {
     clear();
-    if (!tried && video.currentTime < 0.05 && !video.paused && !video.ended && !document.hidden) {
-      timer = setTimeout(() => { tried = resumeBuffered(video); }, 1500);
+    const file = video.currentSrc || video.querySelector("source")?.src;
+    if (!file || link) return;
+    link = document.createElement("a");
+    link.href = file;
+    link.textContent = "Open the film directly";
+    link.className = "direct-film";
+    video.after(link);
+  }
+  function reset() {
+    clear();
+    link?.remove();
+    link = undefined;
+    moved = reloaded = started = false;
+  }
+  function arm() {
+    clear();
+    if (!started && visible() && video.currentTime < 0.15) {
+      timer = setTimeout(recover, bufferedStart(video) ? 1500 : 8000);
     }
-  };
-  const reset = () => { clear(); tried = false; };
-  video.addEventListener("play", arm);
-  video.addEventListener("playing", arm);
-  video.addEventListener("waiting", arm);
-  video.addEventListener("loadeddata", arm);
-  video.addEventListener("pause", clear);
-  video.addEventListener("error", clear);
+  }
+  function recover() {
+    if (started || !visible() || video.seeking || video.currentTime >= 0.15) return;
+    if (!bufferedStart(video)) return offerFile();
+    if (!moved && resumeBuffered(video)) {
+      moved = true;
+    } else if (!reloaded) {
+      reloaded = true;
+      moved = false;
+      video.load();
+      video.play().catch(error => {
+        if (error.name !== "AbortError" && reloaded && !started) offerFile();
+      });
+    } else return offerFile();
+    arm();
+  }
+  for (const event of ["play", "playing", "waiting", "loadeddata"]) video.addEventListener(event, arm);
+  video.addEventListener("pause", () => { if (video.paused) clear(); });
+  video.addEventListener("timeupdate", () => {
+    if (!started && video.currentTime >= 0.15) {
+      reset();
+      started = true;
+    }
+  });
+  video.addEventListener("error", offerFile);
   video.addEventListener("ended", reset);
-  video.addEventListener("emptied", reset);
   video.closest?.("dialog")?.addEventListener("close", reset);
   document.addEventListener("visibilitychange", arm);
   arm();

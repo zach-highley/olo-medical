@@ -131,7 +131,7 @@
   border-radius: 2em; position: absolute; top: .64em; left: 35%;
 }
 .phone-time span { width: 1.45em; height: .75em; border-radius: .23em; margin: .26em 0 0 auto; background: #102326; }
-.day { margin-block: 1.55em 1em; display: flex; align-items: center; gap: .64em; font-size: .98em; font-weight: 590; }
+.day { margin-block: 1.55em 1em; display: flex; align-items: center; gap: .64em; font-size: max(13px,.98em); font-weight: 590; }
 .day img { border-radius: 26%; width: 1.8em; height: 1.8em; }
 .handset h2#try-title {
   font: 560 1.84em/1.04 Atkinson, system-ui, sans-serif;
@@ -148,7 +148,7 @@
 .try-options button:focus-visible { outline-offset: 1px; }
 .slip { border-radius: 1.18em; background: #fce0db; padding: 1.12em 1.05em; margin-top: .4em; }
 .slip p { font-weight: 480; font-size: 1.05em; line-height: 1.26; margin-top: .58em; letter-spacing: -.015em; }
-.slip p:first-child { font-size: .9em; font-weight: 640; color: #79223f; margin: 0; }
+.slip p:first-child { font-size: max(13px,.9em); font-weight: 640; color: #79223f; margin: 0; }
 .slip strong { font-weight: 670; }
 .full-check { margin-top: .65em; justify-content: center; font-size: .98em; min-height: max(44px,3.2em); color: #812340; }
 .example-stamp { font-size: .82em; text-align: center; color: #705461; margin-block: .7em; }
@@ -272,7 +272,7 @@ html:has(.top-film[open]) { overflow: hidden; }
   .handset h2#try-title { font-size: 1.65em; }
   .slip { padding: .9em; }
   .day { margin: 1.1em 0 .7em; }
-  .example-stamp { margin-block: .4em .7em; font-size: .9em; }
+  .example-stamp { margin-block: .4em .7em; font-size: max(13px,.9em); }
   .try-options { margin-block: .8em .35em; }
   .try-options button { font-size: 1em; }
   .patient-film { min-height: max(30rem, 72vw); }

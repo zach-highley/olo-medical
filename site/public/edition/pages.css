@@ -180,3 +180,35 @@
   .tour-key:has(:checked) { background: #fff; color: var(--frame-accent); }
   .tour-key:hover { background: #f5fffd; }
 }
+
+/* Leave room for the first exercise and the step count while supplemental
+   scripts arrive. Every instruction stays visible if a script is blocked. */
+@media screen and (scripting: enabled) {
+  .stepper:has(> .progress[hidden])::before {
+    content: "Step 1"; display: flex; align-items: center;
+    min-height: 48px; margin-bottom: 1.24rem;
+    color: var(--frame-accent); font-size: 1.12rem; font-weight: 565;
+  }
+  .progress[hidden] + #step-1 h2 span { display: none; }
+  .rehearsal-head .listen .line { min-height: 50px; }
+}
+@media screen and (scripting: enabled) and (max-width: 47em) {
+  .stepper:has(> .progress[hidden])::before { margin-bottom: 1rem; }
+}
+.without-cases { display: none; }
+@media screen {
+  [data-workbench][hidden] + .without-cases {
+    display: block; padding: 1.5rem; background: white;
+    border: 1px solid var(--wire); border-radius: 1.45rem;
+  }
+}
+@media screen and (max-width: 57em) {
+  .guide-heading .actions { flex-basis: 100%; }
+  /* Give the first instruction its own screen, with Next near the thumb. */
+  .single .stepper:has(> #step-1:not([hidden])) {
+    display: flex; flex-direction: column;
+    min-height: min(40rem, 100svh - 16.5rem);
+  }
+  .single .stepper:has(> #step-1:not([hidden])) .advance { margin-top: auto; }
+  .single #step-1 { padding-bottom: 1.25rem; }
+}

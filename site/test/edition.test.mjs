@@ -132,3 +132,11 @@ test("home offers voice and example interaction, with institutional modeling on 
   assert.match(read("/wristband/"), /id="accuracy"/);
   assert.doesNotMatch(read("/edition/showcase.js"), /fetch\(|XMLHttpRequest|sendBeacon|localStorage|document\.cookie/);
 });
+
+test("the hospital exercise has a spoken alternative when scripts are unavailable", () => {
+  const exercise = read("/for/hospitals/rehearsal/");
+  assert.ok(exercise.includes('<section class="without-cases stack">'));
+  assert.ok(exercise.includes('href="#nurse">Use the four questions'));
+  assert.ok(exercise.includes("Leave out any real patient details."));
+  assert.ok(read("/edition/pages.css").includes("[data-workbench][hidden] + .without-cases"));
+});

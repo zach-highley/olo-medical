@@ -118,6 +118,15 @@ body > .skip:focus { z-index: 80; }
     flex-wrap: wrap;
     justify-content: start;
   }
+  /* During a slow script request keep the real links in one scrollable
+     row. A browser with scripting off still gets the full wrapped list. */
+  @media (scripting: enabled) {
+    :root:not(.js-nav) .olo-bar #menu {
+      order: 0; flex: 1; min-width: 0; flex-wrap: nowrap; gap: 1.1rem;
+      white-space: nowrap; overflow-x: auto; scrollbar-width: none;
+    }
+    :root:not(.js-nav) .olo-bar #menu a { flex: none; }
+  }
   .js-nav .olo-bar #menu { display: none; }
   .js-nav .olo-bar #menu.is-open {
     display: grid;
@@ -149,3 +158,4 @@ body > .skip:focus { z-index: 80; }
   .olo-top.mast, .olo-foot, .quick-links, .top-film { display: none !important; }
   .read-more > summary { display: none; }
 }
+.direct-film { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; }

@@ -146,7 +146,7 @@ test("partial bytes, disabled seeking and an active user never trigger the buffe
   assert.equal(video.currentTime, 0);
 });
 
-test("inline films get one forward-only recovery per fully buffered start", async t => {
+test("inline films leave successful starts, pauses and background tabs alone", async t => {
   const { video, fire, close } = fixture(t);
   close();
   const { watchStart } = await import("../public/edition/playback.js");
@@ -157,10 +157,12 @@ test("inline films get one forward-only recovery per fully buffered start", asyn
   watchStart(video);
   t.mock.timers.tick(1500);
   assert.equal(video.currentTime, 0.05);
+  video.currentTime = 0.2;
+  fire(video, "timeupdate");
   fire(video, "waiting");
   t.mock.timers.tick(3000);
-  assert.equal(video.currentTime, 0.05);
-  fire(video, "emptied");
+  assert.equal(video.currentTime, 0.2);
+  fire(video, "ended");
   video.currentTime = .011;
   fire(video, "play");
   video.pause();
@@ -221,5 +223,67 @@ test("a partial download has the full grace period and gaps are never skipped", 
   assert.equal(video.loads, 0);
   close();
   t.mock.timers.tick(6000);
+  assert.equal(video.loads, 0);
+});
+
+test("a completed seek stuck on frame one gets one fresh player, then a usable link", async t => {
+  const { video, fire, close } = fixture(t);
+  close();
+  const { watchStart } = await import("../public/edition/playback.js");
+  let link;
+  document.createElement = () => ({ remove() { link = undefined; } });
+  Object.assign(video, {
+    readyState: 2, currentTime: .01, duration: 45, paused: false,
+    buffered: { length: 1, start: () => 0, end: () => 45 },
+    currentSrc: "/assets/the-call.mp4",
+    after: a => { link = a; },
+    load() {
+      this.loads++;
+      this.currentTime = 0;
+      fire(this, "emptied");
+    },
+  });
+  watchStart(video);
+  t.mock.timers.tick(1500);
+  assert.equal(video.currentTime, .05);
+  fire(video, "seeked");
+  t.mock.timers.tick(1500);
+  assert.equal(video.loads, 1);
+  assert.equal(link, undefined);
+  fire(video, "loadeddata");
+  t.mock.timers.tick(1500);
+  t.mock.timers.tick(1500);
+  assert.equal(link.href, video.currentSrc);
+  fire(video, "waiting");
+  t.mock.timers.tick(15000);
+  assert.equal(video.loads, 1);
+  video.currentTime = .5;
+  fire(video, "timeupdate");
+  assert.equal(link, undefined);
+  video.currentTime = .01;
+  fire(video, "waiting");
+  t.mock.timers.tick(15000);
+  assert.equal(video.loads, 1);
+  assert.equal(video.currentTime, .01);
+});
+
+test("a partial inline film offers the file without replacing a slow download", async t => {
+  const { video, close } = fixture(t);
+  close();
+  const { watchStart } = await import("../public/edition/playback.js");
+  let link;
+  document.createElement = () => ({});
+  Object.assign(video, {
+    readyState: 2, currentTime: .01, duration: 30, paused: false,
+    buffered: { length: 1, start: () => 0, end: () => 4 },
+    currentSrc: "/assets/your-wristband.mp4",
+    after: a => { link = a; },
+  });
+  watchStart(video);
+  t.mock.timers.tick(7999);
+  assert.equal(link, undefined);
+  t.mock.timers.tick(1);
+  assert.equal(link.href, video.currentSrc);
+  assert.equal(video.currentTime, .01);
   assert.equal(video.loads, 0);
 });

@@ -97,7 +97,13 @@ function hospital([hero, pathway, value, practice, roles, month, contact], home)
 
 function rehearsal([intro, exercise, repeat]) {
   const head = edit(intro, "Rehearse a call.", "Two people. Three minutes. What changed at home?");
-  const setup = exercise
+  // Also useful when the exercise script is still in flight or was blocked.
+  const setup = swap(exercise, "<noscript>", `<section class="without-cases stack">
+      <h2>Try it aloud.</h2>
+      <p>One person plays the caller. Make up a change you noticed at home. Leave out any real patient details.</p>
+      <p>The other person plays the nurse.</p>
+      <a class="line" href="#nurse">Use the four questions ${arrow}</a>
+    </section>`)
     .replace("Choose a round", "Choose a case")
     .replace("It’s 8:14 AM on Nov 17, 2026. In this exercise, a nurse picks up on the first try. Use only these fictional details.",
       "Nov 17, 2026 · 8:14 AM. A nurse answers. Use only these fictional details.")
