@@ -1,0 +1,8 @@
+diff --git a/devices/band/board/make_lib.py b/devices/band/board/make_lib.py
+--- a/devices/band/board/make_lib.py
++++ b/devices/band/board/make_lib.py
+@@ -26,0 +27 @@ sys.path.insert(0, HERE)
++from stable_step import export_envelope  # noqa: E402
+@@ -429 +430 @@ def write_steps():
+-        cq.exporters.export(box, os.path.join(SHAPES, name + ".step"))
++        export_envelope(box, os.path.join(SHAPES, name + ".step"), cq.exporters.export)
