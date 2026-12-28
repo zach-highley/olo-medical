@@ -8,6 +8,7 @@ The four custom devices are design studies. The illustrations show intended use.
 
 - Scroll to turn a device and see an example at home. Scroll back, tap the buttons or use the [gallery](https://olomedical.com/devices/notes) for stills, films and 3D controls.
 - On the wristband page, tap a number for an explanation. Print the page to keep all three explanations.
+- View the [at-home screenshots, phone timing and live checks](reports/at-home.md).
 - See the [design research](reports/design-research.md), [rendering process](site/render) and [Band development checks](band).
 
 ## Check the site

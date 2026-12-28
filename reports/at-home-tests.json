@@ -1,0 +1,1573 @@
+{
+  "test": "TEST • public production, signed out • Linux browser automation",
+  "dateUTC": "2026-12-28",
+  "revision": "064ac16c6b7505a8f9374e4e2371d7e6ebe81d45",
+  "physicalPhone": false,
+  "appleSafari": false,
+  "manufacturedDevices": false,
+  "passingBuildChecks": {
+    "integration": 56,
+    "public": 44
+  },
+  "delivery": {
+    "hosts": [
+      "olomedical.com",
+      "www.olomedical.com"
+    ],
+    "responsesMatched": 200,
+    "perHost": "99 served files and robots.txt",
+    "ranges": {
+      "olomedical.com/devices/media/film/scale.mp4": [
+        [
+          "bytes=0-1",
+          206,
+          "bytes 0-1/935666"
+        ],
+        [
+          "bytes=45000-45127",
+          206,
+          "bytes 45000-45127/935666"
+        ],
+        [
+          "bytes=-4096",
+          206,
+          "bytes 931570-935665/935666"
+        ]
+      ],
+      "olomedical.com/devices/media/film/band.mp4": [
+        [
+          "bytes=0-1",
+          206,
+          "bytes 0-1/1243353"
+        ],
+        [
+          "bytes=45000-45127",
+          206,
+          "bytes 45000-45127/1243353"
+        ],
+        [
+          "bytes=-4096",
+          206,
+          "bytes 1239257-1243352/1243353"
+        ]
+      ],
+      "olomedical.com/devices/media/film/pillbox.mp4": [
+        [
+          "bytes=0-1",
+          206,
+          "bytes 0-1/1018883"
+        ],
+        [
+          "bytes=45000-45127",
+          206,
+          "bytes 45000-45127/1018883"
+        ],
+        [
+          "bytes=-4096",
+          206,
+          "bytes 1014787-1018882/1018883"
+        ]
+      ],
+      "olomedical.com/devices/media/film/mirror.mp4": [
+        [
+          "bytes=0-1",
+          206,
+          "bytes 0-1/1257527"
+        ],
+        [
+          "bytes=45000-45127",
+          206,
+          "bytes 45000-45127/1257527"
+        ],
+        [
+          "bytes=-4096",
+          206,
+          "bytes 1253431-1257526/1257527"
+        ]
+      ],
+      "olomedical.com/devices/media/film/family.mp4": [
+        [
+          "bytes=0-1",
+          206,
+          "bytes 0-1/1677258"
+        ],
+        [
+          "bytes=45000-45127",
+          206,
+          "bytes 45000-45127/1677258"
+        ],
+        [
+          "bytes=-4096",
+          206,
+          "bytes 1673162-1677257/1677258"
+        ]
+      ],
+      "www.olomedical.com/devices/media/film/scale.mp4": [
+        [
+          "bytes=0-1",
+          206,
+          "bytes 0-1/935666"
+        ],
+        [
+          "bytes=45000-45127",
+          206,
+          "bytes 45000-45127/935666"
+        ],
+        [
+          "bytes=-4096",
+          206,
+          "bytes 931570-935665/935666"
+        ]
+      ],
+      "www.olomedical.com/devices/media/film/band.mp4": [
+        [
+          "bytes=0-1",
+          206,
+          "bytes 0-1/1243353"
+        ],
+        [
+          "bytes=45000-45127",
+          206,
+          "bytes 45000-45127/1243353"
+        ],
+        [
+          "bytes=-4096",
+          206,
+          "bytes 1239257-1243352/1243353"
+        ]
+      ],
+      "www.olomedical.com/devices/media/film/pillbox.mp4": [
+        [
+          "bytes=0-1",
+          206,
+          "bytes 0-1/1018883"
+        ],
+        [
+          "bytes=45000-45127",
+          206,
+          "bytes 45000-45127/1018883"
+        ],
+        [
+          "bytes=-4096",
+          206,
+          "bytes 1014787-1018882/1018883"
+        ]
+      ],
+      "www.olomedical.com/devices/media/film/mirror.mp4": [
+        [
+          "bytes=0-1",
+          206,
+          "bytes 0-1/1257527"
+        ],
+        [
+          "bytes=45000-45127",
+          206,
+          "bytes 45000-45127/1257527"
+        ],
+        [
+          "bytes=-4096",
+          206,
+          "bytes 1253431-1257526/1257527"
+        ]
+      ],
+      "www.olomedical.com/devices/media/film/family.mp4": [
+        [
+          "bytes=0-1",
+          206,
+          "bytes 0-1/1677258"
+        ],
+        [
+          "bytes=45000-45127",
+          206,
+          "bytes 45000-45127/1677258"
+        ],
+        [
+          "bytes=-4096",
+          206,
+          "bytes 1673162-1677257/1677258"
+        ]
+      ]
+    },
+    "totalBytesFiveTourFilms": 6132687,
+    "sha256": {
+      "/": "be614bf20662449b9d330daf45185a7e318dc51596ae6058d3e7c6d6376b8a24",
+      "/wristband/": "7bfbf45fc1a0720adf4375c12ae93fc40f64b49be3150931fcfd177823584027",
+      "/devices": "7b1ac7fe9c7235534e18c6019b6327930159155735acc50c5620c1295349a422",
+      "/devices/site.css": "b393b77036b2043a7db445b69016c97901a1e0389d4e5e9b6ee722204146749c",
+      "/devices/site.js": "2da1c5785c074e48c9564c70c69bf86543d86069d763717412c9a677e92cdc33",
+      "/edition/playback.js": "7c16a68a045044d035f5977863322ac2e809c1b35a6c82f20ce51d42c69ced10"
+    }
+  },
+  "pages": {
+    "routes": [
+      "/",
+      "/wristband/",
+      "/heart/",
+      "/for/patients/",
+      "/for/doctors/",
+      "/for/hospitals/",
+      "/for/hospitals/rehearsal/",
+      "/for/investors/",
+      "/about/",
+      "/companion/",
+      "/evidence/",
+      "/heart/record/",
+      "/join/",
+      "/join/heart/",
+      "/join/olo/",
+      "/devices",
+      "/devices/notes"
+    ],
+    "runs": {
+      "chromium-laptop": {
+        "version": "159.0.8154.6",
+        "viewport": [
+          1280,
+          800
+        ],
+        "routes": 17,
+        "horizontalOverflow": 0,
+        "failedResponses": 0,
+        "pageErrors": 0,
+        "axeViolations": 0
+      },
+      "chromium-mobile": {
+        "version": "159.0.8154.6",
+        "viewport": [
+          390,
+          844
+        ],
+        "routes": 17,
+        "horizontalOverflow": 0,
+        "failedResponses": 0,
+        "pageErrors": 0,
+        "axeViolations": 0
+      },
+      "chromium-narrow": {
+        "version": "159.0.8154.6",
+        "viewport": [
+          320,
+          568
+        ],
+        "routes": 17,
+        "horizontalOverflow": 0,
+        "failedResponses": 0,
+        "pageErrors": 0,
+        "axeViolations": 0
+      },
+      "chromium-compact": {
+        "version": "159.0.8154.6",
+        "viewport": [
+          1120,
+          710
+        ],
+        "routes": 17,
+        "horizontalOverflow": 0,
+        "failedResponses": 0,
+        "pageErrors": 0,
+        "axeViolations": null
+      },
+      "webkit-desktop": {
+        "version": "27.2",
+        "viewport": [
+          1440,
+          900
+        ],
+        "routes": 17,
+        "horizontalOverflow": 0,
+        "failedResponses": 0,
+        "pageErrors": 0,
+        "axeViolations": null
+      },
+      "webkit-mobile": {
+        "version": "27.2",
+        "viewport": [
+          390,
+          844
+        ],
+        "routes": 17,
+        "horizontalOverflow": 0,
+        "failedResponses": 0,
+        "pageErrors": 0,
+        "axeViolations": null
+      }
+    },
+    "initialAxeScans": 51,
+    "axeTags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "menuDestinations": {
+      "chromium-narrow-menu-open": 17,
+      "chromium-narrow-menu-noscript": 17,
+      "webkit-mobile-menu-open": 17,
+      "webkit-mobile-menu-noscript": 17
+    },
+    "errorPageReturnAndWristbandWithoutJS": [
+      "chromium-narrow",
+      "chromium-laptop",
+      "webkit-mobile"
+    ]
+  },
+  "copy": {
+    "method": "TEST desktop Chromium. Word-like segments in rendered main innerText after scripts and fonts, before activity. Excludes menus, closed details content and dialogs. Original uses the pinned anonymous content source and same-origin dependencies. Includes below-fold text.",
+    "routes": {
+      "/": {
+        "source": {
+          "count": 350,
+          "panels": 8,
+          "h1": "Going home\nafter bypass?"
+        },
+        "live": {
+          "count": 103,
+          "panels": 6,
+          "h1": "Home after\nbypass."
+        }
+      },
+      "/wristband/": {
+        "source": {
+          "count": 475,
+          "panels": 8,
+          "h1": "Reading your wristband"
+        },
+        "live": {
+          "count": 131,
+          "panels": 13,
+          "h1": "Your wristband."
+        }
+      },
+      "/heart/": {
+        "source": {
+          "count": 537,
+          "panels": 10,
+          "h1": "“Should I call\nthe nurse?”"
+        },
+        "live": {
+          "count": 252,
+          "panels": 14,
+          "h1": "What do I say when I call?"
+        }
+      },
+      "/for/patients/": {
+        "source": {
+          "count": 529,
+          "panels": 9,
+          "h1": "“What if I forget what to ask?”"
+        },
+        "live": {
+          "count": 166,
+          "panels": 14,
+          "h1": "What if I forget what to ask?"
+        }
+      },
+      "/for/doctors/": {
+        "source": {
+          "count": 568,
+          "panels": 5,
+          "h1": "What still needs follow-up?"
+        },
+        "live": {
+          "count": 174,
+          "panels": 9,
+          "h1": "A week after bypass."
+        }
+      },
+      "/for/hospitals/": {
+        "source": {
+          "count": 838,
+          "panels": 9,
+          "h1": "When a patient hesitates to call."
+        },
+        "live": {
+          "count": 99,
+          "panels": 15,
+          "h1": "The first call home."
+        }
+      },
+      "/for/hospitals/rehearsal/": {
+        "source": {
+          "count": 336,
+          "panels": 1,
+          "h1": "Rehearse the first call."
+        },
+        "live": {
+          "count": 210,
+          "panels": 2,
+          "h1": "Rehearse a call."
+        }
+      },
+      "/for/investors/": {
+        "source": {
+          "count": 436,
+          "panels": 4,
+          "h1": "The first 30 days home after bypass."
+        },
+        "live": {
+          "count": 94,
+          "panels": 7,
+          "h1": "The first 30 days home."
+        }
+      },
+      "/about/": {
+        "source": {
+          "count": 419,
+          "panels": 9,
+          "h1": "What happened between visits?"
+        },
+        "live": {
+          "count": 104,
+          "panels": 12,
+          "h1": "Between visits."
+        }
+      },
+      "/companion/": {
+        "source": {
+          "count": 300,
+          "panels": 1,
+          "h1": "One phone, two roles."
+        },
+        "live": {
+          "count": 170,
+          "panels": 2,
+          "h1": "Pair your band."
+        }
+      },
+      "/evidence/": {
+        "source": {
+          "count": 787,
+          "panels": 4,
+          "h1": "What we know about going home."
+        },
+        "live": {
+          "count": 111,
+          "panels": 9,
+          "h1": "Recovery after bypass."
+        }
+      },
+      "/heart/record/": {
+        "source": {
+          "count": 891,
+          "panels": 5,
+          "h1": "Seven days at home."
+        },
+        "live": {
+          "count": 316,
+          "panels": 8,
+          "h1": "Seven days at home."
+        }
+      },
+      "/join/": {
+        "source": {
+          "count": 353,
+          "panels": 12,
+          "h1": "Set up your wristband."
+        },
+        "live": {
+          "count": 145,
+          "panels": 14,
+          "h1": "Set up your wristband."
+        }
+      },
+      "/join/heart/": {
+        "source": {
+          "count": 389,
+          "panels": 12,
+          "h1": "Set up Olo Heart"
+        },
+        "live": {
+          "count": 181,
+          "panels": 14,
+          "h1": "Set up Olo Heart"
+        }
+      },
+      "/join/olo/": {
+        "source": {
+          "count": 359,
+          "panels": 12,
+          "h1": "Set up Olo"
+        },
+        "live": {
+          "count": 151,
+          "panels": 14,
+          "h1": "Set up Olo"
+        }
+      }
+    },
+    "version": "159.0.8154.6",
+    "totals": {
+      "before": 7567,
+      "after": 2407,
+      "reduction": 68.19082859785912
+    }
+  },
+  "delayedScripts": {
+    "method": "Chromium mobile 390 × 844. Browser delayed .js requests 550 ms. Sum of observed layout shifts without recent input, from navigation until about 420 ms after load and fonts. Lab test only.",
+    "beforeRevision": "a08cdb4ce27cb3df5e99a205b27ca6ab0594423f",
+    "earlierApex": {
+      "/for/hospitals/rehearsal/": 0.3519,
+      "/join/olo/": 0.8247,
+      "/join/heart/": 0.1279
+    },
+    "after": {
+      "apex": {
+        "/": 0,
+        "/wristband/": 0,
+        "/heart/": 0,
+        "/for/patients/": 0,
+        "/for/doctors/": 0,
+        "/for/hospitals/": 0.0026,
+        "/for/hospitals/rehearsal/": 0.0025,
+        "/for/investors/": 0.0027,
+        "/about/": 0.0026,
+        "/companion/": 0.0026,
+        "/evidence/": 0.0025,
+        "/heart/record/": 0.0025,
+        "/join/": 0.0025,
+        "/join/heart/": 0,
+        "/join/olo/": 0.0462,
+        "/devices": 0.0044,
+        "/devices/notes": 0
+      },
+      "www": {
+        "/": 0,
+        "/wristband/": 0,
+        "/heart/": 0,
+        "/for/patients/": 0,
+        "/for/doctors/": 0,
+        "/for/hospitals/": 0.0026,
+        "/for/hospitals/rehearsal/": 0.0025,
+        "/for/investors/": 0.0027,
+        "/about/": 0,
+        "/companion/": 0.0026,
+        "/evidence/": 0.0025,
+        "/heart/record/": 0.0025,
+        "/join/": 0.0025,
+        "/join/heart/": 0,
+        "/join/olo/": 0.0462,
+        "/devices": 0.0044,
+        "/devices/notes": 0
+      }
+    }
+  },
+  "directVisit": {
+    "test": "Cold separate Chromium Pixel 7 contexts. 8 Mbps down and 80 ms latency, no CPU throttling. Tap Band as soon as the control is usable, wait for full photo and detail opacity, return to visible 3D. Times from navigation. Bytes sum completed resource transferSize, excluding HTML. One before run, three after.",
+    "beforeRevision": "6dd5b0089995a3f5fad15fbd72a2bd76e94a5883",
+    "before": {
+      "dateUTC": "2026-12-28T15:41:09.651Z",
+      "turnSheetRequests": 8,
+      "atHomeMs": 2407,
+      "ready3DMs": 5907,
+      "recordedResourceBytes": 5467079
+    },
+    "after": [
+      {
+        "dateUTC": "2026-12-28T15:47:14.466Z",
+        "turnSheetRequests": 0,
+        "atHomeMs": 1110,
+        "ready3DMs": 4009,
+        "recordedResourceBytes": 3582823
+      },
+      {
+        "dateUTC": "2026-12-28T15:47:42.327Z",
+        "turnSheetRequests": 0,
+        "atHomeMs": 1098,
+        "ready3DMs": 3998,
+        "recordedResourceBytes": 3582823
+      },
+      {
+        "dateUTC": "2026-12-28T15:47:46.924Z",
+        "turnSheetRequests": 0,
+        "atHomeMs": 1086,
+        "ready3DMs": 3986,
+        "recordedResourceBytes": 3582823
+      }
+    ],
+    "browserDefault": {
+      "renderer": "SwiftShader",
+      "samples": {
+        "controlsReadyMs": 360,
+        "posterReadyMs": 410,
+        "photoReadyMs": 1127,
+        "modelReadyMs": 6377,
+        "resourceBytes": 3582823
+      },
+      "turnSheetRequests": 0
+    },
+    "rendererForComparison": "Chromium accelerated with NVIDIA Vulkan",
+    "earlierDefaultRun": {
+      "photoReadyMs": 1217,
+      "modelReadyMs": 6783,
+      "resourceBytes": 3582823,
+      "turnSheetRequests": 0
+    }
+  },
+  "tour": {
+    "controls": {
+      "chromium-pixel-standard-touch": {
+        "motion": true,
+        "rotatedAndReturned": 4
+      },
+      "webkit-phone-standard-keys": {
+        "motion": true,
+        "rotatedAndReturned": 4
+      },
+      "chromium-desktop-standard-mouse": {
+        "motion": true,
+        "rotatedAndReturned": 4
+      },
+      "chromium-pixel-reduced-touch": {
+        "motion": false,
+        "rotatedAndReturned": 4
+      },
+      "webkit-desktop-reduced-keys": {
+        "motion": false,
+        "rotatedAndReturned": 4
+      }
+    },
+    "scenes": {
+      "chromium-pixel-tap-standard": {
+        "loadedAndReturned": [
+          "band",
+          "scale",
+          "pillbox",
+          "mirror"
+        ],
+        "syntheticVoiceSeconds": 3.505
+      },
+      "webkit-phone-tap-standard": {
+        "loadedAndReturned": [
+          "band",
+          "scale",
+          "pillbox",
+          "mirror"
+        ],
+        "syntheticVoiceSeconds": 3.552
+      },
+      "chromium-desktop-keys-standard": {
+        "loadedAndReturned": [
+          "band",
+          "scale",
+          "pillbox",
+          "mirror"
+        ],
+        "syntheticVoiceSeconds": 3.505
+      },
+      "webkit-small-tap-reduced": {
+        "loadedAndReturned": [
+          "band",
+          "scale",
+          "pillbox",
+          "mirror"
+        ],
+        "syntheticVoiceSeconds": 3.552
+      },
+      "webkit-desktop-keys-reduced": {
+        "loadedAndReturned": [
+          "band",
+          "scale",
+          "pillbox",
+          "mirror"
+        ],
+        "syntheticVoiceSeconds": 3.552
+      }
+    },
+    "fragmentNavigation": {
+      "webkit-phone": [
+        "#scale",
+        "#pillbox",
+        "#mirror",
+        "#band"
+      ],
+      "chromium-desktop": [
+        "#scale",
+        "#pillbox",
+        "#mirror",
+        "#band"
+      ]
+    },
+    "layout": {
+      "webkit-small": {
+        "viewport": [
+          320,
+          568
+        ],
+        "states": 12,
+        "flags": 0
+      },
+      "webkit-tall": {
+        "viewport": [
+          390,
+          844
+        ],
+        "states": 12,
+        "flags": 0
+      },
+      "webkit-landscape": {
+        "viewport": [
+          844,
+          390
+        ],
+        "states": 8,
+        "flags": 0
+      },
+      "chromium-wide": {
+        "viewport": [
+          1024,
+          660
+        ],
+        "states": 12,
+        "flags": 0
+      },
+      "chromium-tablet": {
+        "viewport": [
+          820,
+          1080
+        ],
+        "states": 12,
+        "flags": 0
+      }
+    }
+  },
+  "motion": {
+    "method": "Band model loaded. Milliseconds from the first positive scroll offset to one degree of turn. dy is the CSS pixel scroll increment. turn is the total angle observed 640 ms after input.",
+    "timing": {
+      "webkit-phone": {
+        "input": "one programmatic scroll after model ready",
+        "samples": [
+          {
+            "dy": 48,
+            "oneDeg": 16,
+            "turn": 9.35
+          },
+          {
+            "dy": 110,
+            "oneDeg": 16,
+            "turn": 15.38
+          },
+          {
+            "dy": 48,
+            "oneDeg": 16,
+            "turn": 9.35
+          },
+          {
+            "dy": 110,
+            "oneDeg": 16,
+            "turn": 15.38
+          },
+          {
+            "dy": 48,
+            "oneDeg": 17,
+            "turn": 9.35
+          },
+          {
+            "dy": 110,
+            "oneDeg": 16,
+            "turn": 15.38
+          }
+        ]
+      },
+      "webkit-desktop": {
+        "input": "one Playwright mouse wheel delta over 3D stage after model ready",
+        "samples": [
+          {
+            "dy": 48,
+            "oneDeg": 16,
+            "turn": 6.9
+          },
+          {
+            "dy": 110,
+            "oneDeg": 32,
+            "turn": 13.04
+          },
+          {
+            "dy": 48,
+            "oneDeg": 17,
+            "turn": 6.9
+          },
+          {
+            "dy": 110,
+            "oneDeg": 32,
+            "turn": 13.04
+          },
+          {
+            "dy": 48,
+            "oneDeg": 16,
+            "turn": 6.9
+          },
+          {
+            "dy": 110,
+            "oneDeg": 32,
+            "turn": 13.04
+          }
+        ]
+      },
+      "chromium-desktop": {
+        "input": "one Playwright mouse wheel delta over 3D stage after model ready",
+        "samples": [
+          {
+            "dy": 48,
+            "oneDeg": 17,
+            "turn": 6.9
+          },
+          {
+            "dy": 110,
+            "oneDeg": 37,
+            "turn": 13.04
+          },
+          {
+            "dy": 48,
+            "oneDeg": 17,
+            "turn": 6.9
+          },
+          {
+            "dy": 110,
+            "oneDeg": 17,
+            "turn": 13.04
+          },
+          {
+            "dy": 48,
+            "oneDeg": 17,
+            "turn": 6.9
+          },
+          {
+            "dy": 110,
+            "oneDeg": 17,
+            "turn": 13.04
+          }
+        ]
+      },
+      "chromium-pixel": {
+        "input": "one Playwright mouse wheel delta over 3D stage after model ready",
+        "samples": [
+          {
+            "dy": 48,
+            "oneDeg": 16,
+            "turn": 7.4
+          },
+          {
+            "dy": 110,
+            "oneDeg": 38,
+            "turn": 13.44
+          },
+          {
+            "dy": 48,
+            "oneDeg": 17,
+            "turn": 7.4
+          },
+          {
+            "dy": 110,
+            "oneDeg": 17,
+            "turn": 13.44
+          },
+          {
+            "dy": 48,
+            "oneDeg": 16,
+            "turn": 7.4
+          },
+          {
+            "dy": 110,
+            "oneDeg": 17,
+            "turn": 13.44
+          }
+        ]
+      }
+    },
+    "canvas": {
+      "webkit-phone": {
+        "band": {
+          "forward": 9,
+          "reverse": 8,
+          "exactReturnSamples": 8,
+          "edgePixels": 0,
+          "alphaChanges": 0,
+          "channelDifferences": []
+        },
+        "scale": {
+          "forward": 9,
+          "reverse": 8,
+          "exactReturnSamples": 8,
+          "edgePixels": 0,
+          "alphaChanges": 0,
+          "channelDifferences": []
+        },
+        "pillbox": {
+          "forward": 9,
+          "reverse": 8,
+          "exactReturnSamples": 8,
+          "edgePixels": 0,
+          "alphaChanges": 0,
+          "channelDifferences": []
+        },
+        "mirror": {
+          "forward": 9,
+          "reverse": 8,
+          "exactReturnSamples": 8,
+          "edgePixels": 0,
+          "alphaChanges": 0,
+          "channelDifferences": []
+        }
+      },
+      "chromium-pixel": {
+        "band": {
+          "forward": 9,
+          "reverse": 8,
+          "exactReturnSamples": 7,
+          "edgePixels": 0,
+          "alphaChanges": 0,
+          "channelDifferences": [
+            {
+              "i": 0,
+              "changed": 92,
+              "max": 1
+            }
+          ]
+        },
+        "scale": {
+          "forward": 9,
+          "reverse": 8,
+          "exactReturnSamples": 7,
+          "edgePixels": 0,
+          "alphaChanges": 0,
+          "channelDifferences": [
+            {
+              "i": 0,
+              "changed": 48,
+              "max": 1
+            }
+          ]
+        },
+        "pillbox": {
+          "forward": 9,
+          "reverse": 8,
+          "exactReturnSamples": 7,
+          "edgePixels": 0,
+          "alphaChanges": 0,
+          "channelDifferences": [
+            {
+              "i": 0,
+              "changed": 28,
+              "max": 1
+            }
+          ]
+        },
+        "mirror": {
+          "forward": 9,
+          "reverse": 8,
+          "exactReturnSamples": 7,
+          "edgePixels": 0,
+          "alphaChanges": 0,
+          "channelDifferences": [
+            {
+              "i": 0,
+              "changed": 58,
+              "max": 1
+            }
+          ]
+        }
+      }
+    },
+    "additionalShots": 24
+  },
+  "playback": {
+    "tour": {
+      "webkit-phone-full-keyboard": [
+        {
+          "id": "band",
+          "time": 8,
+          "frames": 240,
+          "ended": true,
+          "focusRestored": true
+        },
+        {
+          "id": "scale",
+          "time": 8,
+          "frames": 240,
+          "ended": true,
+          "focusRestored": true
+        },
+        {
+          "id": "pillbox",
+          "time": 8,
+          "frames": 240,
+          "ended": true,
+          "focusRestored": true
+        },
+        {
+          "id": "mirror",
+          "time": 8,
+          "frames": 240,
+          "ended": true,
+          "focusRestored": true
+        },
+        {
+          "id": "family",
+          "time": 12,
+          "frames": 360,
+          "ended": true,
+          "focusRestored": true
+        }
+      ],
+      "chromium-desktop-full-keyboard": [
+        {
+          "id": "band",
+          "time": 8,
+          "frames": 240,
+          "ended": true,
+          "focusRestored": true
+        },
+        {
+          "id": "scale",
+          "time": 8,
+          "frames": 240,
+          "ended": true,
+          "focusRestored": true
+        },
+        {
+          "id": "pillbox",
+          "time": 8,
+          "frames": 240,
+          "ended": true,
+          "focusRestored": true
+        },
+        {
+          "id": "mirror",
+          "time": 8,
+          "frames": 240,
+          "ended": true,
+          "focusRestored": true
+        },
+        {
+          "id": "family",
+          "time": 12,
+          "frames": 360,
+          "ended": true,
+          "focusRestored": true
+        }
+      ],
+      "chromium-pixel-full-touch": [
+        {
+          "id": "band",
+          "time": 8,
+          "frames": 240,
+          "ended": true,
+          "focusRestored": true
+        },
+        {
+          "id": "scale",
+          "time": 8,
+          "frames": 240,
+          "ended": true,
+          "focusRestored": true
+        },
+        {
+          "id": "pillbox",
+          "time": 8,
+          "frames": 240,
+          "ended": true,
+          "focusRestored": true
+        },
+        {
+          "id": "mirror",
+          "time": 8,
+          "frames": 240,
+          "ended": true,
+          "focusRestored": true
+        },
+        {
+          "id": "family",
+          "time": 12,
+          "frames": 360,
+          "ended": true,
+          "focusRestored": true
+        }
+      ]
+    },
+    "gallery": {
+      "webkit-mobile": [
+        {
+          "id": "family",
+          "frames": 360,
+          "time": 12,
+          "ended": true
+        },
+        {
+          "id": "scale",
+          "frames": 240,
+          "time": 8,
+          "ended": true
+        },
+        {
+          "id": "pillbox",
+          "frames": 240,
+          "time": 8,
+          "ended": true
+        },
+        {
+          "id": "mirror",
+          "frames": 240,
+          "time": 8,
+          "ended": true
+        },
+        {
+          "id": "band",
+          "frames": 240,
+          "time": 8,
+          "ended": true
+        }
+      ],
+      "chromium-laptop": [
+        {
+          "id": "family",
+          "frames": 360,
+          "time": 12,
+          "ended": true
+        },
+        {
+          "id": "scale",
+          "frames": 240,
+          "time": 8,
+          "ended": true
+        },
+        {
+          "id": "pillbox",
+          "frames": 240,
+          "time": 8,
+          "ended": true
+        },
+        {
+          "id": "mirror",
+          "frames": 240,
+          "time": 8,
+          "ended": true
+        },
+        {
+          "id": "band",
+          "frames": 240,
+          "time": 8,
+          "ended": true
+        }
+      ]
+    },
+    "ordinaryNetwork": {
+      "webkit-phone": {
+        "initial": {
+          "models": [
+            "band"
+          ],
+          "requested": [
+            "/devices/media/models/band.glb"
+          ],
+          "layout": [
+            390,
+            664,
+            3
+          ],
+          "first": "15"
+        },
+        "visits": [
+          {
+            "id": "band",
+            "angle": 9.93
+          },
+          {
+            "id": "scale",
+            "angle": 9.89
+          },
+          {
+            "id": "pillbox",
+            "angle": 9.84
+          },
+          {
+            "id": "mirror",
+            "angle": 9.93
+          }
+        ],
+        "scale": {
+          "time": 8,
+          "ended": true,
+          "error": null,
+          "frames": 240
+        }
+      },
+      "chromium-desktop": {
+        "initial": {
+          "models": [
+            "band"
+          ],
+          "requested": [
+            "/devices/media/models/band.glb"
+          ],
+          "layout": [
+            1440,
+            900,
+            1
+          ],
+          "first": "15"
+        },
+        "visits": [
+          {
+            "id": "band",
+            "angle": 7.33
+          },
+          {
+            "id": "scale",
+            "angle": 7.33
+          },
+          {
+            "id": "pillbox",
+            "angle": 7.33
+          },
+          {
+            "id": "mirror",
+            "angle": 7.33
+          }
+        ],
+        "scale": {
+          "time": 8,
+          "ended": true,
+          "error": null,
+          "frames": 240
+        }
+      }
+    },
+    "ordinaryWebKitSequence": [
+      {
+        "id": "band",
+        "total": 240,
+        "current": 8,
+        "drops": 0,
+        "retry": false,
+        "ended": true
+      },
+      {
+        "id": "scale",
+        "total": 240,
+        "current": 8,
+        "drops": 0,
+        "retry": false,
+        "ended": true
+      },
+      {
+        "id": "pillbox",
+        "total": 240,
+        "current": 8,
+        "drops": 0,
+        "retry": false,
+        "ended": true
+      },
+      {
+        "id": "mirror",
+        "total": 240,
+        "current": 8,
+        "drops": 0,
+        "retry": false,
+        "ended": true
+      },
+      {
+        "id": "family",
+        "total": 360,
+        "current": 12,
+        "drops": 0,
+        "retry": false,
+        "ended": true
+      }
+    ],
+    "scaleEventTiming": "play to first playing event, milliseconds. Linux WebKit, filtered test browser.",
+    "scale": [
+      {
+        "host": "olomedical.com",
+        "profile": "phone",
+        "date": "2026-12-28T15:47:53.572Z",
+        "time": 8,
+        "frames": 240,
+        "drops": 0,
+        "startDelay": 554,
+        "focus": true
+      },
+      {
+        "host": "www.olomedical.com",
+        "profile": "tall",
+        "date": "2026-12-28T15:48:03.210Z",
+        "time": 8,
+        "frames": 240,
+        "drops": 0,
+        "startDelay": 492,
+        "focus": true
+      },
+      {
+        "host": "olomedical.com",
+        "profile": "phone",
+        "date": "2026-12-28T15:48:12.737Z",
+        "time": 8,
+        "frames": 240,
+        "drops": 0,
+        "startDelay": 671,
+        "focus": true
+      }
+    ],
+    "simulatedInterruptions": {
+      "one": {
+        "done": true,
+        "loads": 2,
+        "time": 8,
+        "frames": 240,
+        "fallbackObserved": null
+      },
+      "twice": {
+        "done": true,
+        "loads": 2,
+        "time": 8,
+        "frames": 240,
+        "fallbackObserved": true
+      },
+      "silent": {
+        "done": true,
+        "loads": 2,
+        "time": 8,
+        "frames": 240,
+        "fallbackObserved": null
+      },
+      "webkit-phone-model-404": {
+        "filmLink": true,
+        "stageOpacity": "1",
+        "still": 864,
+        "cta": true
+      },
+      "webkit-phone-sheet-404": {
+        "filmLink": true,
+        "stageOpacity": "1",
+        "still": false,
+        "cta": true
+      },
+      "webkit-phone-no-js": {
+        "filmLink": true,
+        "stageOpacity": "1",
+        "still": 864,
+        "cta": false
+      },
+      "chromium-pixel-model-404": {
+        "filmLink": true,
+        "stageOpacity": "1",
+        "still": 864,
+        "cta": true
+      },
+      "chromium-pixel-sheet-404": {
+        "filmLink": true,
+        "stageOpacity": "1",
+        "still": false,
+        "cta": true
+      },
+      "chromium-pixel-no-js": {
+        "filmLink": true,
+        "stageOpacity": "1",
+        "still": 864,
+        "cta": false
+      },
+      "chromium-frame-recovery": {
+        "count": 2,
+        "realPixels": 210588
+      },
+      "webkit-frame-recovery": {
+        "count": 2,
+        "realPixels": 210588
+      }
+    }
+  },
+  "guidedExamples": {
+    "interactions": {
+      "chromium-laptop": {
+        "workflows": [
+          "hospital",
+          "redirect-case-question",
+          "redirect-readmissions",
+          "setup-olo",
+          "setup-heart",
+          "print-band",
+          "print-doctor"
+        ],
+        "examples": [
+          "check-in",
+          "step-film",
+          "screen",
+          "accuracy",
+          "tour",
+          "doctor",
+          "hospital",
+          "kit"
+        ],
+        "wristband": [
+          "72 bpm",
+          "98% oxygen estimate",
+          "10:09 AM"
+        ]
+      },
+      "webkit-mobile": {
+        "workflows": [
+          "hospital",
+          "redirect-case-question",
+          "redirect-readmissions",
+          "setup-olo",
+          "setup-heart",
+          "print-band",
+          "print-doctor"
+        ],
+        "examples": [
+          "check-in",
+          "step-film",
+          "screen",
+          "accuracy",
+          "tour",
+          "doctor",
+          "hospital",
+          "kit"
+        ],
+        "wristband": [
+          "72 bpm",
+          "98% oxygen estimate",
+          "10:09 AM"
+        ]
+      }
+    },
+    "offline": {
+      "chromium": {
+        "cachedFiles": 30,
+        "guidePages": [
+          "/join/heart/",
+          "/join/olo/",
+          "/join/"
+        ],
+        "audioRangeHTTP": 206,
+        "removed": true
+      },
+      "webkit": {
+        "cachedFiles": 30,
+        "guidePages": [
+          "/join/heart/",
+          "/join/olo/",
+          "/join/"
+        ],
+        "audioRangeHTTP": 206,
+        "removed": true
+      }
+    },
+    "voicePractice": {
+      "question": {
+        "source": "TEST synthetic browser input or denied microphone or missing speech module",
+        "postRequests": 0,
+        "answers": 3
+      },
+      "doctor": {
+        "source": "TEST synthetic browser input or denied microphone or missing speech module",
+        "postRequests": 0,
+        "answers": 3
+      },
+      "denied": {
+        "source": "TEST synthetic browser input or denied microphone or missing speech module",
+        "postRequests": 0,
+        "answers": 3
+      },
+      "cancel": {
+        "source": "TEST synthetic browser input or denied microphone or missing speech module",
+        "postRequests": 0,
+        "answers": 0
+      },
+      "missing": {
+        "source": "TEST synthetic browser input or denied microphone or missing speech module",
+        "postRequests": 0,
+        "answers": 3
+      }
+    },
+    "fullPlayback": {
+      "chromium": {
+        "callAudio": {
+          "duration": 42.097833,
+          "time": 42.097833,
+          "ended": true
+        },
+        "story": {
+          "duration": 45,
+          "time": 45,
+          "ended": true,
+          "frames": 1350
+        },
+        "wristband": {
+          "duration": 30,
+          "time": 30,
+          "ended": true,
+          "frames": 600
+        }
+      },
+      "webkit": {
+        "callAudio": {
+          "duration": 42.144,
+          "time": 42.144,
+          "ended": true,
+          "frames": 0
+        },
+        "story": {
+          "duration": 45,
+          "time": 45,
+          "ended": true,
+          "frames": 1350
+        },
+        "wristband": {
+          "duration": 30,
+          "time": 30,
+          "ended": true,
+          "frames": 600
+        }
+      }
+    },
+    "webKitOrdinaryNetwork": {
+      "story": {
+        "duration": 45,
+        "time": 45,
+        "frames": 1350,
+        "ended": true,
+        "seeks": [
+          0.05
+        ],
+        "reloads": 0
+      },
+      "wrist": {
+        "duration": 30,
+        "time": 30,
+        "frames": 600,
+        "ended": true,
+        "seeks": [
+          0.05
+        ],
+        "reloads": 0
+      },
+      "heart": {
+        "duration": 45,
+        "time": 45,
+        "frames": 1350,
+        "ended": true,
+        "seeks": [
+          0.05
+        ],
+        "reloads": 0
+      }
+    },
+    "browserOnlyFaults": {
+      "chromium": {
+        "syntheticClock": true,
+        "playerReloads": 1,
+        "fileLink": "/assets/your-wristband.mp4",
+        "linkRemovedOnProgress": true,
+        "noScriptExercise": true
+      },
+      "webkit": {
+        "syntheticClock": true,
+        "playerReloads": 1,
+        "fileLink": "/assets/your-wristband.mp4",
+        "linkRemovedOnProgress": true,
+        "noScriptExercise": true
+      }
+    }
+  }
+}
