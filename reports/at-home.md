@@ -1,5 +1,7 @@
 # Olo at home
 
+This report covers the earlier 3D tour. See the [new family story and current checks](five-fifteen) for the production experience.
+
 [Open the tour](https://olomedical.com/devices) · [Wristband guide](https://olomedical.com/wristband/) · [Site source](https://github.com/zach-highley/olo-medical/tree/064ac16c6b7505a8f9374e4e2371d7e6ebe81d45/site) · [Test measurements](at-home-tests.json)
 
 **28 December 2026 · Signed-out production checks on Linux**
@@ -62,13 +64,8 @@ Earlier WebKit runs froze the inline wristband and call films at 50 ms despite f
 
 Playwright used Linux Chromium 159 and WebKit 27.2. **No physical phone or Apple Safari test was performed for this release.** Earlier desktop spot checks were on previous revisions. Automated axe scans found no violations under the selected WCAG tags in 51 initial page states. A manual accessibility review, assistive technology testing and testing with patients remain open. Voice checks used a synthetic input, cancel, a denied microphone and a missing module in isolated browsers. The examples did not place calls or use anyone’s health information. These checks do not establish clinical benefit or hardware readiness.
 
-## Repeat the checks
+## Checks used for this revision
 
-The [tour test](../site/test/check-tour.mjs) exercises keyboard controls, four models, reversible scrolling and five film starts. The [phone test](../tests/phone.mjs) measures a cold direct visit. Both use fresh signed-out browser contexts and the public site. Use Node 24, Playwright with Chromium and WebKit installed, and a browser with WebGL support. From the repository root, set `PLAYWRIGHT_CORE` to the installed Playwright module path if needed.
-
-```sh
-node site/test/check-tour.mjs
-node tests/phone.mjs
-```
+The archived [tour test](https://github.com/zach-highley/olo-medical/blob/c67c06460bd9b455c6e0bbc246bee0d4f14d6242/site/test/check-tour.mjs) and [phone test](https://github.com/zach-highley/olo-medical/blob/c67c06460bd9b455c6e0bbc246bee0d4f14d6242/tests/phone.mjs) expect that earlier interface. Use the [new checks](five-fifteen#repeat) against the current site.
 
 The [previous site source](https://github.com/zach-highley/olo-medical/tree/6dd5b0089995a3f5fad15fbd72a2bd76e94a5883/site) precedes the shortcut optimization. [3ecb4de](https://github.com/zach-highley/olo-medical/tree/3ecb4ded15e5efb34d7347a8bcab68938b28a8e7/site) precedes the at-home edition. An operator can restore the corresponding released version after verifying ownership. Source changes can be reverted with normal commits while preserving subsequent work.

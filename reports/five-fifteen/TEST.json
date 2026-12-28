@@ -1,0 +1,701 @@
+{
+  "scope": "TEST signed-out public website in Chromium and WebKit on Linux, 2026-12-28 UTC. Emulation only. No physical device or patient tests.",
+  "siteCommit": "3468fb03b36a03214ed34a316ece446489de9cc4",
+  "hosts": [
+    "olomedical.com",
+    "www.olomedical.com"
+  ],
+  "matchedResponses": 220,
+  "byteRanges": 60,
+  "servedFilesChangedSincePreviousTour": [
+    "about/index.html",
+    "devices/404.html",
+    "devices/site.css",
+    "devices/site.js",
+    "devices.html",
+    "index.html",
+    "wristband/index.html"
+  ],
+  "servedFilesAdded": [
+    "devices/media/film/band-home.mp4",
+    "devices/media/film/five-fifteen.mp4",
+    "devices/media/film/five-fifteen.vtt",
+    "devices/media/film/mirror-home.mp4",
+    "devices/media/film/pillbox-home.mp4",
+    "devices/media/film/scale-home.mp4",
+    "devices/media/img/carolina.webp",
+    "devices/media/img/papers.webp",
+    "devices/media/img/pen.webp",
+    "devices/media/img/sanfrancisco.webp"
+  ],
+  "testSuites": {
+    "integration": 59,
+    "public": 47
+  },
+  "pageChecks": {
+    "chromium-laptop": {
+      "routes": 17,
+      "view": [
+        1280,
+        800
+      ],
+      "initialAxeScans": 17
+    },
+    "chromium-mobile": {
+      "routes": 17,
+      "view": [
+        390,
+        844
+      ],
+      "initialAxeScans": 17
+    },
+    "chromium-narrow": {
+      "routes": 17,
+      "view": [
+        320,
+        568
+      ],
+      "initialAxeScans": 17
+    },
+    "chromium-compact": {
+      "routes": 17,
+      "view": [
+        1120,
+        710
+      ],
+      "initialAxeScans": 0
+    },
+    "webkit-mobile": {
+      "routes": 17,
+      "view": [
+        390,
+        844
+      ],
+      "initialAxeScans": 0
+    },
+    "webkit-desktop": {
+      "routes": 17,
+      "view": [
+        1440,
+        900
+      ],
+      "initialAxeScans": 0
+    }
+  },
+  "menuChecks": {
+    "chromium-narrow-menu-open": 17,
+    "chromium-narrow-menu-noscript": 17,
+    "webkit-mobile-menu-open": 17,
+    "webkit-mobile-menu-noscript": 17
+  },
+  "layoutChecks": {
+    "webkit-phone": {
+      "viewport": [
+        390,
+        664
+      ],
+      "states": 10,
+      "unexpectedPlayback": 0,
+      "overflow": 0
+    },
+    "webkit-small": {
+      "viewport": [
+        320,
+        568
+      ],
+      "states": 10,
+      "unexpectedPlayback": 0,
+      "overflow": 0
+    },
+    "webkit-landscape": {
+      "viewport": [
+        844,
+        390
+      ],
+      "states": 10,
+      "unexpectedPlayback": 0,
+      "overflow": 0
+    },
+    "webkit-desktop": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "states": 10,
+      "unexpectedPlayback": 0,
+      "overflow": 0
+    },
+    "chromium-mobile": {
+      "viewport": [
+        390,
+        844
+      ],
+      "states": 10,
+      "unexpectedPlayback": 0,
+      "overflow": 0
+    },
+    "chromium-laptop": {
+      "viewport": [
+        1280,
+        800
+      ],
+      "states": 10,
+      "unexpectedPlayback": 0,
+      "overflow": 0
+    },
+    "chromium-narrow": {
+      "viewport": [
+        320,
+        568
+      ],
+      "states": 10,
+      "unexpectedPlayback": 0,
+      "overflow": 0
+    },
+    "chromium-tablet": {
+      "viewport": [
+        820,
+        1080
+      ],
+      "states": 10,
+      "unexpectedPlayback": 0,
+      "overflow": 0
+    },
+    "chromium-compact": {
+      "viewport": [
+        1120,
+        710
+      ],
+      "states": 10,
+      "unexpectedPlayback": 0,
+      "overflow": 0
+    },
+    "chromium-xl": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "states": 10,
+      "unexpectedPlayback": 0,
+      "overflow": 0
+    },
+    "chromium-landscape": {
+      "viewport": [
+        844,
+        390
+      ],
+      "states": 10,
+      "unexpectedPlayback": 0,
+      "overflow": 0
+    }
+  },
+  "combinedPlayback": {
+    "chromium-laptop-all": {
+      "browser": "159.0.8154.6",
+      "view": [
+        1280,
+        800
+      ],
+      "scaleReadoutSeconds": 3.505,
+      "films": [
+        {
+          "id": "story",
+          "t": 51,
+          "ended": true,
+          "firstMs": 600,
+          "frames": 1275,
+          "dropped": 0,
+          "cues": 22
+        },
+        {
+          "id": "band",
+          "t": 7,
+          "ended": true,
+          "firstMs": 423,
+          "frames": 175,
+          "dropped": 1,
+          "cues": 0
+        },
+        {
+          "id": "scale",
+          "t": 7,
+          "ended": true,
+          "firstMs": 318,
+          "frames": 175,
+          "dropped": 0,
+          "cues": 0
+        },
+        {
+          "id": "pillbox",
+          "t": 7,
+          "ended": true,
+          "firstMs": 316,
+          "frames": 175,
+          "dropped": 0,
+          "cues": 0
+        },
+        {
+          "id": "mirror",
+          "t": 7,
+          "ended": true,
+          "firstMs": 309,
+          "frames": 175,
+          "dropped": 0,
+          "cues": 0
+        }
+      ]
+    },
+    "chromium-pixel-all": {
+      "browser": "159.0.8154.6",
+      "view": [
+        412,
+        839
+      ],
+      "scaleReadoutSeconds": 3.505,
+      "films": [
+        {
+          "id": "story",
+          "t": 51,
+          "ended": true,
+          "firstMs": 720,
+          "frames": 1275,
+          "dropped": 0,
+          "cues": 22
+        },
+        {
+          "id": "band",
+          "t": 7,
+          "ended": true,
+          "firstMs": 529,
+          "frames": 175,
+          "dropped": 1,
+          "cues": 0
+        },
+        {
+          "id": "scale",
+          "t": 7,
+          "ended": true,
+          "firstMs": 320,
+          "frames": 175,
+          "dropped": 0,
+          "cues": 0
+        },
+        {
+          "id": "pillbox",
+          "t": 7,
+          "ended": true,
+          "firstMs": 312,
+          "frames": 175,
+          "dropped": 0,
+          "cues": 0
+        },
+        {
+          "id": "mirror",
+          "t": 7,
+          "ended": true,
+          "firstMs": 319,
+          "frames": 175,
+          "dropped": 1,
+          "cues": 0
+        }
+      ]
+    },
+    "webkit-phone-with-cc": {
+      "browser": "27.2",
+      "view": [
+        390,
+        664
+      ],
+      "scaleReadoutSeconds": 3.552,
+      "films": [
+        {
+          "id": "story",
+          "t": 51,
+          "ended": true,
+          "firstMs": 2401,
+          "frames": 1275,
+          "dropped": 0,
+          "cues": 22
+        },
+        {
+          "id": "band",
+          "t": 7,
+          "ended": true,
+          "firstMs": 519,
+          "frames": 175,
+          "dropped": 0,
+          "cues": 0
+        },
+        {
+          "id": "scale",
+          "t": 7,
+          "ended": true,
+          "firstMs": 444,
+          "frames": 175,
+          "dropped": 0,
+          "cues": 0
+        },
+        {
+          "id": "pillbox",
+          "t": 7,
+          "ended": true,
+          "firstMs": 578,
+          "frames": 175,
+          "dropped": 0,
+          "cues": 0
+        },
+        {
+          "id": "mirror",
+          "t": 7,
+          "ended": true,
+          "firstMs": 444,
+          "frames": 175,
+          "dropped": 0,
+          "cues": 0
+        }
+      ]
+    }
+  },
+  "gallery": {
+    "chromium-laptop": {
+      "family": {
+        "modelExercised": false,
+        "duration": 12,
+        "frames": 360,
+        "ended": true
+      },
+      "scale": {
+        "modelExercised": true,
+        "duration": 8,
+        "frames": 240,
+        "ended": true
+      },
+      "pillbox": {
+        "modelExercised": true,
+        "duration": 8,
+        "frames": 240,
+        "ended": true
+      },
+      "mirror": {
+        "modelExercised": true,
+        "duration": 8,
+        "frames": 240,
+        "ended": true
+      },
+      "band": {
+        "modelExercised": true,
+        "duration": 8,
+        "frames": 240,
+        "ended": true
+      }
+    },
+    "webkit-mobile": {
+      "family": {
+        "modelExercised": false,
+        "duration": 12,
+        "frames": 360,
+        "ended": true
+      },
+      "scale": {
+        "modelExercised": true,
+        "duration": 8,
+        "frames": 240,
+        "ended": true
+      },
+      "pillbox": {
+        "modelExercised": true,
+        "duration": 8,
+        "frames": 240,
+        "ended": true
+      },
+      "mirror": {
+        "modelExercised": true,
+        "duration": 8,
+        "frames": 240,
+        "ended": true
+      },
+      "band": {
+        "modelExercised": true,
+        "duration": 8,
+        "frames": 240,
+        "ended": true
+      }
+    }
+  },
+  "navigation": {
+    "chromium-laptop": {
+      "checks": [
+        "Dialog keyboard",
+        "No scripting",
+        "Reduced motion and manual replay",
+        "Current examples",
+        "Legacy links"
+      ],
+      "pausedOnReadClick": true,
+      "returnedFocus": true
+    },
+    "chromium-narrow": {
+      "checks": [
+        "Dialog keyboard",
+        "No scripting",
+        "Reduced motion and manual replay",
+        "Current examples",
+        "Legacy links"
+      ],
+      "pausedOnReadClick": true,
+      "returnedFocus": true
+    },
+    "webkit-phone": {
+      "checks": [
+        "Dialog keyboard",
+        "No scripting",
+        "Reduced motion and manual replay",
+        "Current examples",
+        "Legacy links"
+      ],
+      "pausedOnReadClick": true,
+      "returnedFocus": true
+    },
+    "webkit-desktop": {
+      "checks": [
+        "Dialog keyboard",
+        "No scripting",
+        "Reduced motion and manual replay",
+        "Current examples",
+        "Legacy links"
+      ],
+      "pausedOnReadClick": true,
+      "returnedFocus": true
+    }
+  },
+  "simulatedFailures": {
+    "webkit": {
+      "scaleStartup": {
+        "seeks": [
+          0.05,
+          0.05
+        ],
+        "reloads": 1,
+        "pauses": 1,
+        "starts": 2,
+        "t": 0.05,
+        "paused": true
+      },
+      "missingScaleFileExposedLink": "/devices/media/film/scale-home.mp4",
+      "storyRetried": true,
+      "secondStallExposedLink": true
+    },
+    "chromium": {
+      "scaleStartup": {
+        "seeks": [
+          0.05,
+          0.05
+        ],
+        "reloads": 1,
+        "pauses": 1,
+        "starts": 2,
+        "t": 0.05,
+        "paused": true
+      },
+      "missingScaleFileExposedLink": "/devices/media/film/scale-home.mp4",
+      "storyRetried": true,
+      "secondStallExposedLink": true
+    }
+  },
+  "networkEmulation": {
+    "film": {
+      "mbps": 8,
+      "latencyMs": 80,
+      "bytesBeforeInteraction": 505995,
+      "timeFromNavigationMs": {
+        "enabled": 408,
+        "lcp": 680,
+        "bothPortraits": 695,
+        "scroll": 1161,
+        "parallax": 1178,
+        "introClick": 1332,
+        "introplay": 1346,
+        "introwaiting": 1346,
+        "introFrame": 1580,
+        "introplaying": 1583,
+        "scaleClick": 6864,
+        "scaleplay": 6880,
+        "scalewaiting": 6880,
+        "scaleFrame": 7145,
+        "scaleplaying": 7304,
+        "scaleended": 14304
+      },
+      "scaleFramesAndDropped": [
+        175,
+        9
+      ]
+    },
+    "scale": {
+      "mbps": 4,
+      "latencyMs": 80,
+      "bytesBeforeInteraction": 505995,
+      "timeFromNavigationMs": {
+        "enabled": 514,
+        "lcp": 1112,
+        "bothPortraits": 1165,
+        "scroll": 1632,
+        "parallax": 1649,
+        "scaleClick": 1768,
+        "scaleplay": 1784,
+        "scalewaiting": 1784,
+        "scaleFrame": 2215,
+        "scaleplaying": 2530,
+        "interrupts": 1,
+        "scaleended": 9586
+      },
+      "scaleFramesAndDropped": [
+        175,
+        5
+      ]
+    },
+    "save": {
+      "mbps": 8,
+      "latencyMs": 80,
+      "bytesBeforeInteraction": 505995,
+      "timeFromNavigationMs": {
+        "enabled": 372,
+        "lcp": 648,
+        "bothPortraits": 666,
+        "scroll": 1168,
+        "parallax": 1184,
+        "scaleClick": 1380,
+        "scaleplay": 2286,
+        "scalewaiting": 2287,
+        "scaleplaying": 2447,
+        "scaleFrame": 2456,
+        "scaleended": 9447
+      },
+      "scaleFramesAndDropped": [
+        175,
+        5
+      ]
+    }
+  },
+  "exports": {
+    "Olo-Five-Fifteen.mp4": "dcc1ae2661da49cced5585d1095442c3a24bcca279f83ac7f193781213e8c894",
+    "Olo-Four-Ideas.mp4": "6ffe8ce27d3a1c569057d915604351e5e5e810e8dd88c41a4bf3996cda8ef95a"
+  },
+  "routes": [
+    "/",
+    "/about/",
+    "/companion/",
+    "/devices",
+    "/devices/notes",
+    "/evidence/",
+    "/for/doctors/",
+    "/for/hospitals/",
+    "/for/hospitals/rehearsal/",
+    "/for/investors/",
+    "/for/patients/",
+    "/heart/",
+    "/heart/record/",
+    "/join/",
+    "/join/heart/",
+    "/join/olo/",
+    "/wristband/"
+  ],
+  "landscapeFocus": {
+    "webkit": {
+      "top": {
+        "header": 94,
+        "top": 295.296875,
+        "width": 110.953125,
+        "height": 44,
+        "focused": false,
+        "hit": true
+      },
+      "below": {
+        "header": 94,
+        "top": -0.703125,
+        "width": 110.953125,
+        "height": 44,
+        "focused": false,
+        "hit": false
+      },
+      "back": {
+        "header": 94,
+        "top": 94.296875,
+        "width": 110.953125,
+        "height": 44,
+        "focused": true,
+        "hit": true
+      },
+      "again": {
+        "header": 94,
+        "top": 295.296875,
+        "width": 110.953125,
+        "height": 44,
+        "focused": false,
+        "hit": true
+      }
+    },
+    "chromium": {
+      "top": {
+        "header": 94,
+        "top": 295.328125,
+        "width": 112.5,
+        "height": 44,
+        "focused": false,
+        "hit": true
+      },
+      "below": {
+        "header": 94,
+        "top": -0.671875,
+        "width": 112.5,
+        "height": 44,
+        "focused": false,
+        "hit": false
+      },
+      "back": {
+        "header": 94,
+        "top": 220.328125,
+        "width": 112.5,
+        "height": 44,
+        "focused": true,
+        "hit": true
+      },
+      "again": {
+        "header": 94,
+        "top": 295.328125,
+        "width": 112.5,
+        "height": 44,
+        "focused": false,
+        "hit": true
+      }
+    }
+  },
+  "phoneTest": [
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.6",
+      "profile": "Pixel 7",
+      "origin": "https://olomedical.com",
+      "network": {
+        "mbps": 8,
+        "addedLatencyMs": 80
+      },
+      "controlsMs": 376,
+      "portraitsMs": 676,
+      "storyTapToFrameMs": 315,
+      "scaleTapToFrameMs": 272,
+      "scaleVideoFrames": 175
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "profile": "iPhone 13",
+      "origin": "https://www.olomedical.com",
+      "network": "ordinary",
+      "controlsMs": 259,
+      "portraitsMs": 259,
+      "storyTapToFrameMs": 816,
+      "scaleTapToFrameMs": 190,
+      "scaleVideoFrames": 175
+    }
+  ]
+}

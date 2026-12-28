@@ -1,90 +1,92 @@
-// TEST against the signed-out production tour. Requires Chromium with WebGL.
+// TEST cold signed-out visits. Only the browser is throttled.
+// Check the public site, the label on the proposed family view and actual media.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const { chromium, devices } = require(process.env.PLAYWRIGHT_CORE || "@playwright/test");
-const origin = "https://olomedical.com";
-const browser = await chromium.launch();
-try {
-  const page = await browser.newPage({
-    ...devices["Pixel 7"], reducedMotion: "no-preference", serviceWorkers: "block",
-  });
-  const cdp = await page.context().newCDPSession(page);
-  await cdp.send("Network.enable");
-  await cdp.send("Network.emulateNetworkConditions", {
-    offline: false, latency: 80, downloadThroughput: 1_000_000,
-    uploadThroughput: 250_000, connectionType: "cellular4g",
-  });
-  const requests = [];
-  const errors = [];
-  page.on("pageerror", error => errors.push(error.message));
-  page.on("response", response => {
-    if (response.status() >= 400) errors.push(response.status());
-  });
-  page.on("request", request => {
-    const url = new URL(request.url());
-    if (url.protocol === "blob:" || url.protocol === "data:") return;
-    if (request.method() !== "GET" || url.origin !== origin) errors.push("unexpected request");
-    requests.push(url.pathname);
-  });
-
-  await page.addInitScript(() => {
-    const seen = {};
-    window.testFirstAppearance = seen;
-    function measure(now) {
-      const band = document.getElementById("band");
-      const model = band?.querySelector("model-viewer");
-      const poster = model?.querySelector("img");
-      const photo = band?.querySelector(".at-home img");
-      if (poster?.complete && poster.naturalWidth && poster.getClientRects().length) {
-        seen.posterReadyMs ??= Math.round(now);
+const { chromium, webkit, devices } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || "@playwright/test");
+const hosts = ["https://olomedical.com", "https://www.olomedical.com"];
+const cases = [
+  [chromium, "Pixel 7", hosts[0], 8],
+  [webkit, "iPhone 13", hosts[1], 0],
+];
+async function visit([engine, profile, origin, mbps]) {
+  const browser = await engine.launch();
+  const report = { engine: engine.name(), version: browser.version(), profile, origin,
+    network: mbps ? { mbps, addedLatencyMs: 80 } : "ordinary" };
+  try {
+    const page = await browser.newPage({
+      ...devices[profile], reducedMotion: "no-preference", serviceWorkers: "block",
+    });
+    const paths = [], errors = [];
+    await page.route("**/*", route => {
+      const req = route.request(), u = new URL(req.url());
+      if (["data:", "blob:"].includes(u.protocol)) return route.continue();
+      if (req.method() === "GET" && u.origin === origin &&
+          /^\/(devices(\/|$)|edition\/|nav\.js$)/.test(u.pathname)) {
+        paths.push(u.pathname);
+        return route.continue();
       }
-      if (document.documentElement?.classList.contains("enhanced")) {
-        seen.controlsReadyMs ??= Math.round(now);
-      }
-      if (model?.loaded && model.modelIsVisible) seen.modelReadyMs ??= Math.round(now);
-      if (band?.classList.contains("revealed") && photo?.complete && photo.naturalWidth &&
-          getComputedStyle(photo.parentElement).opacity === "1" &&
-          getComputedStyle(band.querySelector(".detail")).opacity === "1") {
-        seen.photoReadyMs ??= Math.round(now);
-      }
-      if (now < 40_000 && (!seen.modelReadyMs || !seen.photoReadyMs)) requestAnimationFrame(measure);
+      errors.push("Unexpected request outside public tour");
+      return route.abort();
+    });
+    page.on("response", r => { if (r.status() >= 400) errors.push(r.status()); });
+    page.on("pageerror", error => errors.push(error.message));
+    if (mbps) {
+      const session = await page.context().newCDPSession(page);
+      await session.send("Network.enable");
+      await session.send("Network.emulateNetworkConditions", {
+        offline: false, latency: 80, downloadThroughput: mbps * 125000,
+        uploadThroughput: 250000, connectionType: "cellular4g",
+      });
     }
-    requestAnimationFrame(measure);
-  });
-
-  await page.goto(origin + "/devices", { waitUntil: "commit" });
-  await page.waitForFunction(() => window.testFirstAppearance.controlsReadyMs);
-  const button = page.locator("#band .jump");
-  await button.tap();
-  await page.waitForFunction(() => window.testFirstAppearance.photoReadyMs);
-  assert.equal(await page.locator("#band .detail").getAttribute("aria-hidden"), "false");
-  await button.tap();
-  await page.waitForFunction(() => {
-    const band = document.getElementById("band");
-    return window.testFirstAppearance.modelReadyMs && !band.querySelector("model-viewer").inert &&
-      getComputedStyle(band.querySelector(".stage")).opacity === "1" &&
-      Number(band.style.getPropertyValue("--progress")) < .004;
-  });
-  await page.waitForTimeout(350);
-  const renderer = await page.evaluate(() => {
-    const gl = document.createElement("canvas").getContext("webgl2");
-    const ext = gl?.getExtension("WEBGL_debug_renderer_info");
-    return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "unreported";
-  });
-  const samples = await page.evaluate(() => ({
-    ...window.testFirstAppearance,
-    resourceBytes: performance.getEntriesByType("resource").reduce((n, row) => n + row.transferSize, 0),
-  }));
-  const turnSheets = requests.filter(p => p.includes("-turn-"));
-  console.log("TEST", JSON.stringify({
-    engine: chromium.name(), version: browser.version(), viewport: page.viewportSize(),
-    renderer, samples, turnSheets,
-  }));
-  assert.deepEqual(errors, []);
-  assert.deepEqual(turnSheets, []);
-  assert.ok(!requests.some(p => /\.(mp3|mp4)$/.test(p)));
-} finally {
-  await browser.close();
+    await page.addInitScript(() => {
+      const trace = window.oloTest = {};
+      const stamp = key => { trace[key] ??= Math.round(performance.now()); };
+      const observe = () => {
+        const photos = [...document.querySelectorAll(".pair img")];
+        if (photos.length === 2 && photos.every(i => i.complete && i.naturalWidth)) stamp("portraits");
+        if (document.querySelector("[data-watch][role=button]")) stamp("controls");
+        if (!trace.portraits || !trace.controls) requestAnimationFrame(observe);
+      };
+      requestAnimationFrame(observe);
+      document.addEventListener("click", event => {
+        if (event.target.closest("[data-watch]")) stamp("storyTap");
+        if (event.target.closest('.chapters a[href="#scale"]')) stamp("scaleTap");
+      }, true);
+      document.addEventListener("play", event => {
+        const video = event.target;
+        if (!(video instanceof HTMLVideoElement)) return;
+        const which = video.closest("dialog") ? "story" : video.closest("section").id;
+        video.requestVideoFrameCallback(() => stamp(which + "Frame"));
+      }, true);
+    });
+    await page.goto(origin + "/devices", { waitUntil: "commit" });
+    await page.waitForFunction(() => window.oloTest.controls && window.oloTest.portraits);
+    assert.ok(!paths.some(p => /\.(mp3|mp4|glb)$|model-viewer/.test(p)), "Media on initial view");
+    await page.locator("[data-watch]").tap();
+    await page.waitForFunction(() => document.querySelector("dialog video").currentTime >= .25);
+    const cc = page.locator("[data-cc]");
+    if (await cc.getAttribute("aria-pressed") === "false") await cc.tap();
+    await page.waitForFunction(() => document.querySelector("track").track.activeCues?.length);
+    await page.waitForFunction(() => window.oloTest.storyFrame && document.querySelector("dialog video").currentTime > 2);
+    await page.locator("dialog [autofocus]").tap();
+    await page.waitForFunction(() => document.querySelector("dialog video").paused);
+    await page.locator('.chapters [href="#family"]').tap();
+    assert.match(await page.locator(".idea").innerText(), /Concept only/);
+    await page.locator("[data-share=note]").tap();
+    assert.match(await page.locator("[data-sample]").textContent(), /join my call/);
+    await page.locator('.chapters [href="#scale"]').tap();
+    await page.waitForFunction(() => document.querySelector("#scale video").ended, null, { timeout: 25000 });
+    const trace = await page.evaluate(() => window.oloTest);
+    const frames = await page.locator("#scale video").evaluate(v => v.getVideoPlaybackQuality().totalVideoFrames);
+    assert.ok(trace.storyFrame >= trace.storyTap && trace.scaleFrame >= trace.scaleTap && frames > 150);
+    assert.ok(!paths.some(p => /\.glb$|model-viewer|-turn-/.test(p)));
+    assert.deepEqual(errors, []);
+    assert.deepEqual(await page.context().cookies(), []);
+    console.log("TEST", JSON.stringify({ ...report, controlsMs: trace.controls, portraitsMs: trace.portraits,
+      storyTapToFrameMs: trace.storyFrame - trace.storyTap,
+      scaleTapToFrameMs: trace.scaleFrame - trace.scaleTap, scaleVideoFrames: frames }));
+  } finally {
+    await browser.close();
+  }
 }
+for (const run of cases) await visit(run);
