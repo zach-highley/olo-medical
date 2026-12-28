@@ -67,3 +67,25 @@ test("designs and wristband explanations stay accessible as plain links", () => 
   assert.match(guide, /It can be inaccurate/);
   assert.match(guide, /id="messages"/);
 });
+
+test("each public document and asset has exactly one policy rule even on a merging CDN", async () => {
+  const { readdirSync } = await import("node:fs");
+  const { join, relative } = await import("node:path");
+  const { fileURLToPath } = await import("node:url");
+  const root = new URL("../public/", import.meta.url);
+  const blocks = read("/_headers").trim().split(/\n\n+/);
+  for (const entry of readdirSync(root, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile() || entry.name === "_headers") continue;
+    const path = ("/" + relative(fileURLToPath(root), join(entry.parentPath, entry.name)))
+      .replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+    const rules = blocks.filter(rule => {
+      const key = rule.split("\n")[0];
+      return key.endsWith("*") ? path.startsWith(key.slice(0, -1)) : path === key;
+    });
+    assert.equal(rules.length, 1, path);
+    for (const field of ["Permissions-Policy", "Content-Security-Policy", "X-Robots-Tag"]) {
+      assert.equal(rules[0].split(field + ":").length, 2, path);
+    }
+    assert.equal(rules[0].includes("microphone=(self)"), speech.has(path), path);
+  }
+});
