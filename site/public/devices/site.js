@@ -1,3 +1,89 @@
+// Generated from recovery.mjs and tour-player.mjs.
+// Keep the poster and the original film URL usable even on a bad connection.
+// Discard callbacks when the visitor scrolls away or changes direction.
+export function readSheet(image, url, current, ready, fail) {
+  let retried = false;
+  image.decoding = "async";
+  image.onload = () => { if (current()) ready(); };
+  image.onerror = () => {
+    if (!current()) return;
+    if (retried) return fail();
+    retried = true;
+    setTimeout(() => {
+      if (current()) image.src = url + "?retry=1";
+    }, 360);
+  };
+  image.src = url;
+}
+
+// Some browsers stop requesting bytes without a stalled or error event.
+// Give the player a fresh request once at startup. A mid-film interruption
+// must never rewind playback. Always keep a direct link after a failed retry.
+export function filmControl(dialog, video, direct) {
+  let retried = false;
+  let timer;
+  let visit = 0;
+  const original = video.getAttribute("src");
+  const clear = () => clearTimeout(timer);
+  function fail() {
+    clear();
+    if (dialog.open) direct.hidden = false;
+  }
+  function watch() {
+    clear();
+    if (dialog.open && !document.hidden && !video.paused && !video.ended) {
+      timer = setTimeout(recover, 6000);
+    }
+  }
+  function play() {
+    const id = visit;
+    video.play().catch(error => {
+      if (id === visit && error.name !== "AbortError") fail();
+    });
+    watch();
+  }
+  function recover() {
+    clear();
+    if (!dialog.open || document.hidden || video.paused || video.ended) return;
+    if (video.currentTime >= 0.15 || retried) return fail();
+    retried = true;
+    // Avoid reusing a stuck partial response in the media loader.
+    video.setAttribute("src", original + "?retry=1");
+    video.load();
+    play();
+  }
+  video.addEventListener("stalled", () => {
+    if (video.readyState < video.HAVE_FUTURE_DATA) recover();
+  });
+  video.addEventListener("waiting", watch);
+  video.addEventListener("play", watch);
+  video.addEventListener("playing", () => { direct.hidden = true; watch(); });
+  video.addEventListener("timeupdate", () => {
+    if (video.currentTime > 0.15 && video.readyState >= video.HAVE_FUTURE_DATA) clear();
+  });
+  video.addEventListener("pause", () => { if (video.paused) clear(); });
+  video.addEventListener("ended", clear);
+  video.addEventListener("error", fail);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) clear();
+    else if (video.readyState < video.HAVE_FUTURE_DATA) watch();
+  });
+  dialog.addEventListener("close", () => {
+    visit++;
+    clear();
+    video.pause();
+    if (retried) video.setAttribute("src", original);
+    else video.currentTime = 0;
+  });
+  return () => {
+    visit++;
+    retried = false;
+    direct.hidden = true;
+    dialog.showModal();
+    play();
+  };
+}
+
 // The exterior is an interactive GLB. The internal movement uses transparent
 // frames from the CAD rig, so a backward swipe never needs an MP4 seek.
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -29,14 +115,11 @@ function frames(section) {
     if (index < 0 || index >= 8 || images.has(index)) return;
     const image = new Image();
     images.set(index, image);
-    image.decoding = "async";
-    image.onload = requestDraw;
-    image.onerror = () => {
-      if (images.get(index) !== image) return;
-      section.classList.add("no-frames");
-      requestDraw();
-    };
-    image.src = `/devices/media/motion/${section.id}-turn-${index}.webp`;
+    readSheet(image, `/devices/media/motion/${section.id}-turn-${index}.webp`,
+      () => images.get(index) === image, requestDraw, () => {
+        section.classList.add("no-frames");
+        requestDraw();
+      });
   }
 
   return {
@@ -162,44 +245,17 @@ function setupFilm(dialog) {
   const watch = dialog.parentElement.querySelector(".watch");
   const direct = dialog.querySelector(".direct");
   if (!dialog.showModal || !direct) return;
-  let retried = false;
-
-  function play() {
-    video.play().catch(error => {
-      // load() cancels the previous play request during stall recovery.
-      if (dialog.open && error.name !== "AbortError") direct.hidden = false;
-    });
-  }
+  const start = filmControl(dialog, video, direct);
   watch.addEventListener("click", (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    retried = false;
-    direct.hidden = true;
-    dialog.showModal();
-    play();
+    if (video.dataset.poster && !video.poster) video.poster = video.dataset.poster;
+    start();
   });
-  video.addEventListener("stalled", () => {
-    if (!dialog.open || document.hidden || video.paused || video.readyState >= video.HAVE_FUTURE_DATA) return;
-    // A stream can decode its first frame then stop without a media error.
-    // Restart once only at startup. Never rewind a film already in progress.
-    if (retried || video.currentTime >= 0.15) {
-      direct.hidden = false;
-      return;
-    }
-    retried = true;
-    video.load();
-    play();
-  });
-  video.addEventListener("error", () => { direct.hidden = false; });
-  video.addEventListener("playing", () => { direct.hidden = true; });
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
-  dialog.addEventListener("close", () => {
-    video.pause();
-    video.currentTime = 0;
-    requestDraw();
-  });
+  dialog.addEventListener("close", requestDraw);
 }
 
 for (const dialog of document.querySelectorAll("dialog")) setupFilm(dialog);

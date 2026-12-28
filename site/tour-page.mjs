@@ -1,5 +1,5 @@
 // Build the public device page from the published models and CAD films.
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { devices, family } from "./tour.mjs";
 
@@ -15,7 +15,7 @@ const watch = (set, title, label = "Play film") => `<a class="watch" href="${set
 const film = (set, title) => `<dialog aria-label="${title} film">
   <form method="dialog"><button aria-label="Close film" autofocus>×</button></form>
   <a class="direct" href="${set.film}" hidden>Open film directly</a>
-  <video src="${set.film}" poster="${set.poster}" aria-label="${title} film" width="1280" height="720" muted playsinline preload="none" controls></video>
+  <video src="${set.film}" data-poster="${set.poster}" aria-label="${title} film" width="1280" height="720" muted playsinline preload="none" controls></video>
 </dialog>`;
 
 function chapter(device, i) {
@@ -38,7 +38,7 @@ function chapter(device, i) {
             camera-controls disable-zoom disable-pan touch-action="pan-y" interaction-prompt="none"
             camera-orbit="${orbit[0]}deg ${orbit[1]}deg auto" interpolation-decay="15"
             environment-image="neutral" exposure="0.94">
-            <img slot="poster" src="${hero}" alt="${esc(alt)}" width="864" height="864" loading="${i ? "lazy" : "eager"}">
+            <img slot="poster" src="${hero}" alt="${esc(alt)}" width="864" height="864" loading="${i ? "lazy" : "eager"}" fetchpriority="${i ? "auto" : "high"}">
             <span slot="hotspot-feature" class="point" data-visibility-attribute="visible"
               data-position="${point}" data-normal="${normal || "0 1 0"}" aria-hidden="true"></span>
           </model-viewer>
@@ -74,6 +74,7 @@ const html = `<!doctype html>
 <link rel="icon" href="/devices/brand/olo.svg">
 <link rel="preload" href="/devices/brand/type/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/devices/site.css">
+<link rel="modulepreload" href="/devices/vendor/model-viewer.min.js">
 </head>
 <body>
 <a class="skip" href="/devices/notes">Skip to design notes</a>
@@ -112,3 +113,7 @@ const html = `<!doctype html>
 
 writeFileSync(here("public/devices.html"), html);
 console.log(`wrote public/devices.html (${html.length} characters)`);
+
+// Build one small client file so a page cannot mix two releases during a rollout.
+const player = ["recovery.mjs", "tour-player.mjs"].map(path => readFileSync(here(path), "utf8"));
+writeFileSync(here("public/devices/site.js"), "// Generated from recovery.mjs and tour-player.mjs.\n" + player.join("\n"));
