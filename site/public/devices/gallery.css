@@ -6,8 +6,8 @@
   position: relative;
   overflow: hidden;
   border-radius: clamp(0.875rem, 1.5vw, 1.5rem);
-  background: #d2d2d2;
-  aspect-ratio: 16/9;
+  background: transparent;
+  aspect-ratio: 1;
 }
 .family .stage { aspect-ratio: 16/10; }
 .film, .map, .map img, .model, .model img, model-viewer {
@@ -15,9 +15,9 @@
   height: 100%;
   object-fit: contain;
 }
-.film { background: #172f30; }
+.film { background: #e4f3f0; }
 .film:not([controls]) { cursor: pointer; }
-.model { position: relative; background: #d5d5d5; }
+.model { position: relative; background: #e4f3f0; }
 model-viewer {
   position: absolute;
   inset: 0;

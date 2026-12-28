@@ -1,3 +1,5 @@
+import { resumeBuffered } from "./public/edition/playback.js";
+
 // Keep the poster and the original film URL usable even on a bad connection.
 // Discard callbacks when the visitor scrolls away or changes direction.
 export function readSheet(image, url, current, ready, fail) {
@@ -20,6 +22,7 @@ export function readSheet(image, url, current, ready, fail) {
 // must never rewind playback. Always keep a direct link after a failed retry.
 export function filmControl(dialog, video, direct) {
   let retried = false;
+  let nudged = false;
   let timer;
   let visit = 0;
   const original = video.getAttribute("src");
@@ -44,7 +47,14 @@ export function filmControl(dialog, video, direct) {
   function recover() {
     clear();
     if (!dialog.open || document.hidden || video.paused || video.ended) return;
-    if (video.currentTime >= 0.15 || retried) return fail();
+    if (video.currentTime >= 0.15) return fail();
+
+    if (!nudged && resumeBuffered(video)) {
+      nudged = true;
+      watch();
+      return;
+    }
+    if (retried) return fail();
     retried = true;
     // Avoid reusing a stuck partial response in the media loader.
     video.setAttribute("src", original + "?retry=1");
@@ -58,7 +68,10 @@ export function filmControl(dialog, video, direct) {
   video.addEventListener("play", watch);
   video.addEventListener("playing", () => { direct.hidden = true; watch(); });
   video.addEventListener("timeupdate", () => {
-    if (video.currentTime > 0.15 && video.readyState >= video.HAVE_FUTURE_DATA) clear();
+    if (video.currentTime > 0.15 && video.readyState >= video.HAVE_FUTURE_DATA) {
+      direct.hidden = true;
+      clear();
+    }
   });
   video.addEventListener("pause", () => { if (video.paused) clear(); });
   video.addEventListener("ended", clear);
@@ -77,6 +90,7 @@ export function filmControl(dialog, video, direct) {
   return () => {
     visit++;
     retried = false;
+    nudged = false;
     direct.hidden = true;
     dialog.showModal();
     play();

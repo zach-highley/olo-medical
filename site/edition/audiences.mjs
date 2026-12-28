@@ -25,20 +25,35 @@ function patient([hero, safety, night, weight, wrist, activities, call, week, fa
 }
 
 function doctor([hero, labs, record, patient, contact, backup, dialog]) {
-  const start = edit(hero, "A week after bypass.", "Thomas feels better. Is he eating again? Did he get his prescription?")
-    .replace("For doctors · After CABG", "For doctors");
+  const start = edit(hero, "A week after bypass.", "Thomas feels better. What changed since discharge?")
+    .replace("For doctors · After CABG", "For doctors")
+    .replace('<div class="actions speak-actions">', `<div class="actions speak-actions"><a class="action" href="/heart/#check-in">Show a patient ${arrow}</a>`)
+    .replace('<a class="action" href="#example-call">', '<a class="line" href="#example-call">');
+  // Keep attribution and the daily table together when expanded or printed.
+  const readings = record
+    .replace('<table role="table" class="record-grid number">', '<details class="chart-sources"><summary>Daily readings and sources</summary>$&')
+    .replace('<div class="ask">', '</details><div class="ask">')
+    .replace("Review the prompts and all three calls", "Review the three calls")
+    .replace("This fictional handout combines the visit note, log and trends. The patient decides what to share. Entries don’t go to a clinician inbox.",
+      "Fictional example. Patients choose what to share. Entries don’t go to a clinician inbox.");
+  if (!readings.includes("chart-sources")) throw Error("Visit note table changed");
   return [
     start,
-    menu([["/heart/#check-in", "Show a patient"], ["#record", "Read his note"], ["/heart/record/", "See all seven days"]]),
-    record, fold("Review the lab result", labs),
+    menu([["#record", "Read his note"], ["/heart/record/", "See all seven days"]]),
+    readings, fold("Review the lab result", labs),
     fold("What Thomas sees", patient), fold("Talk with Olo", contact),
     backup, dialog,
   ];
 }
 
 function heart([hero, film, timeline, check, next, start, backup, dialog]) {
-  const intro = edit(hero, "What do I say<br>when I call?", "Thomas feels worse after bypass surgery. Hear how he describes it.")
-    .replace('<h1 id="headline">', '<p class="kicker">Olo Heart</p><h1 id="headline">');
+  const copy = element(edit(hero, "What do I say when I call?", "Listen to Thomas explain how he feels a week after bypass."), '<div class="hero-copy">')
+    .replace('<div class="hero-copy">', '<div class="stack"><p class="kicker">Olo Heart</p>');
+  const intro = `<section class="measure everyday" aria-labelledby="headline">
+    ${copy}
+    <img class="photo call" alt="Thomas listens on the phone at home." width="1536" height="1024" fetchpriority="high"
+      src="/assets/call.webp" srcset="/assets/call-800.webp 800w, /assets/call.webp 1536w" sizes="(max-width:47em) 94vw, 44vw">
+  </section>`;
   const questions = check
     .replace("A morning in Olo Heart", "Try a check-in")
     .replace("Two questions from today’s check-in", "Two questions")
@@ -57,7 +72,10 @@ function heart([hero, film, timeline, check, next, start, backup, dialog]) {
 }
 
 function investor([hero, medicare, study, company, contact]) {
-  let short = edit(hero, "The first 30 days home.", "After bypass surgery, a wristband and an iPhone check-in help patients prepare for a call.");
+  let short = edit(hero, "The first 30 days home.", "A wristband and two daily questions help patients prepare for a call after bypass.");
+  const contract = element(short, "<p>We propose");
+  short = short.replace(contract, "");
+  medicare = medicare.replace("<p>We propose a direct hospital contract.", contract + "<p>We propose a direct hospital contract.");
   short = swap(short, '<div class="actions"', links([["/heart/#check-in", "Try the check-in"], ["#evaluation", "What we’re testing"]]));
   return [
     short, fold("What we’re testing", study), fold("The hospital model", medicare),
@@ -77,17 +95,31 @@ function hospital([hero, pathway, value, practice, roles, month, contact], home)
   ];
 }
 
+function rehearsal([intro, exercise, repeat]) {
+  const head = edit(intro, "Rehearse a call.", "Two people. Three minutes. What changed at home?");
+  const setup = exercise
+    .replace("Choose a round", "Choose a case")
+    .replace("It’s 8:14 AM on Nov 17, 2026. In this exercise, a nurse picks up on the first try. Use only these fictional details.",
+      "Nov 17, 2026 · 8:14 AM. A nurse answers. Use only these fictional details.")
+    .replace("The wristband is required for Olo Heart. Here you choose which notes the caller can see.",
+      "Olo Heart requires the wristband. Choose what the caller can see.");
+  const more = repeat
+    .replace("<h2>Try a different round</h2>", "<h2>Compare two calls.</h2>");
+  return [head, setup, fold("Try another round", more)];
+}
+
 function about([hero, people, heart, privacy, images, contact]) {
+  const credit = "<p>The four devices are concepts. The 3D views use design drawings. The scenes at home, screen examples and synthetic Scale voice illustrate how they might work.</p>";
   return [
     edit(hero, "Between visits.", "We’re building Olo Heart to help people explain what changed after bypass surgery."),
     people, fold("Why start with the heart?", heart),
-    fold("Privacy and sharing", privacy), fold("About the images", images), contact,
+    fold("Privacy and sharing", privacy), fold("About the images", images.replace("<p>The screen", credit + "<p>The screen")), contact,
   ];
 }
 
 function evidence([hero, , returns, activity, care, medicare, cases]) {
   return [
-    edit(hero, "Recovery after bypass.", "Seven studies on life after surgery. None tested Olo Heart."),
+    edit(hero, "Recovery after bypass.", "Seven studies on life after surgery."),
     fold("Readmissions", returns), fold("Life at home", activity),
     fold("Follow-up calls and visits", care), fold("Medicare measures", medicare),
     fold("Research on Olo Heart", cases),
@@ -95,16 +127,26 @@ function evidence([hero, , returns, activity, care, medicare, cases]) {
 }
 
 function companion([hero, family, intro, week]) {
+  const photo = family.match(/<img class="photo morning"[^>]+>/)[0];
+  const words = edit(hero, "Pair your band.", "Start in Olo. Use Olo Heart for your recovery after bypass.")
+    .replace('<section class="measure teach">', '<section class="measure origin"><div class="stack">')
+    .replace('</section>', `</div>${photo}</section>`);
+  const text = family.replace(photo, "").replace("measure block morning-story", "measure block family-copy");
   return [
-    edit(hero, "Pair your band.", "Start in Olo. Then use Olo Heart for your recovery after bypass surgery."),
-    fold("Sharing with family", family), intro, week,
+    words, fold("Sharing with family", text),
+    swap(intro, '<p class="lead"', '<p class="lead">Explore a fictional week in the Olo app, separate from Olo Heart.</p>'),
+    swap(week, '<p class="small context"', '<p class="small context">You enter how you feel. The band counts steps and estimates sleep. Olo estimates resting heart rate across the day. Daily changes can have many causes.</p>'),
   ];
 }
 
 function record([hero, limits, calls, daily, readings, more, next]) {
   return [
     edit(hero, "Seven days at home.", "Thomas struggled to eat on Tuesday. By Sunday he felt better."),
-    limits, daily, fold("Calls and alerts", calls), fold("All seven days", readings),
+    limits.replace("This walkthrough brings several iPhone screens together. Calls reflect the patient’s recollection. He chooses what to show. Olo Heart doesn’t monitor calls, send entries to a clinic or confirm the advice someone received.",
+      "Thomas records calls from memory. He chooses what to show. Olo Heart doesn’t monitor calls, verify advice or send entries to a clinic."),
+    daily.replace("Each morning he compared how he felt with the day he left the hospital. Activities refer to the day before.",
+      "He compares each morning with discharge day. Activities are from yesterday."),
+    fold("Calls and alerts", calls), fold("All seven days", readings),
     fold("Beyond the readings", more), next,
   ];
 }
@@ -122,6 +164,7 @@ const plans = {
   "/for/patients/": [11, patient], "/for/doctors/": [7, doctor],
   "/heart/": [8, heart], "/heart/record/": [7, record],
   "/for/investors/": [5, investor], "/for/hospitals/": [7, hospital],
+  "/for/hospitals/rehearsal/": [3, rehearsal],
   "/about/": [6, about], "/companion/": [4, companion], "/evidence/": [7, evidence],
   "/join/": [5, setup], "/join/heart/": [4, setup], "/join/olo/": [4, setup],
 };

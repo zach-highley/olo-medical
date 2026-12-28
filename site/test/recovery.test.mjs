@@ -95,3 +95,89 @@ test("a failed sheet has one retry and never reloads an abandoned view", t => {
   img.onerror();
   assert.deepEqual([loaded, failed], [1, 1]);
 });
+
+test("the first buffered frame can wake once even after an interrupted WebKit range", t => {
+  const { video, direct, fire, close, start } = fixture(t);
+  fire(video, "stalled");
+  assert.equal(video.loads, 1);
+  Object.assign(video, {
+    readyState: 2, currentTime: 0.00036, duration: 8,
+    buffered: { length: 1, start: () => 0, end: () => 8 },
+  });
+  fire(video, "stalled");
+  assert.equal(video.currentTime, 1 / 60);
+  assert.equal(video.loads, 1);
+  assert.ok(direct.hidden);
+  fire(video, "stalled");
+  assert.equal(video.loads, 1);
+  assert.ok(!direct.hidden);
+  video.readyState = 4;
+  video.currentTime = 0.24;
+  fire(video, "timeupdate");
+  assert.ok(direct.hidden);
+  close();
+  start();
+  video.readyState = 2;
+  video.currentTime = 0;
+  t.mock.timers.tick(6000);
+  assert.equal(video.currentTime, 1 / 60);
+  assert.equal(video.loads, 1);
+});
+
+test("partial bytes, disabled seeking and an active user never trigger the buffered seek", t => {
+  const { video, direct, fire } = fixture(t);
+  Object.assign(video, {
+    readyState: 2, currentTime: 0, duration: 8,
+    buffered: { length: 1, start: () => 0, end: () => 1.5 },
+  });
+  fire(video, "stalled");
+  assert.equal(video.loads, 1);
+  assert.equal(video.currentTime, 0);
+  video.buffered.end = () => 8;
+  video.seeking = true;
+  fire(video, "stalled");
+  assert.equal(video.currentTime, 0);
+  assert.equal(video.loads, 1);
+  assert.equal(direct.hidden, false);
+  video.seeking = false;
+  video.pause();
+  fire(video, "stalled");
+  assert.equal(video.currentTime, 0);
+});
+
+test("inline films get one forward-only recovery per fully buffered start", async t => {
+  const { video, fire, close } = fixture(t);
+  close();
+  const { watchStart } = await import("../public/edition/playback.js");
+  Object.assign(video, {
+    readyState: 2, currentTime: .019, duration: 45, paused: false,
+    buffered: { length: 1, start: () => 0, end: () => 45 },
+  });
+  watchStart(video);
+  t.mock.timers.tick(1500);
+  assert.equal(video.currentTime, .020);
+  fire(video, "waiting");
+  t.mock.timers.tick(3000);
+  assert.equal(video.currentTime, .020);
+  fire(video, "emptied");
+  video.currentTime = .011;
+  fire(video, "play");
+  video.pause();
+  t.mock.timers.tick(3000);
+  assert.equal(video.currentTime, .011);
+  video.paused = false;
+  document.hidden = true;
+  fire(video, "play");
+  t.mock.timers.tick(3000);
+  assert.equal(video.currentTime, .011);
+  document.hidden = false;
+  fire(document, "visibilitychange");
+  t.mock.timers.tick(1500);
+  assert.equal(video.currentTime, 1 / 60);
+  fire(video, "ended");
+  video.currentTime = 2;
+  fire(video, "waiting");
+  t.mock.timers.tick(3000);
+  assert.equal(video.currentTime, 2);
+  assert.equal(video.loads, 0);
+});

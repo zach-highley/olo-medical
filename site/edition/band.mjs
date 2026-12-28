@@ -1,51 +1,69 @@
-import { fold, menu, render, sections, swap } from "./parts.mjs";
-import { arrow } from "./navigation.mjs";
-// The face, values and explanations are the existing public patient guide.
-// Keep every paragraph available to screen readers, print and no-script readers.
+import { element, fold, menu, render, sections } from "./parts.mjs";
+import { arrow, play } from "./navigation.mjs";
+
+// Preserve the actual face and the limitations from the patient guide.
+// Without scripting, all three explanations are ordinary anchor destinations.
 const markers = [
   ["pulse", "Heart rate"],
-  ["oxygen", "Oxygen estimate"],
-  ["clock", "Clock"],
+  ["oxygen", "Oxygen"],
+  ["clock", "Time"],
 ];
 
-function diagram(figure) {
-  const image = figure.match(/<img [^>]*>/)?.[0];
-  if (!image) throw Error("Expected the existing example screen");
-  return `<figure class="screen-figure">
-    <div class="demo-case">
-      <div class="demo-face">
-        ${image}
-        ${markers.map(([id, label]) => `<a href="#read-${id}" aria-label="Explain ${label.toLowerCase()}" class="explain ${id}"></a>`).join("")}
-      </div>
-    </div>
-    <figcaption>Example screen · Select a number</figcaption>
-  </figure>`;
-}
-
-export function band(html) {
-  const [intro, plate, clock, alerts, messages, help, week] = sections(html);
-  const cuts = intro
-    .replace("What do the numbers mean? And how old are they? Take a closer look at the screen.", "See what the numbers mean and how to find a message.")
-    .replace("Patient guide", "Olo Heart")
-    .replace("Reading your wristband", "Your wristband.")
-    .replace("Set up my wristband", "Read the screen")
-    .replace('href="/join/"', 'href="#readings"')
-    .replace('href="#alarms">About alerts', 'href="#messages">Find a message');
+function instrument(plate) {
+  const screen = element(plate, "<figure>").match(/<img [^>]*>/)?.[0];
+  if (!screen) throw Error("Expected an example wristband face");
   let index = 0;
-  const interactive = swap(plate, "<figure>", diagram)
-    .replace('<div class="measure band-plate">', '<div class="measure band-plate" id="readings">')
+  const readings = element(plate, '<ul class="readings listing"')
     .replace(/<li><h3>/g, () => `<li id="read-${markers[index++][0]}" tabindex="-1"><h3>`)
-    .replace(/<\/h3>/g, '<span class="reading-marker" aria-hidden="true"></span></h3>')
     .replace("The wristband estimates heart rate in beats per minute. Olo shows a separate estimate of your heart rate at rest using readings across the day.",
       "Estimated heartbeats per minute. Resting heart rate is a separate estimate.")
     .replace("This is the clock. A reading shown above it could be older. Open Olo to see dated readings.",
       "The clock shows the time now. Open Olo to see when a reading was taken.");
-  if (index !== markers.length || !messages.includes('data-practice')) throw Error("Wristband example changed");
+  if (index !== markers.length) throw Error("Unexpected example readings");
+  return `<section class="instrument" id="readings" aria-labelledby="wrist-name">
+    <div class="face-grid">
+      <div class="face-intro">
+        <h1 id="wrist-name">Your wristband.</h1>
+        <p>Tap a number on the example screen.</p>
+      </div>
+      <figure class="screen-figure">
+        <div class="demo-case">
+          <div class="demo-face">
+            ${screen}
+            ${markers.map(([id, label]) => `<a href="#read-${id}" aria-label="Explain ${label.toLowerCase()}" class="explain ${id}"></a>`).join("")}
+          </div>
+        </div>
+      </figure>
+      <div class="screen-answer">
+        <nav aria-label="Example readings">
+          ${markers.map(([id, label]) => `<a href="#read-${id}">${label}</a>`).join("")}
+        </nav>
+        <div aria-live="polite" aria-atomic="true">${readings.replaceAll("<h3>", "<h2>").replaceAll("</h3>", "</h2>")}</div>
+      </div>
+      <div class="face-next">
+        <a href="#band-guide">${play} Watch 30 seconds</a>
+        <a href="#messages">Find a message ${arrow}</a>
+      </div>
+    </div>
+  </section>`;
+}
+
+export function band(html) {
+  const [intro, plate, clock, alerts, messages, help, week] = sections(html);
+  if (!messages.includes("data-practice")) throw Error("Wristband practice moved");
+  const guide = `<section class="measure teach band-intro">
+    <div>
+      <h2>Reading the screen.</h2>
+      ${element(intro, '<div class="listen screen-only"')}
+    </div>
+    ${element(intro, '<figure id="band-guide"')}
+  </section>`;
   const questions = help.replace('<details><summary>How accurate is the oxygen number?',
     '<details id="accuracy"><summary>How accurate is the oxygen number?');
   return render(html, [
-    cuts, interactive, menu([["#alarms", "Alerts"], ["#accuracy", "Reading accuracy"], ["/join/", "Set up"]]),
-    messages, fold("When was it measured?", clock), fold("When the band buzzes", alerts),
+    instrument(plate), fold("Watch or listen to the 30-second guide", guide),
+    messages, menu([["#alarms", "Alerts"], ["#accuracy", "Reading accuracy"], ["/join/", "Set up"]]),
+    fold("When was it measured?", clock), fold("When the band buzzes", alerts),
     fold("Messages and missing readings", questions), fold("A week with Olo Heart", week),
     `<aside class="next-band measure screen-only">
       <div><p class="kicker">Separate concept</p><h2>Olo Band.</h2>

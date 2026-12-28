@@ -15,13 +15,13 @@ ${mast("/devices/notes")}`;
 const hero = `<section class="hero wrap" id="intro" aria-labelledby="headline">
   <div class="intro">
     <a class="kicker" href="/devices">← Back to the tour</a>
-    <h1 id="headline">Device gallery.</h1>
-    <p class="lead">Choose a device to see it move.</p>
+    <h1 id="headline">At home.</h1>
+    <p class="lead">Choose a design to see how it could help.</p>
     <p class="notice">${notice}</p>
     <a class="explore" href="#scale">See the Scale ${icon("down")}</a>
   </div>
   ${overview}
-  <p class="legend">Images and films are computer renders of earlier designs.</p>
+  <p class="legend">These are computer renders of earlier designs. Screens and readings are examples.</p>
 </section>`;
 
 const device = (d, i) => `<section class="chapter wrap" id="${d.id}" aria-labelledby="${d.id}-title">
@@ -33,6 +33,7 @@ const device = (d, i) => `<section class="chapter wrap" id="${d.id}" aria-labell
   <div class="description">
     <p>${esc(d.intent)}</p>
     <p>${esc(d.limit)}</p>
+    <a class="home-link" href="/devices#${d.id}"><img src="/edition/at-home-${d.id}.webp" alt="" loading="lazy" width="80" height="80">See ${esc(d.short)} at home ${icon("link")}</a>
     ${d.id === "band" ? `<div id="help"><details>
       <summary>How would a call work?</summary><p>${esc(helpPath)}</p>
     </details></div>` : ""}
@@ -70,6 +71,7 @@ ${devices.map(device).join("\n")}
 ${limits}
 </main>
 ${footer}
+<script type="module" src="/edition/playback.js"></script>
 <script type="module" src="/devices/notes.js"></script>
 </body>
 </html>

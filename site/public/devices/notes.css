@@ -13,10 +13,10 @@
 
 :root {
   --paper: #f8f9f6;
-  --ink: #102f30;
+  --ink: #071f25;
   --body: #294345;
   --quiet: #506362;
-  --jade: #00645a;
+  --jade: #006b64;
   --mint: #9eecda;
   --wash: #e5efeb;
   --rule: #cbd7d2;
@@ -270,3 +270,24 @@ tr > :last-child { padding-right: 0; }
 #help summary { color: var(--jade); font-weight: 565; padding: .75rem 0; }
 #help p { max-width: 48ch; }
 #status { border-top: 1px solid #cad7d8; }
+
+@media screen {
+  body { background: #fff; }
+  main { background: radial-gradient(ellipse at 75% 21%, #c9e9e3 0%, transparent 54%),
+    linear-gradient(#f3f8f7, #fff); background-size: 100% 49rem; background-repeat: no-repeat; }
+  main .wrap { width: var(--rail); max-width: 88rem; }
+  main h1, main h2 { font-weight: 510; letter-spacing: -.043em; }
+  .hero .notice { margin-top: .8rem; }
+  .intro .explore, .home-link { display: inline-flex; align-items: center; }
+  .intro .explore { background: var(--ink); min-height: 48px; }
+  .intro .explore:hover { background: var(--jade); }
+  .home-link { gap: .8rem; font-size: 1rem; font-weight: 555; color: var(--jade); margin-top: 1.5rem; }
+  .home-link img { border-radius: 1rem; }
+  .device-media { width: min(100%, 63svh, 39rem); justify-self: center; }
+  .description > p + p { margin-top: .85rem; }
+  .legend { margin-top: 1rem; }
+}
+@media screen and (min-width: 48em) {
+  .chapter { grid-template-rows: 1fr 1fr; }
+  .chapter-heading { align-self: end; }
+}

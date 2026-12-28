@@ -99,8 +99,7 @@ test("the main menu, wordmark, setup action and footer stay in the same order on
     const footer = html.match(/<footer class="olo-foot">[\s\S]+?<\/footer>/)[0];
     assert.ok(mast.includes('aria-controls="menu"'));
     assert.equal(mast.match(/<a /g).length, 7);
-    return [mast.replaceAll(/ aria-current="[^"]+"/g, ""), footer.replace(' id="readmissions"', "")
-      .replace('<span id="case-question">Hospitals</span>', "Hospitals").replace("/for/hospitals/#readmissions", "/for/hospitals/")];
+    return [mast.replaceAll(/ aria-current="[^"]+"/g, ""), footer];
   };
   const expected = frame(read("/heart/"));
   for (const path of published) {

@@ -1,26 +1,24 @@
 # Olo Medical
 
-Explore [the devices](https://olomedical.com/devices), read the [engineering notes](https://olomedical.com/devices/notes) or use the [guide for the current wristband](https://olomedical.com/wristband/).
+[Try the devices at home](https://olomedical.com/devices) · [Hear the scale](https://olomedical.com/devices#scale) · [Read a wristband screen](https://olomedical.com/wristband/)
 
-This repository tracks the public website and new Olo Band work. The four custom devices are design studies. None has been built or offered for sale. No emergency call, monitoring service or treatment is provided by these pages.
+The four custom devices are design studies. The illustrations show intended use. No call, monitoring, diagnosis or treatment service is available here. The wristband guide covers a separate device.
 
-## Website
+## Explore
 
-The same navigation connects 15 public pages, the tour and the design notes. On the home page choose any model to explore it. On the current band guide, select a number on the face to find its explanation. Each explanation remains visible in print. The offline setup guides use their own pinned list of files.
+- Scroll to turn a device and see an example at home. Scroll back, tap the buttons or use the [gallery](https://olomedical.com/devices/notes) for stills, films and 3D controls.
+- On the wristband page, tap a number for an explanation. Print the page to keep all three explanations.
+- See the [design research](reports/design-research.md), [rendering process](site/render) and [Band development checks](band).
 
-The site build reads public, anonymous HTML and the existing setup worker from the original content site. `site/edition/pages.json` lists the exact inputs and SHA-256 digests. A changed or redirected source stops the build. Only the paths in this list are requested. To use an existing local copy set `OLO_PUBLIC_INPUT` to its document root. Existing media, guide scripts and styles continue to be served by their original publisher on the live site. They are outside this change set.
+## Check the site
 
-## Tour
-
-Scroll to turn each 3D model and open the cutaway. Scroll back to reassemble it. You can also use the buttons or choose the gallery with stills, full films and a separate 3D viewer. The viewer and fonts are served from the same site. Their license files live beside the assets.
-
-With Node 24 run the following in this checkout.
+With Node 24 run these commands.
 
 ```sh
 cd site
 npm test
 ```
 
-This builds all 17 public documents and checks the media, interactions and descriptions. The browser models, films and transparent frames are included. The rendering work illustrates earlier design geometry. For current engineering limitations use the design notes. The site uses extensionless addresses and byte ranges in production.
+The build checks 17 public pages, including the tour and gallery. The original public pages and setup worker are pinned in [the input manifest](site/edition/pages.json). A change to a source or a redirect stops the build. To use a saved copy set `OLO_PUBLIC_INPUT` to the source document root. The original publisher continues to serve the existing guide scripts, styles and media.
 
-This public history starts with the website release. It omits account infrastructure, restricted areas, personal records, vendor material under restricted terms and internal project history.
+This repository contains the new website and Band work. The 3D viewer and fonts have license files alongside the assets. Account infrastructure, restricted areas, personal records, restricted vendor material and internal project history are outside this release.

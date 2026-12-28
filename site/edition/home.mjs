@@ -1,4 +1,4 @@
-import { devices, family } from "../tour.mjs";
+import { devices } from "../tour.mjs";
 import { arrow, play } from "./navigation.mjs";
 import { render, sections, fold } from "./parts.mjs";
 
@@ -33,7 +33,7 @@ const start = `<section class="opening" aria-labelledby="headline">
     <div class="promise">
       <p class="label">Olo Heart</p>
       <h1 id="headline">Home after <br>bypass.</h1>
-      <p class="intro-line">Your wristband counts steps. A daily check-in helps you tell your doctor how you feel.</p>
+      <p class="intro-line">Your band counts steps. Two questions help you explain how you feel.</p>
       <div class="routes-home">
         <a class="solid" href="#example-call">${play} Hear a call</a>
         <a href="#example-chat">Try a chat ${arrow}</a>
@@ -64,22 +64,24 @@ const story = `<section id="example" class="patient-film">
 const showroom = `<section id="designs" class="horizon" aria-labelledby="designs-title">
   <div>
     <p class="label">In development</p>
-    <h2 id="designs-title">Meet the devices.</h2>
-    <a class="solid" href="/devices">Explore in 3D ${arrow}</a>
-    <p class="honest">Concepts only · No sales or call service</p>
+    <h2 id="designs-title">Life at home.</h2>
   </div>
-  <a class="set" href="/devices" tabindex="-1" aria-hidden="true">
-    <img src="${family.hero}" alt="" width="1600" height="1000" loading="lazy">
-  </a>
+  <a class="solid" href="/devices">See all four in 3D ${arrow}</a>
   <nav aria-label="Device chapters">
-    ${devices.map(d => `<a href="/devices#${d.id}" id="design-${d.id}">${d.name} ${arrow}</a>`).join("")}
+    ${devices.map(d => `<a href="/devices#${d.id}" id="design-${d.id}">
+      <img src="${d.home}" alt="" width="1254" height="1254" loading="lazy">
+      <span>${d.name} ${arrow}</span>
+    </a>`).join("")}
   </nav>
+  <p class="honest">Concept illustrations · No sales or call service</p>
 </section>`;
+
+// Preserve old hospital bookmarks and route them to the original case.
+const oldLinks = `<aside class="moved" id="readmissions"><a id="case-question" href="/for/hospitals/#readmissions">Hospital example ${arrow}</a></aside>`;
 
 export function home(html) {
   const [, , , familyGuide, , voice, room] = sections(html);
   if (!voice?.includes("data-static-voice") || !room?.includes("<dialog")) throw Error("Voice panels moved");
-  return render(html, [start, story, showroom, fold("For family and friends", familyGuide), voice, room])
-    .replace(/  <(?:link|script) [^>]*\/for\/hospitals\/value\.(?:css|mjs)">(?:<\/script>)?\n/g, "")
-    .replace('<a href="/for/hospitals/">Hospitals', '<a id="readmissions" href="/for/hospitals/#readmissions"><span id="case-question">Hospitals</span>');
+  return render(html, [start, story, showroom, oldLinks, fold("For family and friends", familyGuide), voice, room])
+    .replace(/  <(?:link|script) [^>]*\/for\/hospitals\/value\.(?:css|mjs)">(?:<\/script>)?\n/g, "");
 }

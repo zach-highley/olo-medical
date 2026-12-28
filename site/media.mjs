@@ -18,7 +18,7 @@ export const icon = (name) =>
   `<svg class="icon icon-${name}" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
 
 const film = (set, hidden = false) => `<video class="film" ${hidden ? "hidden " : ""}controls playsinline muted
-    width="1280" height="720" preload="none" src="${set.film}" poster="${set.poster}"
+    width="${set === family ? 1600 : 1080}" height="${set === family ? 1000 : 1080}" preload="none" src="${set.film}" poster="${set.poster}"
     aria-label="${esc(set.name)} design film. ${esc(set.filmAlt)}">
     <a href="${set.film}">Open the ${esc(set.name)} film</a>
   </video>`;
@@ -51,7 +51,7 @@ export const gallery = (d) => `<figure class="gallery device-media" data-gallery
   <div class="stage">
     ${film(d)}
     <div class="model" hidden>
-      <img src="${d.still}" alt="${esc(d.alt)}" width="1600" height="1200" loading="lazy">
+      <img src="${d.still}" alt="${esc(d.alt)}" width="1280" height="1280" loading="lazy">
       <template>
         <model-viewer src="${d.model}" alt="${esc(d.alt)}" loading="eager" camera-controls
           touch-action="pan-y" interaction-prompt="none" camera-orbit="${d.orbit}"

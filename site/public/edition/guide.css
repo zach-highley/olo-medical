@@ -1,51 +1,138 @@
-/* Keep all three explanations visible, including the limitations on a wrist reading. */
-@media screen {
-  .band-intro .lead { max-width: 23em; }
-  .band-intro .band-film video { background: #0e1818; }
-  .guide-links { display: flex; gap: .45rem 2.2rem; flex-wrap: wrap; padding-block: 1rem; border-top: 1px solid var(--wire); }
-  .guide-links a { min-height: 44px; display: inline-flex; align-items: center; gap: .5em; color: var(--main); font-weight: 600; font-size: 1.1rem; }
-  .guide-links a::after { content: "↓"; }
-  .band-plate .screen-figure {
-    justify-content: center; padding: 2.4rem 1rem 1.4rem; border-radius: 2rem;
-    background: linear-gradient(140deg, #143c40, #071e21); color: #ebfffa;
-  }
-  .band-plate .screen-figure figcaption { color: inherit; font-size: 1rem; font-weight: 475; text-align: center; }
-  .demo-case {
-    width: min(88%, 13.5rem); padding: .68rem; border-radius: 50% / 21.5%;
-    background: linear-gradient(115deg,#0d1514,#c3d1cf 11%,#181e1d 25%,#070f0e 70%,#94a6a3 91%,#232c2b);
-    box-shadow: 0 1rem 2.3rem #00191da6, inset 1px 1px 2px #d1d7db;
-  }
-  .demo-face { position: relative; border-radius: 50% / 20.38%; box-shadow: 0 0 0 5px #050b0b; }
-  .demo-face img { width: 100%; }
-  .explain { position: absolute; left: 4%; right: 4%; border: 2px solid transparent; border-radius: .8rem; }
-  .explain.pulse { top: 22.4%; height: 34%; color: #ffaaa4; }
-  .explain.oxygen { top: 56.55%; height: 23.5%; color: #88efda; }
-  .explain.clock { top: 80.1%; height: 16.5%; left: 13%; right: 13%; color: #d4eff7; }
-  .explain:is(:hover,:focus-visible),
-  .band-plate:has(#read-pulse:target) .explain.pulse,
-  .band-plate:has(#read-oxygen:target) .explain.oxygen,
-  .band-plate:has(#read-clock:target) .explain.clock { border-color: currentColor; }
-  .readings > li { padding: 1rem 1.1rem; border-radius: 1rem; border-bottom: 0; scroll-margin-top: 18vh; }
-  .readings > li:last-child { padding-bottom: 1rem; }
-  .readings > li:target,
-  .band-plate:has(.pulse:is(:hover,:focus-visible)) #read-pulse,
-  .band-plate:has(.oxygen:is(:hover,:focus-visible)) #read-oxygen,
-  .band-plate:has(.clock:is(:hover,:focus-visible)) #read-clock {
-    background: #fff; box-shadow: 0 .6rem 1.6rem #0c433d10;
-  }
-  .readings li:target .reading-marker { width: .55rem; height: .55rem; border-radius: 50%; background: var(--main); margin-left: auto; }
-  .next-band { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 1rem; padding-block: var(--breath); }
-  .next-band img { width: 100%; max-height: 26rem; object-fit: contain; }
-  .next-band h2 { margin-bottom: 1rem; }
-  .next-band p { max-width: 32em; }
-  .next-band .action { margin-top: 1.4rem; }
+/* The example display and touch targets share one coordinate system. */
+.instrument {
+  color: #f3fbfb; background:
+    radial-gradient(ellipse at 75% 41%, #254b4f, transparent 48%),
+    linear-gradient(108deg, #071a1e, #06282e 84%);
+  overflow: clip;
 }
+.face-grid {
+  width: var(--rail); margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  grid-template-areas: "intro watch" "answer watch" "next watch";
+  align-content: center;
+  gap: clamp(1.8rem, 3vw, 3rem) 4%;
+  min-height: min(53rem, calc(100svh - var(--bar-height)));
+  padding-block: clamp(3rem, 5vw, 6rem);
+}
+.face-intro { grid-area: intro; align-self: end; }
+.face-intro h1 { font-size: clamp(3rem, 5.75vw, 6.7rem); font-weight: 465; }
+.face-intro p { margin-top: .85rem; color: #d9eceb; letter-spacing: -.015em; }
+.instrument .screen-figure {
+  grid-area: watch; display: grid; position: relative; place-items: center;
+  isolation: isolate; align-self: center; justify-self: center;
+  width: min(73%, 15rem, 30svh);
+}
+.screen-figure::before {
+  content: ""; position: absolute; inset: -20% 10% -20%; z-index: -1;
+  border-radius: 23% / 9%;
+  background:
+    linear-gradient(#061517, #293c4140 3%, #030909 19%, #070c0d 83%, #0814171f 95%, #021417),
+    repeating-linear-gradient(90deg,#ffffff0b 0 1px,#0001 1px 3px),
+    linear-gradient(90deg,#101e22,#536669 2%,#304547 9%,#203338 32%,#0e1c1e 80%,#32474a 98%,#030d0e);
+  box-shadow: 1em 2em 4em #0006;
+  mask-image: linear-gradient(transparent, black 12% 88%, transparent);
+}
+.demo-case {
+  width: 100%; padding: 7%; border-radius: 50% / 21.6%;
+  background: linear-gradient(115deg,#091412,#c3d1cf 11%,#121d1c 25%,#040e0d 70%,#94a6a3 91%,#182021);
+  box-shadow: 0 1rem 2.3rem #001011a6, inset 1px 1px 2px #d1d7db, inset -3px -3px 2px #040c0c;
+}
+.demo-face {
+  position: relative; border-radius: 50% / 20.38%; box-shadow: 0 0 0 .48em #030706;
+  background: black;
+}
+.demo-face img { width: 100%; height: auto; border-radius: inherit; }
+.explain {
+  position: absolute; left: 2%; right: 2%;
+  border: 2px solid transparent; border-radius: 17% / 23%;
+}
+.explain.pulse { top: 22.2%; height: 34.6%; color: #ffaaa4; }
+.explain.oxygen { top: 56.8%; height: 23.4%; color: #88efda; }
+.explain.clock { top: 80.2%; height: 17%; left: 12%; right: 12%; color: #d4eff7; }
+.explain:is([aria-current],:hover,:focus-visible) {
+  border-color: currentColor;
+  box-shadow: 0 0 1.2em color-mix(in srgb, currentColor 18%, transparent);
+}
+.screen-answer { grid-area: answer; align-self: center; max-width: 32rem; }
+.screen-answer nav, .face-next { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; }
+.screen-answer nav a, .face-next a {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  font-size: clamp(1rem, 1.24vw, 1.23rem); font-weight: 530;
+  min-height: 46px; text-decoration: none;
+}
+.screen-answer nav a { border: 1px solid #88a7a9; border-radius: 2em; padding: .58em 1.12em; }
+.screen-answer nav a[aria-current] { background: #e6fffa; color: #061d22; border-color: transparent; }
+.screen-answer nav a:hover { border-color: white; }
+.instrument .readings { margin-top: clamp(1.3rem, 2vw, 2.1rem); }
+.instrument .readings li {
+  padding: 0; border: 0; display: block;
+  scroll-margin-top: min(23rem,40svh);
+}
+.instrument .readings li + li { margin-top: 1.2rem; }
+.instrument[data-field] .readings li { margin-top: 0; }
+.instrument[data-field] .readings { min-height: 10.7rem; }
+.instrument .readings h2 {
+  display: flex; align-items: center; gap: .34em;
+  font-size: clamp(1.95rem, 2.92vw, 3.4rem);
+  font-weight: 500; color: #efffff;
+  letter-spacing: -.028em;
+}
+.readings #read-pulse h2 { color: #ffaaa4; }
+.readings #read-oxygen h2 { color: #8cdfff; }
+.instrument .readings p {
+  margin-top: .72rem;
+  font-size: clamp(1.08rem, 1.38vw, 1.36rem);
+  line-height: 1.35; color: #d9eceb;
+}
+.face-next { grid-area: next; align-self: start; column-gap: 1.8rem; }
+.face-next a { color: #abf7e8; }
+.face-next a:hover { text-decoration: underline; }
+.instrument :focus-visible { outline-color: #faffff; box-shadow: none; }
+.band-intro .band-film video { background: #0e1818; }
+.next-band { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 1rem; padding-block: var(--breath); }
+.next-band img { width: 100%; max-height: 26rem; object-fit: contain; }
+.next-band h2 { margin-bottom: 1rem; }
+.next-band p { max-width: 32em; }
+.next-band .action { margin-top: 1.4rem; }
 @media screen and (max-width: 47em) {
-  .guide-links { gap: 0 1.2rem; }
-  .band-plate .demo-case { width: min(75%, 11.5rem); }
-  .band-plate h2 { max-width: 100%; }
-  .band-plate .readings { margin-top: 1rem; }
+  .instrument { background: radial-gradient(ellipse at 55% 35%,#305153,#092329 53%,#061b20 80%); }
+  .face-grid {
+    grid-template-columns: 100%;
+    grid-template-areas: "intro" "watch" "answer" "next";
+    gap: 0; padding-block: 1.7rem 1.25rem;
+    min-height: 0; text-align: center;
+  }
+  .face-intro h1 { font-size: clamp(2.35rem, 10.8vw, 3.6rem); }
+  .face-intro p { font-size: 1.04rem; margin-top: .6rem; }
+  .instrument .screen-figure { width: clamp(7.6rem, 17svh, 10.45rem); margin-block: 2.65rem 2.5rem; }
+  .screen-figure::before { inset-block: -11%; }
+  .demo-face { box-shadow: 0 0 0 .32em #040707; }
+  .explain { border-width: 1.5px; }
+  .screen-answer { justify-self: center; }
+  .instrument .readings { margin-top: 1rem; }
+  .instrument[data-field] .readings { min-height: 8.4rem; }
+  .instrument .readings h2 { font-size: 1.78rem; }
+  .instrument .readings p { font-size: 1.045rem; margin: .48rem auto 0; max-width: 35ch; }
+  .screen-answer nav, .face-next, .instrument .readings h2 { justify-content: center; }
+  .screen-answer nav a { padding: .42em .9em; }
+  .face-next { column-gap: 1.35rem; }
+  .face-next a { font-size: .98rem; }
   .next-band { grid-template-columns: 100%; }
   .next-band img { grid-row: 1; max-height: 18rem; }
 }
-@media print { .explain { display: none; } }
+@media screen and (max-width: 23em) {
+  .screen-answer nav a { padding-inline: .7em; }
+  .face-next { column-gap: .9rem; }
+  .face-next a { font-size: .92rem; }
+}
+@media print {
+  .instrument { background: white; }
+  .face-grid { display: block; width: 100%; min-height: 0; padding: 1rem 0; }
+  .face-grid .screen-figure { width: 8rem; float: right; margin: 1.4rem; }
+  .screen-figure::before, .explain, .screen-answer nav, .face-next { display: none; }
+  .face-grid .readings li[hidden] { display: block !important; }
+  .face-grid .readings li h2, .face-grid .readings li p, .face-intro p { color: black !important; }
+  .face-grid .readings li { padding: .65rem 0; }
+  .face-grid .readings li h2 { font-size: 1.4rem; }
+}

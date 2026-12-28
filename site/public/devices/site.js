@@ -1,4 +1,51 @@
-// Generated from recovery.mjs and tour-player.mjs.
+// Generated from playback.js, recovery.mjs and tour-player.mjs.
+// A few WebKit decoders stop on frame one with the entire file in memory.
+// Ask for the next instant once, without downloading or restarting the film.
+export function resumeBuffered(video) {
+  if (video.paused || video.ended || video.seeking || document.hidden ||
+      video.currentTime >= 0.05 || video.readyState < 2 || !Number.isFinite(video.duration)) return false;
+  try {
+    const ranges = video.buffered;
+    if (!ranges?.length || ranges.start(0) > video.currentTime ||
+        ranges.end(0) < video.duration - 0.02) return false;
+    video.currentTime = Math.max(1 / 60, video.currentTime + 0.001);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function watchStart(video) {
+  let tried = false;
+  let timer;
+  const clear = () => clearTimeout(timer);
+  const arm = () => {
+    clear();
+    if (!tried && video.currentTime < 0.05 && !video.paused && !video.ended && !document.hidden) {
+      timer = setTimeout(() => { tried = resumeBuffered(video); }, 1500);
+    }
+  };
+  const reset = () => { clear(); tried = false; };
+  video.addEventListener("play", arm);
+  video.addEventListener("playing", arm);
+  video.addEventListener("waiting", arm);
+  video.addEventListener("loadeddata", arm);
+  video.addEventListener("pause", clear);
+  video.addEventListener("error", clear);
+  video.addEventListener("ended", reset);
+  video.addEventListener("emptied", reset);
+  document.addEventListener("visibilitychange", arm);
+  arm();
+}
+
+if (typeof document !== "undefined") {
+  // The film dialogs on the scrolling tour have their own retry budget.
+  for (const video of document.querySelectorAll("video")) {
+    if (!video.closest(".story dialog, .family dialog")) watchStart(video);
+  }
+}
+
+
 // Keep the poster and the original film URL usable even on a bad connection.
 // Discard callbacks when the visitor scrolls away or changes direction.
 export function readSheet(image, url, current, ready, fail) {
@@ -21,6 +68,7 @@ export function readSheet(image, url, current, ready, fail) {
 // must never rewind playback. Always keep a direct link after a failed retry.
 export function filmControl(dialog, video, direct) {
   let retried = false;
+  let nudged = false;
   let timer;
   let visit = 0;
   const original = video.getAttribute("src");
@@ -45,7 +93,14 @@ export function filmControl(dialog, video, direct) {
   function recover() {
     clear();
     if (!dialog.open || document.hidden || video.paused || video.ended) return;
-    if (video.currentTime >= 0.15 || retried) return fail();
+    if (video.currentTime >= 0.15) return fail();
+
+    if (!nudged && resumeBuffered(video)) {
+      nudged = true;
+      watch();
+      return;
+    }
+    if (retried) return fail();
     retried = true;
     // Avoid reusing a stuck partial response in the media loader.
     video.setAttribute("src", original + "?retry=1");
@@ -59,7 +114,10 @@ export function filmControl(dialog, video, direct) {
   video.addEventListener("play", watch);
   video.addEventListener("playing", () => { direct.hidden = true; watch(); });
   video.addEventListener("timeupdate", () => {
-    if (video.currentTime > 0.15 && video.readyState >= video.HAVE_FUTURE_DATA) clear();
+    if (video.currentTime > 0.15 && video.readyState >= video.HAVE_FUTURE_DATA) {
+      direct.hidden = true;
+      clear();
+    }
   });
   video.addEventListener("pause", () => { if (video.paused) clear(); });
   video.addEventListener("ended", clear);
@@ -78,14 +136,15 @@ export function filmControl(dialog, video, direct) {
   return () => {
     visit++;
     retried = false;
+    nudged = false;
     direct.hidden = true;
     dialog.showModal();
     play();
   };
 }
 
-// The exterior is an interactive GLB. The internal movement uses transparent
-// frames from the CAD rig, so a backward swipe never needs an MP4 seek.
+// Scroll turns an assembled design and leads to an illustrated scene at home.
+// A visitor can take over the real model at any point during the turn.
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const short = matchMedia("(max-height: 559px)");
 const header = document.querySelector("header");
@@ -131,8 +190,7 @@ function frames(section) {
       const next = motion && nearReveal ? index + direction : index;
       for (const n of images.keys()) if (n !== index && n !== next) images.delete(n);
       load(index);
-      // Fetch the first sheet during the turn. Leave the GPU to the model
-      // until the cutaway is about to become visible.
+      // Wait for the current frame before looking ahead on a slow connection.
       if (!nearReveal) return false;
       load(next);
       const image = images.get(index);
@@ -159,8 +217,30 @@ function story(section) {
   const label = button.querySelector("span");
   const jump = label.textContent;
   const link = header.querySelector(`[href="#${section.id}"]`);
-  const [from, elevation, to, end] = section.dataset.orbit.split(" ").map(Number);
+  const [from, elevation, first, high, to, end] = section.dataset.orbit.split(" ").map(Number);
   const sequence = frames(section);
+  const photo = section.querySelector(".at-home img");
+  const lead = section.querySelector(".lead");
+  const detail = section.querySelector(".detail");
+  const canvas = section.querySelector("canvas");
+  const view = section.querySelector(".demo");
+  let userOrbit = false;
+  let manualAt = 0;
+  let target = 0;
+  photo.addEventListener("load", requestDraw);
+  photo.addEventListener("error", requestDraw);
+  function takeOver() {
+    if (!viewer.loaded || revealed) return;
+    userOrbit = true;
+    manualAt = target;
+    section.classList.add("turning");
+  }
+  viewer.addEventListener("camera-change", event => {
+    if (event.detail?.source === "user-interaction") takeOver();
+  });
+  viewer.addEventListener("keydown", event => {
+    if (event.key.startsWith("Arrow")) takeOver();
+  });
   let manual = false;
   let previous = -1;
   let revealed = false;
@@ -168,17 +248,22 @@ function story(section) {
 
   function ready() {
     section.classList.toggle("ready", !!viewer.loaded);
+    if (viewer.loaded) section.classList.remove("unavailable");
     if (revealed && viewer.loaded) label.textContent = "Back to 3D";
+    requestDraw();
   }
   viewer.addEventListener("load", ready);
   viewer.addEventListener("error", () => {
     section.classList.add("unavailable");
+    section.classList.remove("turning");
+    userOrbit = false;
     viewer.showPoster?.();
     if (revealed) label.textContent = "Back to view";
   });
   ready();
 
   button.addEventListener("click", () => {
+    photo.loading = 'eager';
     if (!motion) {
       manual = !manual;
       requestDraw();
@@ -190,17 +275,29 @@ function story(section) {
   });
 
   function paint(p) {
-    // Respond to the first scroll, then ease to rest at the cutaway pose.
-    const t = motion ? clamp(p / 0.37) : 0;
-    const turn = t + t * t * (1 - t);
-    const frame = Math.round(63 * clamp((p - 0.415) / 0.54));
+    if (userOrbit && Math.abs(target - manualAt) > 0.004) {
+      section.classList.remove("turning");
+      userOrbit = false;
+      previous = -1;
+    }
+    // Lead with a real GLB turn on the first swipe. Match the camera
+    // in the high-resolution sequence as its first frames become available.
+    const turn = motion ? clamp(p / .08) : 0;
+    const step = motion ? clamp((p - .08) / .58) : 0;
+    const frame = Math.round(63 * step);
     const failed = section.classList.contains("no-frames");
-    const hasFrame = !failed && p > 0.05 && sequence.draw(frame, p > 0.30);
-    const open = hasFrame ? ease(clamp((p - 0.35) / 0.065)) : 0;
-    if (turn !== previous) {
-      previous = turn;
-      const angle = from + (to - from) * turn;
-      const polar = elevation + (end - elevation) * turn;
+    const hasFrame = !failed && motion && p > .005 && sequence.draw(frame, p > .06);
+    const open = ease(clamp((p - .68) / .13));
+    const hasPhoto = photo.complete && photo.naturalWidth > 0;
+    const blend = hasFrame ? ease(clamp((p - .08) / .048)) : 0;
+    view.hidden = canvas.hidden = !hasFrame;
+    section.style.setProperty("--studio", blend.toFixed(3));
+    section.style.setProperty("--home", hasPhoto ? open.toFixed(3) : 0);
+    if (!userOrbit && turn + step !== previous) {
+      previous = turn + step;
+      const path = .7 * ease(step) + .3 * step;
+      const angle = from + (first - from) * turn + (to - first) * path;
+      const polar = elevation + (high - elevation) * turn + (end - high) * path;
       viewer.setAttribute("camera-orbit", `${angle.toFixed(2)}deg ${polar.toFixed(2)}deg auto`);
     }
     // Keep manual rotation available between scrolls, including on touchscreens.
@@ -208,12 +305,14 @@ function story(section) {
       revealed = open > 0.5;
       section.classList.toggle("revealed", revealed);
       viewer.inert = revealed;
+      lead.setAttribute("aria-hidden", String(revealed));
+      detail.setAttribute("aria-hidden", String(!revealed));
+      photo.setAttribute("aria-hidden", String(!revealed));
       label.textContent = revealed ? (viewer.loaded ? "Back to 3D" : "Back to view") : jump;
     }
-    section.classList.toggle("focus", p > 0.095 && p < 0.34);
-    section.style.setProperty("--open", open.toFixed(3));
+    section.classList.toggle("focus", p > .022 && p < .55 && (userOrbit || blend < .4));
     section.style.setProperty("--progress", p.toFixed(3));
-    section.style.setProperty("--zoom", (1 + turn * 0.045).toFixed(3));
+    section.style.setProperty("--zoom", (1 + (turn+step) * .02).toFixed(3));
     section.style.setProperty("--float", `${motion ? -Math.sin(p * Math.PI) * 9 : 0}px`);
   }
 
@@ -223,16 +322,16 @@ function story(section) {
     if (active) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
     // Anchor jumps can leave a fraction of the previous section in view.
-    // Do not download its whole cutaway behind the next device.
+    // Do not download its entire sequence behind the next device.
     if (rect.top >= top + height - 1 || rect.bottom <= top + 1) {
+      if (current != null) section.querySelector("audio")?.pause();
       sequence.release();
       current = undefined;
       return;
     }
-    const target = motion ? clamp((top - rect.top) / Math.max(1, rect.height - pin.offsetHeight)) : Number(manual);
-    // The 3D viewer already interpolates camera changes. Only the frame
-    // sequence needs extra smoothing between scroll events.
-    if (motion && current != null && Math.max(target, current) > 0.34 && Math.abs(target - current) > 0.002) {
+    target = motion ? clamp((top - rect.top) / Math.max(1, rect.height - pin.offsetHeight)) : Number(manual);
+    // Respond on the first scroll. Interpolate larger jumps in wall time.
+    if (motion && current != null && Math.abs(target - current) > 0.002) {
       current += (target - current) * follow;
       requestDraw();
     } else current = target;
@@ -258,15 +357,42 @@ function setupFilm(dialog) {
   dialog.addEventListener("close", requestDraw);
 }
 
+function setupReading(button) {
+  const audio = button.nextElementSibling;
+  const text = button.querySelector("span");
+  const idle = text.textContent;
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    if (!audio.paused) return audio.pause();
+    audio.currentTime = 0;
+    audio.play().catch(() => { text.textContent = "163.5 pounds"; });
+  });
+  audio.addEventListener("play", () => {
+    button.setAttribute("aria-label", "Stop example");
+    text.textContent = "Stop example";
+    button.classList.add("speaking");
+  });
+  const reset = () => {
+    button.setAttribute("aria-label", "Hear an example, 163.5 pounds");
+    text.textContent = idle;
+    button.classList.remove("speaking");
+  };
+  audio.addEventListener("pause", reset);
+  audio.addEventListener("ended", reset);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) audio.pause(); });
+  document.addEventListener("play", event => { if (event.target !== audio) audio.pause(); }, true);
+}
+
+for (const button of document.querySelectorAll(".readout")) setupReading(button);
 for (const dialog of document.querySelectorAll("dialog")) setupFilm(dialog);
 const stories = Array.from(document.querySelectorAll(".story"), story);
 
 function draw(now) {
   scheduled = false;
   if (document.querySelector("dialog[open]")) return;
-  // At 60 Hz follow about a quarter of the remaining distance each frame.
+  // Ease wheel steps while keeping the first scroll responsive.
   // A slow frame should catch up in wall time instead of delaying the turn.
-  const follow = 1 - Math.exp(-(now - lastDraw) / 52);
+  const follow = 1 - Math.exp(-(now - lastDraw) / 38);
   lastDraw = now;
   const top = header.offsetHeight;
   for (const update of stories) update(top, innerHeight - top, follow);

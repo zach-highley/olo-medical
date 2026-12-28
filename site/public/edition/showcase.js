@@ -59,6 +59,10 @@ if (phone) {
 
 // Open the correct section on direct, in-page and history navigation.
 function reveal() {
+  if (phone && ["#case-question", "#readmissions"].includes(location.hash)) {
+    location.replace("/for/hospitals/" + location.hash);
+    return;
+  }
   const el = document.getElementById(location.hash.slice(1));
   if (!el) return;
   let changed = false;
@@ -69,3 +73,33 @@ function reveal() {
 }
 addEventListener("hashchange", reveal);
 reveal();
+
+// Use the same durable links for the picture and text controls. Retain focus
+// on the selected control and let assistive tech announce the new explanation.
+const watch = document.querySelector("#readings.instrument");
+if (watch) {
+  const fields = [...watch.querySelectorAll(".readings > li")];
+  const links = [...watch.querySelectorAll('a[href^="#read-"]')];
+  function select(hash) {
+    const field = fields.find(item => "#" + item.id === hash) || fields[0];
+    watch.dataset.field = field.id;
+    fields.forEach(item => { item.hidden = item !== field; });
+    for (const link of links) {
+      if (link.hash === "#" + field.id) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  for (const link of links) {
+    link.addEventListener("click", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.replaceState(history.state, "", link.hash);
+      select(link.hash);
+      const chosen = watch.querySelector(".readings > li:not([hidden])");
+      const box = chosen.getBoundingClientRect();
+      if (box.bottom > innerHeight || box.top < 70) chosen.scrollIntoView({ block: "nearest" });
+    });
+  }
+  addEventListener("hashchange", () => select(location.hash));
+  select(location.hash);
+}

@@ -8,6 +8,7 @@ export function present(route, raw, originalHome) {
   if (route === "/") styles.push("home.css");
   if (route === "/wristband/") styles.push("guide.css");
   const extras = styles.map(name => `<link rel="stylesheet" href="/edition/${name}">`);
+  if (["/", "/heart/", "/wristband/"].includes(route)) extras.push('<script type="module" src="/edition/playback.js"></script>');
   let html = shell(raw, route)
     .replace(/(<meta property="og:(?:url|image)" content="https:\/\/)preview\.olomedical\.com/g, "$1olomedical.com")
     .replace(/<meta name="theme-color" content="#[a-f0-9]+">/i, '<meta name="theme-color" content="#ffffff">')

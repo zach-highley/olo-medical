@@ -16,20 +16,15 @@
     --edge: #61777a;
     --breath: clamp(2.8rem, 5.7vw, 6.8rem);
   }
-  :root.heart-brand .room, .room.chapter-heart {
-    --ink: #300e21; --paper: #fff9f4; --sub: #624856;
-    --main: #812340; --signal: #a83a56; --deep: #310f21; --light: #fff5eb;
-    --tint: #fbddd4; --ice: #fff1e8; --glow: #ffcfcc;
-  }
   body { font-size: clamp(1.1rem, .42vw + .86rem, 1.32rem); letter-spacing: -.007em; }
   main .kicker { letter-spacing: -.012em; line-height: 1.22; font-weight: 565; }
   main h1, main h2, main .display {
     font-family: Atkinson, system-ui, sans-serif;
     text-wrap: balance;
-    letter-spacing: -.053em;
-    font-weight: 485;
+    letter-spacing: -.04em;
+    font-weight: 510;
   }
-  main h1 { letter-spacing: -.062em; }
+  main h1 { letter-spacing: -.045em; }
   main .lead { font-size: clamp(1.18rem, 1.62vw, 1.62rem); line-height: 1.34; }
   main .action {
     border-radius: 3rem;
@@ -42,9 +37,9 @@
   main .action:not(.ink *, .caution *, .room *) { background: #081f25; color: white; }
   main .action:not(.ink *, .caution *, .room *):hover { background: var(--frame-accent); }
   main .line { padding-block: .55em; font-weight: 550; }
-  main :is(.everyday, .origin, .band-intro, .case-proof) { padding-block: clamp(2.3rem, 5vw, 6rem); }
-  main :is(.everyday, .origin, .band-intro, .case-proof) h1 {
-    font-size: clamp(2.65rem, 5.45vw, 5.7rem);
+  main :is(.everyday, .origin, .band-intro, .case-proof, .case-start, .rehearsal-head, .selection) { padding-block: clamp(2.8rem, 5.8vw, 6rem); }
+  main :is(.everyday, .origin, .band-intro, .case-proof, .case-start, .rehearsal-head, .selection) h1 {
+    font-size: clamp(2.65rem, 5.45vw, 5.85rem);
     line-height: 1;
   }
   .everyday .stack > .lead, .origin .stack > .lead, .case-proof .lead { max-width: 35ch; }
@@ -52,7 +47,7 @@
   main .actions { gap: .35rem 1.65rem; }
   main .quick-links {
     width: var(--rail); display: flex; flex-wrap: wrap;
-    margin: 1rem auto; padding-block: .625rem;
+    margin: 0 auto 1rem; padding-block: .625rem;
     gap: 0 clamp(1rem, 3vw, 3rem);
     border-block: 1px solid var(--wire);
   }
@@ -69,13 +64,6 @@
   .quick-links a:hover { text-decoration: underline; }
   .quick-links a::after { content: "→"; }
   .quick-links a[href^="#"]::after { content: "↓"; }
-  .hero.ink { background-color: #250d18; color: #fffafa; }
-  .hero.ink .kicker { color: #ffdad3; }
-  .hero.ink .action { background-color: white; color: var(--ink); }
-  .hero.ink .line { color: #fff; }
-  .hero.ink .small { color: #ffece9; }
-  .hero.ink .hero-copy h1 { font-size: clamp(3.1rem, 6.8vw, 7.4rem); }
-  .hero.ink .hero-copy .lead { max-width: 30ch; }
   .band-intro .listen .transcript, main .listen .transcript { margin-top: .4rem; }
   main .band-intro .band-film { max-width: min(100%, 32rem); justify-self: center; }
   main .read-more {
@@ -106,10 +94,73 @@
   main .actions .action, main .actions .line { gap: .5rem; font-size: 1rem; }
   main .quick-links { gap: 0 1.2rem; }
   main .quick-links a { font-size: 1rem; }
-  .hero.ink .hero-copy h1 { font-size: clamp(2.55rem, 11.4vw, 4rem); }
-  .hero.ink .hero-copy { width: 100%; }
-  main :is(.everyday, .origin, .band-intro, .case-proof) { gap: 1.8rem; padding-block: 2rem; }
-  main :is(.everyday, .origin, .band-intro, .case-proof) h1 { margin-top: .7rem; font-size: clamp(2.53rem, 10vw, 4rem); }
+  main :is(.everyday, .origin, .band-intro, .case-proof, .case-start, .rehearsal-head, .selection) { gap: 1.8rem; padding-block: 2rem; }
+  main :is(.everyday, .origin, .band-intro, .case-proof, .case-start, .rehearsal-head, .selection) h1 { margin-top: .7rem; font-size: clamp(2.53rem, 10vw, 4rem); }
   main .stack > h1 + p { margin-top: 1rem; }
   main .band-intro .band-film { max-width: min(100%, 22rem); }
 }
+
+/* Shared daylight backdrop and raised surfaces. Printed and offline guides
+   use the same markup, with all of their original troubleshooting steps. */
+@media screen {
+  body:not(.home) main#main {
+    background:
+      radial-gradient(ellipse at 78% 18%, #cdeae5 0%, transparent 52%) top / 100% min(52rem, 94svh) no-repeat,
+      linear-gradient(#f2f8f7, #fff) top / 100% min(53rem, 96svh) no-repeat;
+  }
+  main#main > section.measure, main#main > .quick-links { width: var(--rail); }
+  main#main > .install-guide { background: transparent; }
+  main :is(.origin,.everyday,.case-proof,.selection,.case-start,.rehearsal-head) .kicker {
+    font-size: clamp(1rem, 1.24vw, 1.25rem); color: var(--frame-accent);
+  }
+  main .origin .ink .kicker { color: #b5f1e6; }
+  main .photo, .brief, .return-study, .run-plan, .guide-layout aside, .screen-only .example-image {
+    border-radius: clamp(1.2rem, 1.8vw, 2rem);
+  }
+  main :is(.everyday,.origin) > .photo {
+    width: 100%; max-height: min(60svh, 36rem); object-fit: cover;
+    box-shadow: 0 14px 38px #062f3314;
+  }
+  main .photo.call { object-position: 52% 40%; }
+  main .photo.morning { object-position: 50% 40%; }
+  main .family-copy { max-width: 46rem; }
+  .case-proof .proof img { border-radius: 1.45rem; box-shadow: 0 22px 54px #062f3321; }
+  main :is(.brief,.run-plan), .guide-layout aside {
+    background: #ffffffed; color: var(--frame-ink); padding: clamp(1.25rem, 2.85vw, 3.2rem);
+    box-shadow: 0 14px 38px #062f3310; border: 1px solid #fff;
+  }
+  main .brief dl > div:first-child, main ol.run-plan > li:first-child { border-top: none; }
+  .chart-sources { margin-block: 1.25rem; }
+  .chart-sources > summary {
+    color: var(--frame-accent); min-height: 44px; font-weight: 560; cursor: pointer;
+    padding-block: .75rem; border-block: 1px solid #c6dad7;
+  }
+  main .guide-heading { border-color: #bdd5d2; }
+  main .guide-heading h1 { letter-spacing: -.04em; }
+  main .install-guide .task h2 { font-size: clamp(1.95rem, 3.6vw, 3.8rem); }
+  main > .read-more > summary { letter-spacing: -.026em; }
+  main .read-more > summary::after {
+    display: grid; flex: 0 0 1.6em; place-items: center; height: 1.6em;
+    font-size: .91em; font-weight: 470; line-height: 1; border-radius: 50%; background: #e9f4f2;
+  }
+  main .read-more[open] > summary::after { color: white; background: var(--frame-ink); }
+  main .read-more > summary:hover::after { background: var(--frame-accent); color: white; }
+  main .read-more .block > h2:only-child { margin-bottom: .35rem; }
+  main .caution { text-wrap: pretty; }
+  .doctor main .everyday .actions { gap: .5rem 1.15rem; }
+}
+@media screen and (max-width: 47em) {
+  main :is(.everyday,.origin) > .photo { aspect-ratio: 1.55; }
+  .doctor main .everyday .actions .action { padding-inline: 1.15rem; }
+  main .everyday .stack > p, main .origin .stack > p { text-wrap: pretty; }
+  main :is(.everyday,.origin,.case-start,.selection,.rehearsal-head,.case-proof) h1 {
+    letter-spacing: -.04em; line-height: 1.02;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .action, .olo-setup, .home .solid, .read-more > summary::after {
+    transition: background-color .2s, color .2s, transform .24s;
+  }
+  :is(.action, .home .solid, .olo-setup):active { transform: scale(.975); }
+}
+@media print { .chart-sources > summary { display: none; } }

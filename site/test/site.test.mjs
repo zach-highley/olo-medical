@@ -35,7 +35,7 @@ test("every file the page loads is on this site and exists", () => {
   assert.ok(refs.length > 20);
   for (const ref of refs) {
     if (ref === "/nav.js") continue; // Same-origin navigation shared by every signed-out route.
-    assert.ok(ref.startsWith("/devices/") || ref === "/edition/site.css", `unexpected asset: ${ref}`);
+    assert.ok(ref.startsWith("/devices/") || ref === "/edition/site.css" || ref === "/edition/scale-example.mp3" || devices.some(d => d.home === ref), `unexpected asset: ${ref}`);
     assert.ok(existsSync(pub(ref)), `missing: ${ref}`);
   }
 });
@@ -74,7 +74,7 @@ test("each device has a film and 64 transparent square frames, eight to a sheet"
   for (const d of devices) {
     assert.ok(html.includes(`href="#${d.id}"`));
     assert.ok(html.includes(`href="${d.film}"`));
-    assert.ok(d.orbit.length === 4 && d.orbit.every(Number.isFinite));
+    assert.ok(d.orbit.length === 6 && d.orbit.every(Number.isFinite));
     transparentWebP(d.hero, 864, 864);
     for (let i = 0; i < 8; i++) {
       transparentWebP(`/devices/media/motion/${d.id}-turn-${i}.webp`, 4 * 864, 2 * 864);

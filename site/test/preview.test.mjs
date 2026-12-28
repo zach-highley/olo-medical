@@ -32,7 +32,7 @@ test("local fonts, scripts and media only, with no submission, storage or motion
     assert.match(path, /^brand\/type\/[a-z\d-]+\.woff2$/);
     assert.ok(file("devices/" + path).length);
   }
-  assert.equal(html.match(/<script\b/g)?.length, 2);
+  assert.equal(html.match(/<script\b/g)?.length, 3);
   assert.match(html, /<script type="module" src="\/devices\/notes\.js"><\/script>/);
   assert.match(script, /import\("\.\/vendor\/model-viewer\.min\.js"\)/);
   assert.ok(file("devices/vendor/model-viewer.min.js").length);

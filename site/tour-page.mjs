@@ -16,8 +16,14 @@ const watch = (set, title, label = "Play film") => `<a class="watch" href="${set
 const film = (set, title) => `<dialog aria-label="${title} film">
   <form method="dialog"><button aria-label="Close film" autofocus>×</button></form>
   <a class="direct" href="${set.film}" hidden>Open film directly</a>
-  <video src="${set.film}" data-poster="${set.poster}" aria-label="${title} film" width="1280" height="720" muted playsinline preload="none" controls></video>
+  <video src="${set.film}" data-poster="${set.poster}" aria-label="${title} film" width="${set === family ? 1600 : 1080}" height="${set === family ? 1000 : 1080}" muted playsinline preload="none" controls></video>
 </dialog>`;
+
+const readout = `<button class="readout" type="button" aria-label="Hear an example, 163.5 pounds" hidden>
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">
+    <path d="M3 9h4l5-4v14l-5-4H3zM15.5 8Q19 12 15.5 16M19 5Q25 12 19 19"/>
+  </svg><span>Hear an example</span>
+</button><audio src="/edition/scale-example.mp3" preload="none"></audio>`;
 
 function chapter(device, i) {
   const { id, name, model, orbit, point, normal, label, alt, hero } = device;
@@ -26,11 +32,11 @@ function chapter(device, i) {
   <div class="pin">
     <div class="scene">
       <div class="copy">
-        <div class="index"><span aria-hidden="true">0${i + 1}</span><i aria-hidden="true"></i><span aria-hidden="true">0${devices.length}</span><a href="/devices/notes#${id}" aria-label="${i ? title + ' concept' : 'Concept · No call service'}">${i ? "Concept" : "Concept · No call service"} ↗</a></div>
-        <h2 id="${id}-name">${title}</h2>
-        <div class="lines">
+        <div class="index"><span>${title}</span><i aria-hidden="true"></i><a href="/devices/notes#${id}" aria-label="${i ? title + ' concept' : 'Concept · No call service'}">${i ? "Concept" : "Concept · No call service"} ↗</a></div>
+        <h2 id="${id}-name"><span class="sr">${title}. </span>${esc(device.headline)}</h2>
+        <div class="lines" aria-live="polite" aria-atomic="true">
           <p class="lead">${esc(device.lead)}</p>
-          <p class="detail">${esc(device.detail)}</p>
+          <p class="detail" aria-hidden="true">${esc(device.detail)}</p>
         </div>
       </div>
       <figure class="visual">
@@ -44,15 +50,21 @@ function chapter(device, i) {
               data-position="${point}" data-normal="${normal || "0 1 0"}" aria-hidden="true"></span>
           </model-viewer>
         </div>
-        <div class="cutaway"><canvas width="864" height="864" role="img" aria-label="${esc(device.action)}"></canvas></div>
+        <div class="demo" hidden>
+          <canvas width="864" height="864" role="img" hidden aria-label="${esc(device.action)}"></canvas>
+        </div>
+        <div class="at-home">
+          <img src="${device.home}" alt="${esc(device.photo)}" width="1254" height="1254" loading="lazy" decoding="async" aria-hidden="true">
+        </div>
         <figcaption>
+          ${id === "scale" ? readout : ""}
           <span class="drag">${turn} Drag to turn</span>
           <span class="feature">${esc(label)}</span>
           <span class="inside">${esc(device.reveal)}</span>
         </figcaption>
       </figure>
       <div class="actions">
-        <button class="jump" type="button"><span>${esc(device.jump || "See inside")}</span>${arrow}</button>
+        <button class="jump" type="button"><span>See it at home</span>${arrow}</button>
         ${watch(device, title)}
       </div>
       <div class="cue" aria-hidden="true">${arrow} Scroll to explore</div>
@@ -72,8 +84,8 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow">
-<title>Olo devices · A 3D tour of four designs for home</title>
-<meta name="description" content="Explore four Olo designs for home. Turn each 3D model and see how it works. In development.">
+<title>Olo devices · A day at home</title>
+<meta name="description" content="See how four Olo concepts could help you make a call, hear your weight, find the next pill cup and take a photo at home.">
 <link rel="canonical" href="https://olomedical.com/devices">
 <link rel="icon" href="/devices/brand/olo.svg">
 <link rel="preload" href="/devices/brand/type/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
@@ -102,7 +114,7 @@ ${mast("/devices", chapters)}
   </section>
 </main>
 <div class="disclosure">
-  <p>These are earlier designs. Nothing on this page has been built, tested or offered for sale.</p>
+  <p>Illustrations of earlier designs. Example screens and voice. Nothing on this page has been built, tested or offered for sale.</p>
   <a href="#band">Back to top ${arrow}</a>
 </div>
 ${footer}
@@ -116,5 +128,6 @@ writeFileSync(here("public/devices.html"), html);
 console.log(`wrote public/devices.html (${html.length} characters)`);
 
 // Build one small client file so a page cannot mix two releases during a rollout.
-const player = ["recovery.mjs", "tour-player.mjs"].map(path => readFileSync(here(path), "utf8"));
-writeFileSync(here("public/devices/site.js"), "// Generated from recovery.mjs and tour-player.mjs.\n" + player.join("\n"));
+const player = ["public/edition/playback.js", "recovery.mjs", "tour-player.mjs"]
+  .map(path => readFileSync(here(path), "utf8").replace('import { resumeBuffered } from "./public/edition/playback.js";\n', ''));
+writeFileSync(here("public/devices/site.js"), "// Generated from playback.js, recovery.mjs and tour-player.mjs.\n" + player.join("\n"));
