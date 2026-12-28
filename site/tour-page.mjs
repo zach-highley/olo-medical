@@ -126,6 +126,34 @@ ${footer}
 </html>
 `;
 
+// The site's existing missing-device response keeps its 404 status and policy.
+const missing = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Page not found · Olo Medical</title>
+<link rel="icon" href="/devices/brand/olo.svg">
+<link rel="stylesheet" href="/devices/site.css">
+<link rel="stylesheet" href="/edition/site.css">
+<script defer src="/nav.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+${mast("/devices/404")}
+<main id="main" class="wrap missing" tabindex="-1">
+  <div>
+    <h1>We can’t find that page.</h1>
+    <a href="/devices">See the devices ${turn}</a>
+  </div>
+  <img width="1600" height="1000" src="${family.still}" alt="Olo Scale, Mirror, Band and Pill Box concepts">
+</main>
+${footer}
+</body>
+</html>
+`;
+writeFileSync(here("public/devices/404.html"), missing);
 writeFileSync(here("public/devices.html"), html);
 console.log(`wrote public/devices.html (${html.length} characters)`);
 

@@ -71,7 +71,7 @@
 }
 .instrument .readings li + li { margin-top: 1.2rem; }
 .instrument[data-field] .readings li { margin-top: 0; }
-.instrument[data-field] .readings { min-height: 10.7rem; }
+.instrument .readings { min-height: 10.7rem; }
 .instrument .readings h2 {
   display: flex; align-items: center; gap: .34em;
   font-size: clamp(1.95rem, 2.92vw, 3.4rem);
@@ -111,7 +111,7 @@
   .explain { border-width: 1.5px; }
   .screen-answer { justify-self: center; }
   .instrument .readings { margin-top: 1rem; }
-  .instrument[data-field] .readings { min-height: 8.4rem; }
+  .instrument .readings { min-height: 8.4rem; }
   .instrument .readings h2 { font-size: 1.78rem; }
   .instrument .readings p { font-size: 1.045rem; margin: .48rem auto 0; max-width: 35ch; }
   .screen-answer nav, .face-next, .instrument .readings h2 { justify-content: center; }
@@ -135,4 +135,15 @@
   .face-grid .readings li h2, .face-grid .readings li p, .face-intro p { color: black !important; }
   .face-grid .readings li { padding: .65rem 0; }
   .face-grid .readings li h2 { font-size: 1.4rem; }
+}
+
+/* Keep a single answer in place even before the script arrives. With no
+   script the links remain native anchors. Print still includes every answer. */
+@media screen {
+  @supports selector(:has(*)) {
+    .instrument:not([data-field]) .readings li { margin-top: 0; }
+    .instrument:not([data-field]) .readings:not(:has(:target)) li:not(:first-child),
+    .instrument:not([data-field]) .readings:has(:target) li:not(:target) { display: none; }
+    .instrument:not([data-field]) .readings li:target { scroll-margin-top: 1rem; }
+  }
 }

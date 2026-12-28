@@ -102,3 +102,11 @@ test("each film starts with metadata and fits within two megabytes", () => {
     assert.ok(bytes.length < 2_000_000, film);
   }
 });
+
+test("the missing device page still offers a way home and stays out of search", () => {
+  const page = read("/devices/404.html").toString();
+  assert.match(page, /<meta name="robots" content="noindex, nofollow">/);
+  assert.ok(page.includes('href="/"') && page.includes('href="/devices"'));
+  assert.ok(page.includes('src="' + family.still + '"'));
+  assert.doesNotMatch(page, /<model-viewer|<video/);
+});

@@ -90,10 +90,10 @@ test("each public document and asset has exactly one policy rule even on a mergi
   }
 });
 
-const published = [...routes, "/devices", "/devices/notes"];
+const published = [...routes, "/devices", "/devices/notes", "/devices/404"];
 const idsOn = route => [...read(route.endsWith("/") ? route : route + ".html").matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
 
-test("the main menu, wordmark, setup action and footer stay in the same order on all 17 routes", () => {
+test("the main menu, wordmark, setup action and footer stay in the same order on all 17 routes and the error page", () => {
   const frame = html => {
     const mast = html.match(/<div class="olo-bar">[\s\S]+?<\/div>/)[0];
     const footer = html.match(/<footer class="olo-foot">[\s\S]+?<\/footer>/)[0];

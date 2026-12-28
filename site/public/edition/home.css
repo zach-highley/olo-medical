@@ -265,9 +265,9 @@ html:has(.top-film[open]) { overflow: hidden; }
   .intro-line { margin: 1rem auto 0; max-width: 32ch; font-size: clamp(1.1rem, 4vw, 1.3rem); }
   .routes-home { margin-top: 1rem; gap: .35rem 1.3rem; justify-content: center; }
   .home .honest { margin-top: .7rem; }
-  .studio { width: min(100%, 34rem); margin-inline: auto; grid-template-columns: 29% 65%; font-size: clamp(.8rem, 3.52vw, 1rem); }
+  .studio { width: min(96%, 34rem); margin-inline: auto; grid-template-columns: 29% 65%; font-size: clamp(.8rem, 3.52vw, 1rem); }
   .handset { width: 99%; transform: rotateY(-6deg) rotateZ(calc(3deg - var(--travel) * 4deg)); }
-  .worn { width: 91%; transform: translateY(calc(1.25em - 3em * var(--travel))) rotateY(13deg) rotateZ(calc(-6deg + 10deg * var(--travel))); }
+  .worn { width: 88%; transform: translateY(calc(1.25em - 3em * var(--travel))) rotateY(13deg) rotateZ(calc(-6deg + 10deg * var(--travel))); }
   .phone-screen { padding: .85em .9em 1.25em; min-height: 31em; }
   .handset h2#try-title { font-size: 1.65em; }
   .slip { padding: .9em; }
@@ -295,11 +295,11 @@ html:has(.top-film[open]) { overflow: hidden; }
   .launch { padding-top: 1.65rem; gap: 1.8rem; }
   .home .solid { padding: .7em 1.08em; }
   .worn { width: 89%; }
-  .studio { grid-template-columns: 24% 71%; gap: 3%; }
+  .studio { width: 100%; grid-template-columns: 24% 71%; gap: 3%; }
   .handset { padding: .58em; }
   .phone-screen { padding: .85em .8em 1.3em; }
   .handset h2#try-title { font-size: 1.5em; }
-  .try-options button { font-size: .95em; }
+  .try-options button { font-size: max(13px,.95em); }
   .day img { width: 1.5em; height: 1.5em; }
   .home .promise h1 { font-size: 15vw; }
   .routes-home { gap: .65rem; }

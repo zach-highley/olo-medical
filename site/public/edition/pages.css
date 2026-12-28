@@ -164,3 +164,19 @@
   :is(.action, .home .solid, .olo-setup):active { transform: scale(.975); }
 }
 @media print { .chart-sources > summary { display: none; } }
+
+/* Keep the practice questions in their column before the exercise loads. */
+@media screen and (min-width: 56.01em) {
+  .rehearsal-work .interview { grid-column: 2; grid-row: 1; }
+}
+@media screen {
+  .rehearsal-work .interview { border-radius: 1.45rem; }
+  .wrist-lesson { background: linear-gradient(130deg,#f0f7f6,#d8efeb); }
+  .tour .instrument {
+    border-radius: clamp(1.25rem,3vw,2rem);
+    background: radial-gradient(ellipse at 47% 28%, #284c50, #061e23 81%);
+    box-shadow: 0 .75rem 2.6rem -.9rem #10333935;
+  }
+  .tour-key:has(:checked) { background: #fff; color: var(--frame-accent); }
+  .tour-key:hover { background: #f5fffd; }
+}
