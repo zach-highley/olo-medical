@@ -98,7 +98,10 @@ async function visit([engine, profile, origin, mbps]) {
     await page.locator('.chapters [href="#scale"]').tap();
     await page.waitForFunction(() => document.querySelector("#scale video").ended, null, { timeout: 25000 });
     const trace = await page.evaluate(() => window.oloTest);
-    const frames = await page.locator("#scale video").evaluate(v => v.getVideoPlaybackQuality().totalVideoFrames);
+    const [frames, dropped] = await page.locator("#scale video").evaluate(v => {
+      const q = v.getVideoPlaybackQuality();
+      return [q.totalVideoFrames, q.droppedVideoFrames];
+    });
     assert.ok(trace.storyFrame >= trace.storyTap && trace.scaleFrame >= trace.scaleTap && frames > 150);
     assert.ok(!paths.some(p => /\.glb$|model-viewer|-turn-/.test(p)));
     assert.deepEqual(errors, []);
@@ -106,7 +109,7 @@ async function visit([engine, profile, origin, mbps]) {
     console.log("TEST", JSON.stringify({ ...report, controlsMs: trace.controls, openingFrameMs: trace.openingFrame,
       storyTapToFrameMs: trace.storyFrame - trace.storyTap, waitsAfterStart: trace.waitsAfterStart,
       previewLoadingAtTap: trace.loadingAtTap, previewReleased: released,
-      scaleTapToFrameMs: trace.scaleFrame - trace.scaleTap, scaleVideoFrames: frames }));
+      scaleTapToFrameMs: trace.scaleFrame - trace.scaleTap, scaleVideoFrames: frames, scaleDroppedFrames: dropped }));
   } finally {
     await browser.close();
   }

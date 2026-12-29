@@ -109,6 +109,7 @@ async function routines(page, interact) {
     await page.locator(selector + " .clip").evaluate(e => e.scrollIntoView({ block: "center" }));
     const v = await page.locator(selector + " video").elementHandle();
     await page.waitForFunction(m => m.classList.contains("show") && m.currentTime > .2 && !m.paused, v);
+    assert.equal(await v.evaluate(m => m.revealedOnStart), true, id + " visible on playback");
     assert.deepEqual(await v.evaluate(m => [m.videoWidth, m.videoHeight, m.muted, m.loop]), [1080, 960, true, false]);
     await interact(selector + " .toggle");
     await page.waitForFunction(m => m.paused && !m.ended, v);
@@ -141,6 +142,14 @@ async function run(engine, profile) {
     });
     await page.goto(origin + "/devices");
     await page.waitForSelector("[data-compare=after]", {state: "attached"});
+    await page.locator(".routine video").evaluateAll(list => {
+      for (const video of list) {
+        video.addEventListener("playing", () => {
+          video.revealedOnStart = video.classList.contains("show") &&
+            video.parentElement.querySelector("img").getAttribute("aria-hidden") === "true";
+        }, { once: true });
+      }
+    });
     assert.equal(requests.some(p => p.endsWith(".mp4") && !p.endsWith("/morning.mp4")), false,
       "only the brief muted introduction may play without a gesture");
     const interact = async selector => {

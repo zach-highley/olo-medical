@@ -78,10 +78,14 @@ function routine(section) {
   });
   video.addEventListener("error", fallback);
   video.addEventListener("play", () => state("Pause", true));
+  // The first timeupdate can arrive several frames into a seven-second clip.
+  video.addEventListener("playing", () => {
+    if (failed || video.paused) return;
+    video.classList.add("show");
+    photo.setAttribute("aria-hidden", "true");
+  });
   video.addEventListener("timeupdate", () => {
-    if (video.currentTime > .1 && !failed) {
-      video.classList.add("show");
-      photo.setAttribute("aria-hidden", "true");
+    if (video.duration > 0 && !failed) {
       trigger.style.setProperty("--arc", 360 * video.currentTime / video.duration + "deg");
     }
   });
