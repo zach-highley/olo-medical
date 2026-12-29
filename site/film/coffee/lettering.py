@@ -9,7 +9,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from rushes import ramp
 
-@functools.lru_cache(maxsize=12)
+@functools.lru_cache(maxsize=40)
 def fontface(serif,weight):
     name="source-serif-4" if serif else "atkinson-hyperlegible-next"
     f=TTFont(f"brand/type/{name}.woff2")

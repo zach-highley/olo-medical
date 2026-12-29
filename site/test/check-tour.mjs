@@ -69,10 +69,16 @@ async function compare(page, interact) {
   await interact('.chapters [href="#family"]');
   const clip = page.locator(".app-recording video");
   assert.equal(await clip.evaluate(v => v.paused && !v.autoplay), true);
-  await clip.evaluate(v => v.play());
+  const control = page.locator("[data-request]");
+  assert.equal(await control.getAttribute("aria-label"), "Play app recording");
+  assert.ok((await control.boundingBox()).height >= 48);
+  await interact("[data-request]");
   await page.waitForFunction(() => document.querySelector(".app-recording video").currentTime > 2.5);
   assert.deepEqual(await clip.evaluate(v => [v.videoWidth, v.videoHeight]), [804, 1748]);
-  await clip.evaluate(v => v.pause());
+  assert.equal(await control.getAttribute("aria-label"), "Pause app recording");
+  await interact("[data-request]");
+  await page.waitForFunction(() => document.querySelector(".app-recording video").paused);
+  assert.equal(await control.getAttribute("aria-label"), "Play app recording");
   assert.equal(await page.locator(".phone").isVisible(), false);
   await interact(".idea summary");
   assert.match(await page.locator(".phone").innerText(), /San Francisco/);

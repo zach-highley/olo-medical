@@ -1,17 +1,16 @@
 """Coffee's on me. One 60 second timeline, with separate framings for wide and phone."""
 import cv2 as cv
 import numpy as np
-import skia
 from rushes import frame, fill, grade, between, inplace, ramp, FPS
 from macro import detailed
-from lettering import Titles, fontface
-from scene import Draw, still, background, live, bgr, finish, DEEP, MILK, MINT, TEAL, PEACH
+from lettering import Titles
+from scene import Draw, still, background, bgr, finish, DEEP, MILK, MINT, TEAL
 from devices import weighing, band, light
 from sharing import share, arrives, inbox
 
 DURATION = 60
 EDITS = [0, 1.90, 4.50, 7.30, 9.60, 14.00, 17.20, 23.60, 26.28, 27.52, 31.00,
-         33.00, 36.20, 38.40, 39.90, 41.70, 48.50, 50.00, 54.15, 56.00, 57.70, 60]
+         33.00, 36.20, 38.40, 39.90, 41.70, 48.64, 50.06, 54.15, 56.00, 57.70, 60]
 
 # Spoken lines. Start and end in program seconds. Also the caption file.
 LINES = [
@@ -27,7 +26,8 @@ LINES = [
     (32.53, 36.20, "Mia", "Hi, I’m Tom’s daughter. He’s four days home from bypass."),
     (36.28, 38.38, "Mia", "His weight’s up and he’s exhausted."),
     (38.43, 39.90, "Mia", "Could you call him?"),
-    (41.71, 46.45, "Jo", "Tom? It’s Jo, from your surgery team. We’d like to see you."),
+    (41.71, 44.98, "Jo", "Tom? It’s Jo, from your surgery team."),
+    (45.04, 46.45, "Jo", "We’d like to see you."),
     (46.53, 48.30, "Jo", "Can you come in today?"),
     (50.03, 51.25, "Tom", "Just got back."),
     (51.28, 54.10, "Tom", "They checked me over, changed my medicine."),
@@ -37,40 +37,9 @@ LINES = [
 
 # First changed frame after each real touch in the simulator takes.
 PLAN_TAP = 13.76
-TODAY_TAPS = [19.48, 25.16, 31.16, 35.72]
+TODAY_TAPS = [16.68, 22.40, 28.24, 33.12]
 TODAY_AT = [18.77, 19.84, 20.90, 21.79]
-TODAY_POINTS = [(151, 429), (201, 249), (199, 297), (270, 410)]
-
-
-def spoken(at):
-    for a, b, who, words in LINES:
-        if a-.12 <= at <= b+.3:
-            return who, words, ramp(at, a-.12, a+.1)*(1-ramp(at, b+.1, b+.3))
-    return None
-
-
-def wrap(words, font, width):
-    rows, row = [], ""
-    for word in words.split(" "):
-        trial = (row+" "+word).strip()
-        if row and font.measureText(trial) > width:
-            rows.append(row)
-            row = word
-        else:
-            row = trial
-    return rows+[row]
-
-
-def quote(g, at, x, y, width, size=64, align=.5):
-    """The line being spoken, set in the panel beside or under a photograph."""
-    now = spoken(at)
-    if not now:
-        return
-    who, words, a = now
-    g.text(who, x, y, round(size*.62), MINT, 600, False, align, a)
-    font = skia.Font(fontface(True, 430), size)
-    for n, row in enumerate(wrap("“"+words+"”", font, width)):
-        g.text(row, x, y+size*1.32*(n+1)+8*(1-a), size, MILK, 430, True, align, a)
+TODAY_POINTS = [(151, 606), (305, 426), (197, 474), (323, 587)]
 
 
 def photo(name, w, h, x, y, zoom, t, k=.13):
@@ -78,21 +47,44 @@ def photo(name, w, h, x, y, zoom, t, k=.13):
     return light(fill(still(name), w, h, x, y, zoom), 1+since*.9, k)
 
 
-def portrait(name, w, h, at, u, wide, tall, extra=None):
-    """A fictional character photograph. Phone cut: photograph above, spoken line below."""
-    if h > w:
-        x, y, z = tall
-        view = background(w, h, at)
-        hh = round(h*.60)
-        view[:hh] = photo(name, w, hh, x, y, z*between(1, 1.035, u), at)
-        g = Draw(view)
-        g.fade(0, hh+40, 0, hh-330, '052124', 1)
-        quote(g, at, 540, 1300, 930, 68)
+def portrait(name, w, h, at, u, wide, tall):
+    """Give the faces the full frame. Subtitles stay in the selectable track."""
+    x, y, z = tall if h > w else wide
+    g = Draw(photo(name, w, h, x, y, z*between(1, 1.02, u), at))
+    if name in ("jo", "mia", "evening", "relief"):
+        who = {"jo": "Jo  ·  Surgery team", "mia": "Mia", "evening": "Tom", "relief": "Mia"}[name]
+        if h > w:
+            g.fade(0, 1990, 0, 1040, '051819', .94)
+            g.caller(80, 1430, at, who)
+        else:
+            g.fade(0, 1150, 0, 585, '051819', .87)
+            g.caller(95, 850, at, who)
+    return finish(g)
+
+
+def log_call(w,h,at):
+    """A second sample session. Incoming, answered, and saved by hand."""
+    tall = h > w
+    # Program time, first changed source frame, and touch position in iPhone points.
+    actions = [(45.51, 24.60, 259, 324), (46.75, 31.36, 280, 617), (47.93, 41.0, 266, 801)]
+    index = 0 if at < 46.12 else 1 if at < 47.35 else 2
+    hit, src, x, y = actions[index]
+    seconds = src + at - hit - .04
+    if tall:
+        ratio = 1.03 if index != 2 else .96
+        center = 340 if index == 0 else 491 if index == 1 else 655
     else:
-        x, y, z = wide
-        g = Draw(photo(name, w, h, x, y, z*between(1, 1.035, u), at))
-    if extra:
-        extra(g)
+        ratio = .56 if index != 2 else .52
+        center = (342, 610, 736)[index]
+    if index < 2:
+        center += (12 if tall else 10)*ramp(at,hit-.70,hit+.75)
+    plate = detailed(w, h, at, seconds, ratio, center, -.5, .006, light=at-31, take='call')
+    g = Draw(plate)
+    p = detailed.matrix @ np.float64([x, y, 1])
+    if tall:
+        g.fade(0, 0, 0, 220, DEEP, .92)
+    g.taps(p[0]/p[2], p[1]/p[2], at, hit, 31 if tall else 27)
+    g.seal(False)
     return finish(g)
 
 
@@ -152,28 +144,39 @@ def ringing(at):
 
 
 def today(w, h, at):
-    """The real Olo Heart check-in. Pauses between touches are removed, nothing else."""
+    """Real check-in. Cut between taps, skipping the long waits and panel dissolves."""
     tall = h > w
-    k = max(i for i, v in enumerate(TODAY_AT) if at >= v-.30 or i == 0)
-    seconds = TODAY_TAPS[k]+(at-TODAY_AT[k])-.02
+    k = sum(at >= swap for swap in (18.84, 19.96, 21.42, 21.92))
+    index = min(k, 3)
+    hit = TODAY_AT[index]
+    seconds = TODAY_TAPS[index] + (at-hit) - .04
+    if k == 4:
+        seconds += .42
     u = ramp(at, 17.2, 23.6)
     if tall:
-        keys = [(17.2, 490), (18.9, 486), (19.6, 470), (22.0, 462), (23.6, 456)]
-        ratio, roll, tilt = between(.95, 1.02, u), between(.7, -.4, u), .02
+        ratio, cy, tilt = 1.06, 395+u*9, .01
     else:
-        keys = [(17.2, 368), (18.95, 378), (19.62, 244), (20.25, 250), (20.85, 306),
-                (21.95, 312), (22.6, 288), (23.6, 276)]
-        ratio, roll, tilt = between(.60, .66, u), between(1.3, -.8, u), .045
-    cy = keys[-1][1]
-    for (a, va), (b, vb) in zip(keys, keys[1:]):
-        if a <= at < b:
-            cy = between(va, vb, ramp(at, a, b))
-    out = detailed(w, h, at, seconds, ratio, cy, roll, tilt, light=at-12, take='testDToday')
-    m = detailed.matrix
+        ratio = (.437, .605, .51, .51, .453)[k]
+        cy = (484, 398, 447, 447, 474)[k]
+        tilt = .019
+    out = detailed(w, h, at, seconds, ratio, cy, between(.42, -.25, u), tilt,
+                   light=at-12, take='checkin')
     g = Draw(out)
-    for (x, y), hit in zip(TODAY_POINTS, TODAY_AT):
-        p = m @ np.float64([x, y, 1])
-        g.taps(p[0]/p[2], p[1]/p[2], at, hit, 36 if tall else 30)
+    if tall:
+        # Keep only the task at full contrast. Leave the controls and wording untouched.
+        g.fade(0, 0, 0, 466, DEEP, .95)
+        edge = [1670, 1420, 1590, 1590, 1640][k]
+        g.fade(0, 1920, 0, edge, DEEP, .97)
+    if k != 4:
+        x, y = TODAY_POINTS[index]
+        p = detailed.matrix @ np.float64([x,y,1])
+        if index == 2:
+            # A hollow marker lets the word Tired stay legible throughout.
+            r = 71 if tall else 62
+            a = ramp(at, hit-.35, hit-.11)*(1-ramp(at, hit, hit+.43))
+            g.dot(p[0]/p[2], p[1]/p[2], r*(1.4-.4*ramp(at,hit-.35,hit)), 'D65932', a, 5)
+        else:
+            g.taps(p[0]/p[2], p[1]/p[2], at, hit, 29)
     g.seal(False)
     return finish(g)
 
@@ -197,11 +200,11 @@ def film(w, h, at):
             t = ramp(at, .08, .6)
             if tall:
                 g.text('Coffee’s on me', 540, 1392+14*(1-t), 118, MILK, 420, True, a=t)
-                g.text('A short story about the first days home', 540, 1486, 47, 'CFE0DA', 470, a=t)
+                g.text('Before Dad’s heart bypass', 540, 1486, 47, 'CFE0DA', 470, a=t)
             else:
                 g.text('Coffee’s', 1052, 500+14*(1-t), 150, MILK, 420, True, 0, t)
                 g.text('on me', 1052, 664+14*(1-t), 150, MILK, 420, True, 0, t)
-                g.text('A short story about the first days home', 1058, 760, 41, 'CFE0DA', 470, False, 0, t)
+                g.text('Before Dad’s heart bypass', 1058, 760, 41, 'CFE0DA', 470, False, 0, t)
             g.tag('Fictional story')
         out = beside('family', w, h, at, u, (.5, .36, 1.0) if tall else (.5, .40, 1.0), panel)
     elif cut == 1:
@@ -242,20 +245,11 @@ def film(w, h, at):
         moving = inplace(6620404, 6.7+(at-31.6), contact(at))
         out = grade(fill(moving, w, h, .54, .48, lens(1.03, 1.07) if tall else lens(1.18, 1.26)), 'glass')
     elif cut == 11:
-        out = portrait('mia', w, h, at, u, (.42, .40, 1.0), (.47, .40, 1.0))
+        out = portrait('mia', w, h, at, u, (.42, .40, 1.0), (.46, .40, 1.0))
     elif cut == 12:
-        if tall:
-            out = background(w, h, at)
-            hh = round(h*.60)
-            out[:hh] = grade(fill(frame(8631661, 1.2+dt), w, hh, .50, .42, lens(1.0, 1.05)), 'pen')
-            g = Draw(out)
-            g.fade(0, hh+40, 0, hh-330, '052124', 1)
-            quote(g, at, 540, 1300, 930, 68)
-            out = finish(g)
-        else:
-            out = grade(fill(frame(8631661, 1.2+dt), w, h, .40, .62, lens(1.22, 1.32)), 'pen')
+        out = shot(8631661, 1.2+dt, 'pen', .335 if tall else .40, .58, lens(1.03, 1.14) if tall else lens(1.22, 1.32))
     elif cut == 13:
-        out = portrait('mia', w, h, at, u, (.46, .36, 1.22), (.48, .38, 1.16))
+        out = portrait('mia', w, h, at, u, (.46, .36, 1.22), (.46, .38, 1.09))
     elif cut == 14:
         buzz = sum(np.exp(-((at-s-.3)/.2)**2) for s in (39.93, 40.72, 41.41))
         shake = buzz*np.sin(at*163)
@@ -264,27 +258,28 @@ def film(w, h, at):
         else:
             out = detailed(w, h, at, ringing(at), between(.25, .27, u), 437+shake*1.4, -7+shake*.25, .09, cx=201, light=at-20)
     elif cut == 15:
-        def panel(g):
-            near = ramp(at, 41.7, 42.1)
-            if tall:
-                g.caller(264, 1262, at, 'Jo  ·  Surgery team', near)
-                quote(g, at, 540, 1372, 930, 66)
-            else:
-                g.caller(1052, 372, at, 'Jo  ·  Surgery team', near)
-                quote(g, at, 1052, 500, 760, 66, 0)
-        out = beside('jo', w, h, at, u, (.40, .30, 1.0) if tall else (.42, .36, 1.0), panel)
+        if at < 44.88 and tall:
+            out = portrait('jo', w, h, at, dt/3.18, (.5, .30, 1.0), (.51, .43, 1.0))
+        elif at < 44.88:
+            def nurse(g):
+                g.levels(1086, 412, at)
+                g.text('Jo', 1084, 566, 132, MILK, 430, True, 0)
+                g.text('Surgery team', 1086, 654, 58, MINT, 510, False, 0)
+            out = beside('jo', w, h, at, dt/3.18, (.5, .36, 1.), nurse)
+        else:
+            out = log_call(w, h, at)
     elif cut == 16:
         out = shot(12742745, 14+dt*2.1, 'morning', .289 if tall else .49, .46, lens(1.07, 1.14))
         layer = Titles(out)
         layer.vignette(0, 1, 0, .1, .62)
-        layer.word("That evening", .5, .55, 104 if tall else 112, ramp(u, .04, .3)*(1-ramp(u, .86, 1)), True, 430)
+        layer.word("After his visit", .5, .55, 104 if tall else 112, ramp(u, .04, .3)*(1-ramp(u, .86, 1)), True, 430)
         out = layer.composite()
     elif cut == 17:
-        out = portrait('evening', w, h, at, u, (.52, .42, 1.0), (.60, .40, 1.0))
+        out = portrait('evening', w, h, at, u, (.52, .42, 1.0), (.53, .40, 1.0))
     elif cut == 18:
-        out = portrait('relief', w, h, at, u, (.62, .44, 1.0), (.66, .44, 1.0))
+        out = portrait('relief', w, h, at, u, (.62, .44, 1.0), (.405, .44, 1.0))
     elif cut == 19:
-        out = portrait('evening', w, h, at, u, (.58, .38, 1.2), (.60, .38, 1.14))
+        out = portrait('evening', w, h, at, u, (.58, .38, 1.2), (.53, .38, 1.08))
     else:
         base = shot(34024355, 18+dt*.9, "pacific", .46, .49, 1.1)
         base = cv.GaussianBlur(cv.resize(base, (64, 64)), (13, 13), 3.6)

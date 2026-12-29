@@ -15,6 +15,7 @@
   background: white;
 }
 html:root { scroll-padding-top: var(--nav) }
+main :is(a, button, summary, video) { scroll-margin-block: .85rem }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 body, h1, h2, h3, p, figure { margin: 0 }
@@ -148,11 +149,23 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
 .idea { margin-top: 1.5rem; border-top: 1px solid #accbc5 }
 .idea summary { padding-block: 1rem; font-weight: 500; font-size: 1.08rem; color: var(--sub) }
 .app-recording { display: grid; justify-items: center; text-align: center }
-.app-recording video {
-  aspect-ratio: 804/1748; width: min(100%, 21rem, 36svh); min-width: min(100%, 17rem);
+.sample-screen {
+  position: relative; width: min(100%, 21rem, max(13rem, (100svh - var(--nav) - 20px) * .46));
+}
+.sample-screen video {
+  display: block; width: 100%; aspect-ratio: 804/1748;
   height: auto; border: 6px solid #0e2227; border-radius: 13% / 6%; background: #f9f7f3;
   box-shadow: 0 .5rem .4rem -.3rem #03181f28, 0 2rem 4rem -1.6rem #07564c60; overflow: hidden;
 }
+/* The bottom third of this uncut recording is empty. Leave every app action visible. */
+.sample-screen [data-request] {
+  position: absolute; top: 76%; left: 50%; transform: translate(-50%, -50%);
+  display: flex; align-items: center; justify-content: center; gap: .38rem;
+  min-height: 52px; width: min(8.5rem, 85%); background: var(--ink); color: #fff;
+  font-weight: 600; font-size: 1.18rem; border-radius: 3rem;
+}
+.sample-screen [data-request]:hover { background: var(--teal) }
+.sample-screen .direct-film { display: none }
 .app-recording figcaption { margin-top: 1.45rem }
 .app-recording a { color: var(--teal); display: flex; gap: .5rem; align-items: center; min-height: 44px }
 .app-recording a:hover { text-decoration: underline }
@@ -209,9 +222,9 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
 .toggle.fallback { width: auto; border-radius: 3rem; padding-inline: 1rem }
 .toggle:hover { background: var(--teal) }
 .toggle:focus-visible { box-shadow: 0 0 0 5px #fff }
-.toggle .icon { fill: currentColor }
+:is(.toggle, [data-request]) .icon { fill: currentColor }
 .toggle .icon-play { margin-left: .18rem }
-.toggle.playing .icon-play, .toggle:not(.playing) .icon-pause { display: none }
+:is(.toggle, [data-request]).playing .icon-play, :is(.toggle, [data-request]):not(.playing) .icon-pause { display: none }
 .links { flex-wrap: wrap; padding-block: 1rem 3rem; gap: .3rem clamp(1.5rem, 2.6vw, 3.5rem); border-top: 1px solid #ccc }
 .links a { margin: 0; font-size: 1.06rem }
 .links a:last-child { margin-left: auto }
@@ -283,6 +296,7 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
   .opening-shot { bottom: 11.8rem }
 }
 @media (max-height: 34em) and (orientation: landscape) {
+  .sample-screen { width: min(100%, 13rem, max(9rem, (100svh - var(--nav)) * .55)) }
   .feature { min-height: max(15.5rem, 100svh - var(--nav)); align-items: center }
   .opening { padding: 1rem 0; width: var(--rail); text-align: left }
   .opening h1 { font-size: 5.38vw; margin: .45rem 0 .7rem }
@@ -310,7 +324,7 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
   .window video { transition: none }
 }
 @media print {
-  .olo-top, .actions, .switch, .toggle, .readout, .olo-foot, .cinema { display: none !important }
+  .olo-top, .actions, .switch, .toggle, [data-request], .readout, .olo-foot, .cinema { display: none !important }
   .feature { min-height: 0; color: black }
   .opening { padding: 1rem 0 }
   .opening-shot { display: none }

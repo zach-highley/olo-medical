@@ -48,7 +48,8 @@
   },
   "app_captures": {
     "testAPlan": "303f96da7aed18d22ce06e44bdd406ab92320242f9e13c835efbea770cc8bdef",
-    "testDToday": "f3f4c98a0ffbb56455db4a17c27dfa43b64625beeb581656cd6c34b05753a4a1",
+    "checkin": "d121c7d39cf33bf6c85e12c8d6f68922e2d1e9184f1b8e683d24736832d54a17",
+    "call": "cf7c80c8b5221b2b2915fa264e0c1694a38fdfb62397df89cf83061ca33e1fa2",
     "testCFamily": "18ae7b5a0d545220e3b73a9d43bdb107a579e053e8df24d8d31e3df791c19b45"
   },
   "mixed_audio": "dee37229e15179dc40c9155d75ce3ea16f35f1b1f6f293b4a587f49ff09a5d7d"

@@ -11,7 +11,7 @@ The four custom devices are design studies. The illustrations show intended use.
 - Compare [before and after Olo](https://olomedical.com/devices#message). Watch [four ideas for home](https://olomedical.com/devices#ideas). See the [film credits and editing source](site/film).
 - Use the [gallery](https://olomedical.com/devices/notes) for stills, films and 3D controls.
 - On the wristband page, tap a number for an explanation. Print the page to keep all three explanations.
-- Find the [current edit and credits](site/film/morning/) and the [earlier illustrated film and production checks](reports/five-fifteen).
+- Find the [current edit and credits](site/film/coffee/) and the [earlier illustrated film and production checks](reports/five-fifteen).
 - The [earlier 3D tour report](reports/at-home.md) documents a previous release.
 - See the [design research](reports/design-research.md), [rendering process](site/render) and [Band development checks](band).
 

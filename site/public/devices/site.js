@@ -388,6 +388,46 @@ function routine(section) {
 // visitors who prefer less motion, and direct links to other chapters.
 const openingShot = introPanel.querySelector("[data-intro]");
 const picker = document.querySelector(".app-recording video");
+
+// This eight-second, silent screen recording starts only on request. The
+// full-size file remains available with native transport controls throughout.
+function requestPlayback() {
+  const screen = picker.parentElement;
+  const button = screen.querySelector("[data-request]");
+  const link = screen.parentElement.querySelector("a[href]");
+  if (!button || picker.error || screen.querySelector(".direct-film")) return;
+  function sync() {
+    const label = picker.ended ? "Replay" : picker.paused ? "Play" : "Pause";
+    button.classList.toggle("playing", label === "Pause");
+    button.querySelector("span").textContent = label;
+    button.setAttribute("aria-label", label + " app recording");
+  }
+  function fallback() {
+    observer.disconnect();
+    picker.controls = true;
+    if (document.activeElement === button) link.focus();
+    button.hidden = true;
+  }
+  const observer = new MutationObserver(() => {
+    if (screen.querySelector(".direct-film")) fallback();
+  });
+  observer.observe(screen, { childList: true });
+  button.addEventListener("click", () => {
+    if (!picker.paused) return picker.pause();
+    const rect = screen.getBoundingClientRect();
+    if (rect.top < header.offsetHeight || rect.bottom > innerHeight) {
+      screen.scrollIntoView({ block: "center", behavior: "instant" });
+    }
+    if (picker.ended) picker.currentTime = 0;
+    picker.play().catch(error => { if (error.name !== "AbortError") fallback(); });
+  });
+  for (const event of ["play", "pause", "ended"]) picker.addEventListener(event, sync);
+  picker.addEventListener("error", fallback);
+  sync();
+  picker.controls = false;
+  button.hidden = false;
+}
+
 let canStart = !saver && !reduced.matches && ["", "#intro"].includes(location.hash);
 openingShot.addEventListener("playing", () => openingShot.classList.add("visible"));
 for (const event of ["ended", "error", "pause"]) {
@@ -447,6 +487,7 @@ function queueUpdate() {
 
 switches();
 cinema();
+requestPlayback();
 addEventListener("scroll", queueUpdate, { passive: true });
 addEventListener("resize", queueUpdate);
 addEventListener("pageshow", queueUpdate);

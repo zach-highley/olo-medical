@@ -8,19 +8,20 @@ Before her dad’s heart bypass, Mia asks him to call her every morning. He’s 
 
 Tom, Mia and Jo are fictional. Their faces are AI-generated illustrations and their voices are synthetic. No real patient, clinician or family appears.
 
-Two scenes show the working app. We recorded Olo Heart in the iOS 26.5 Simulator on a simulated iPhone 17 Pro with the app’s built-in sample. They carry the label “Olo Heart · Sample data”. The plan screen is matched onto a filmed phone. The check-in is reframed so the dial and symptom list are readable.
+Three scenes show the working app. We recorded Olo Heart in the iOS 26.5 Simulator on a simulated iPhone 17 Pro with the app’s built-in sample. They carry the label “Olo Heart · Sample data”. The plan screen is matched onto a filmed phone. In the check-in and call log, the camera moves closer to the relevant controls. A small circle marks each tap. We shortened the pauses between taps.
 
 The scale, the wristband, the shared check-in and Mia’s view of it are future concepts. They’re drawn for this film and labeled “Future concept”. They aren’t in the app. Olo Heart is in private testing, and sample mode can’t send a message. The phone call, the visit and the medicine change are part of the story.
 
 | Time | Image |
 | --- | --- |
 | 0–10 s | Mia’s request, the plan in Olo Heart, San Francisco at 5:15 am, coffee |
-| 10–17 s | Future concept: a scale and a wristband show his weight and pulse are up |
-| 17–24 s | Olo Heart: he traces the dial to “Somewhat worse” and checks “Tired” |
-| 24–31 s | Future concept: he shares the check-in and Mia reads it |
+| 10–17 s | A future scale and wristband show his weight and pulse are up |
+| 17–24 s | He taps the dial for “Somewhat worse,” selects “Tired” and saves it |
+| 24–31 s | He taps “Share once” and Mia reads his check-in, a future concept |
 | 31–42 s | Mia calls his surgery team and writes it down. His phone rings |
-| 42–50 s | Jo from the surgery team asks him to come in |
-| 50–60 s | That evening: he’s back home, and coffee’s on him tomorrow |
+| 42–45 s | Jo calls from his surgery team |
+| 45–49 s | Jo asks him to come in. He records that they spoke in Olo Heart |
+| 49–60 s | After his visit, he’s back home and coffee’s on him tomorrow |
 
 The film shows one invented family. It makes no claims about treatment or outcomes, and it isn’t advice about symptoms. For general background, see [MedlinePlus on going home after heart bypass](https://medlineplus.gov/ency/patientinstructions/000102.htm).
 
@@ -42,12 +43,12 @@ See the [Pexels license](https://www.pexels.com/license/), [terms](https://www.p
 
 The site builds directly from the finished files. A re-edit also needs separately licensed source videos, the character illustrations, cleared app captures and FFmpeg. The private app, original stock files, character illustrations, raw simulator sessions and voice takes are excluded.
 
-For a picture edit, work from this directory in a separate copy. Supply `source/<clip number>.mp4`, the eight illustrations as `source/<name>.png`, and the app captures as `raw/testAPlan.mov` and `raw/testDToday.mov`. The camera paths assume the source editions listed in the manifest. Supply the site’s `public/devices/brand` directory as `brand`. Use Python 3.11 with [these packages](requirements.txt).
+For a picture edit, work from this directory in a separate copy. Supply `source/<clip number>.mp4`, the eight illustrations as `source/<name>.png`, and the app captures as `raw/testAPlan.mov`, `raw/checkin.mov` and `raw/call.mov`. The camera paths assume the source editions listed in the manifest. Supply the site’s `public/devices/brand` directory as `brand`. Use Python 3.11 with [these packages](requirements.txt).
 
 ```sh
 mkdir -p scratch out
 cp coffee.flac out/coffee.flac
-for take in testAPlan testDToday; do
+for take in testAPlan checkin call; do
   ffmpeg -i raw/$take.mov -vf 'fps=25,format=yuv420p' -an -map_metadata -1 \
     -c:v libx264 -preset ultrafast -qp 0 -g 25 scratch/$take.mkv
 done

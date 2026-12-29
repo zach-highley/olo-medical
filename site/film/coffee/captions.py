@@ -1,7 +1,7 @@
 """Write the English captions from the edit's dialogue table."""
 from cut import LINES
 
-SOUNDS = [(39.95, 41.65, "[Phone buzzes]")]
+SOUNDS = [(26.03, 27.02, "[Mia’s phone buzzes]"), (39.95, 41.65, "[Tom’s phone buzzes]")]
 
 def stamp(v):
     return f"00:{int(v // 60):02d}:{v % 60:06.3f}"

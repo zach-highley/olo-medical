@@ -19,11 +19,12 @@ const cues = readFileSync(here("public" + captions), "utf8").trim().split("\n\n"
 const notes = {
   0: "It’s 5:15 am in San Francisco and 8:15 am in North Carolina. Before her dad’s heart bypass, Mia asks for one thing.",
   3: "Day four at home. Tom steps on a scale and looks at a wristband. Both are future concepts.",
-  5: "In Olo Heart, he traces the dial to “Somewhat worse” and checks “Tired.”",
-  6: "In a concept view, he shares the check-in.",
-  7: "Mia reads it on her phone.",
-  9: "She calls the number on his going-home papers.",
-  15: "That evening.",
+  5: "In Olo Heart, Dad taps the second button on the dial for “Somewhat worse.” He chooses “Tired” and taps Save.",
+  6: "In a future concept, he taps “Share once.”",
+  8: "Mia reads Dad’s check-in on her phone.",
+  10: "She calls the number on his discharge papers.",
+  15: "Dad logs the call in Olo Heart. He taps “I got the call,” then “Spoke with someone” and “Save call.”",
+  17: "After his visit.",
 };
 const script = [];
 cues.forEach(([who, words], at) => {
@@ -141,10 +142,15 @@ const familyStory = `<section id="family" class="distance" aria-labelledby="near
       </details>
     </div>
     <figure class="app-recording">
-      <video width="804" height="1748" src="${requestFilm}" poster="${images.request}"
-        controls muted playsinline preload="none" aria-label="Dad selects Help me follow up and reads his draft in Olo Heart. No message is sent."></video>
+      <div class="sample-screen">
+        <video width="804" height="1748" src="${requestFilm}" poster="${images.request}"
+          controls muted playsinline preload="none" aria-label="Dad selects Help me follow up and reads his draft in Olo Heart. No message is sent."></video>
+        <button type="button" data-request hidden aria-label="Play app recording">
+          ${icon("play")}${icon("pause")}<span>Play</span>
+        </button>
+      </div>
       <figcaption class="fine">iPhone Simulator · Sample data</figcaption>
-      <a href="${requestFilm}">Open the app recording ${arrow}</a>
+      <a href="${requestFilm}">Open full size ${arrow}</a>
     </figure>
   </div>
 </section>`;

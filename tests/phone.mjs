@@ -1,8 +1,11 @@
 // TEST cold signed-out visits. Only the browser is throttled.
 // Check the public site, the label on the proposed family view and actual media.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 const { chromium, webkit, devices } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || "@playwright/test");
+const captions = new URL("../site/public/devices/media/film/coffee.vtt", import.meta.url);
+const cues = readFileSync(captions, "utf8").split(" --> ").length - 1;
 const hosts = ["https://olomedical.com", "https://www.olomedical.com"];
 const cases = [
   [chromium, "Pixel 7", hosts[0], 8],
@@ -69,7 +72,7 @@ async function visit([engine, profile, origin, mbps]) {
     await page.waitForFunction(() => document.querySelector("track").track.activeCues?.length);
     await page.waitForFunction(() => window.oloTest.storyFrame && document.querySelector("dialog video").currentTime > 2);
     const actual = await page.locator("dialog video").evaluate(v => [v.videoWidth, v.videoHeight, v.duration, v.textTracks[0].cues.length]);
-    assert.deepEqual(actual, [1080, 1920, 60, 19]);
+    assert.deepEqual(actual, [1080, 1920, 60, cues]);
     await page.locator("dialog [autofocus]").tap();
     await page.waitForFunction(() => document.querySelector("dialog video").paused);
     await page.locator('.chapters [href="#family"]').tap();
