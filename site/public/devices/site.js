@@ -434,6 +434,13 @@ for (const event of ["ended", "error", "pause"]) {
 function opening(visible) {
   if (!visible || reduced.matches) {
     openingShot.pause();
+    // This preview plays once. Pausing alone can leave it downloading over
+    // the first lines of dialogue on a slow connection.
+    if (openingShot.networkState === openingShot.NETWORK_LOADING && openingShot.hasAttribute("src")) {
+      openingShot.classList.remove("visible");
+      openingShot.removeAttribute("src");
+      openingShot.load();
+    }
   } else if (canStart) {
     canStart = false;
     openingShot.src = openingShot.dataset.intro;
