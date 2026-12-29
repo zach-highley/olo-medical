@@ -77,7 +77,9 @@ async function compare(page, interact) {
   assert.deepEqual(await clip.evaluate(v => [v.videoWidth, v.videoHeight]), [804, 1748]);
   assert.equal(await control.getAttribute("aria-label"), "Pause app recording");
   await interact("[data-request]");
-  await page.waitForFunction(() => document.querySelector(".app-recording video").paused);
+  // The media property changes before Chromium dispatches its pause event.
+  await page.waitForFunction(() => document.querySelector(".app-recording video").paused &&
+    document.querySelector("[data-request]").textContent.trim() === "Play", undefined, { timeout: 1000 });
   assert.equal(await control.getAttribute("aria-label"), "Play app recording");
   assert.equal(await page.locator(".phone").isVisible(), false);
   await interact(".idea summary");

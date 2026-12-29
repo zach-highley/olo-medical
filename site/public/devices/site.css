@@ -29,7 +29,7 @@ button, summary { border: 0; font: inherit; color: inherit; padding: 0; backgrou
 .sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 .skip:focus { position: fixed; inset: 6px auto auto 8px; padding: .85rem; background: white }
 .wrap { width: var(--rail); margin-inline: auto }
-.actions, .actions a, .links, .links a, .more, .readout, .details-link, .chapters, .heading, .switch, .cinema-bar {
+.actions, .actions a, .links, .links a, .more, .readout, .details-link, .chapters, .heading, .switch {
   display: flex; align-items: center;
 }
 .actions a, .readout, .more, .details-link, .links a {
@@ -81,29 +81,6 @@ button, summary { border: 0; font: inherit; color: inherit; padding: 0; backgrou
 .actions a.solid:hover { background: #d8f6e9 }
 .feature :focus-visible { outline-color: #adf7e4 }
 .actions a:not(.solid):hover, .links a:hover, .details-link:hover, .more:hover, summary:hover { text-decoration: underline; text-underline-offset: .18em }
-.cinema {
-  --room: calc(100dvh - 52px); --fit: calc(var(--room) * 16 / 9);
-  width: min(100%, var(--fit), 100rem); min-width: min(100%, 18rem);
-  margin: auto; padding: 0; border: none; background: #061618; color: #fff;
-  max-width: 100%; max-height: 100dvh; overflow: auto;
-}
-/* Keep the controls wide enough for a thumb when a portrait film rotates. */
-.cinema[data-tall] { --fit: calc(var(--room) * 9 / 16) }
-.cinema:has(.direct:not([hidden])) { --room: calc(100dvh - 96px) }
-.cinema::backdrop { background: #010b0df2 }
-html:has(.cinema[open]) { overflow: hidden }
-.cinema-bar { min-height: 48px; justify-content: space-between; padding-inline: 1rem .25rem }
-.cinema-bar button { flex-shrink: 0; width: 48px; height: 48px; font: 400 2.5rem/1 Atkinson, sans-serif }
-.cinema-bar a { margin-right: auto }
-.cinema-bar button[data-cc] { min-width: 50px; margin-right: .5rem; font: 650 .92rem/1 Atkinson, sans-serif }
-.cinema-bar [data-cc] span { border: 2px solid; border-radius: .34rem; padding: .13rem .32rem }
-.cinema-bar [data-cc][aria-pressed=true] span { background: #d5f9ed; border-color: #d5f9ed; color: var(--ink) }
-.cinema :focus-visible { outline-offset: -2px }
-.cinema-bar a, .direct { display: flex; align-items: center; min-height: 44px }
-.direct { justify-content: center; text-decoration: underline }
-.cinema video { display: block; width: 100%; max-width: var(--fit); margin-inline: auto; height: auto; aspect-ratio: 16/9; background: #030808 }
-.cinema[data-tall] video { aspect-ratio: 9/16 }
-.cinema video::cue { font-family: Atkinson, system-ui; color: #fff; background: #03141ce8 }
 
 /* Leave both versions readable if the switch cannot start. */
 .difference, .future, .label { padding-block: clamp(4rem, 7.5vw, 8.2rem) }

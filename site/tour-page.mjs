@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 import { mast, footer, arrow, play } from "./edition/navigation.mjs";
 import { esc, icon } from "./media.mjs";
 import { requests } from "./edition/requests.mjs";
-import { devices, family, film, portraitFilm, preview, requestFilm, captions, images } from "./tour.mjs";
+import { cinemaDialog, watch } from "./edition/coffee.mjs";
+import { devices, family, preview, requestFilm, captions, images } from "./tour.mjs";
 
 const here = path => fileURLToPath(new URL(path, import.meta.url));
 const request = requests.get("Help me follow up");
@@ -46,21 +47,11 @@ const intro = `<section class="feature story" id="intro" aria-labelledby="headli
     <h1 id="headline">“Coffee’s <span>on me.”</span></h1>
     <p>Dad’s home after bypass in North Carolina. In San Francisco, Mia picks up at 5:15 am.</p>
     <div class="actions">
-      <a class="solid" href="${film}" data-watch data-portrait="${portraitFilm}">${play} Watch their story <span>1:00</span></a>
+      <a class="solid" ${watch}>${play} Watch their story <span>1:00</span></a>
       <a href="#message">See his text ${icon("down")}</a>
     </div>
   </div>
-  <dialog aria-label="Coffee’s on me, a fictional story" class="cinema">
-    <div class="cinema-bar">
-      <a href="#transcript" data-read>Read the story</a>
-      <button type="button" data-cc aria-pressed="false" aria-label="English captions" hidden><span aria-hidden="true">CC</span></button>
-      <button type="button" aria-label="Close film" autofocus>×</button>
-    </div>
-    <video src="${film}" aria-label="A dad four days home from bypass surgery, his daughter and their morning calls" width="1920" height="1080" controls playsinline preload="none">
-      <track kind="captions" src="${captions}" srclang="en" label="English" default>
-    </video>
-    <a class="direct" href="${film}" hidden>Open film directly</a>
-  </dialog>
+  ${cinemaDialog("#transcript")}
 </section>`;
 
 const before = `<div data-version="before" class="moment">
@@ -266,6 +257,5 @@ writeFileSync(here("public/devices.html"), html);
 console.log(`wrote public/devices.html (${html.length} characters)`);
 
 // Build one small client file so a page cannot mix two releases during a rollout.
-const player = ["public/edition/playback.js", "recovery.mjs", "tour-player.mjs"]
-  .map(path => readFileSync(here(path), "utf8").replace('import { bufferedStart, resumeBuffered } from "./public/edition/playback.js";\n', ''));
-writeFileSync(here("public/devices/site.js"), "// Generated from playback.js, recovery.mjs and tour-player.mjs.\n" + player.join("\n"));
+const player = ["public/edition/playback.js", "tour-player.mjs"].map(path => readFileSync(here(path), "utf8"));
+writeFileSync(here("public/devices/site.js"), "// Generated from playback.js and tour-player.mjs.\n" + player.join("\n"));

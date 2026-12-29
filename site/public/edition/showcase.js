@@ -36,25 +36,6 @@ if (phone) {
   reduce.addEventListener?.("change", follow);
   follow();
   addEventListener("resize", schedule);
-
-  const film = document.querySelector(".top-film");
-  if (film?.showModal) {
-    const player = film.querySelector("video");
-    const link = document.querySelector("[data-story]");
-    link.addEventListener("click", e => {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
-      e.preventDefault();
-      film.showModal();
-      player.currentTime = 0;
-      player.play().catch(() => { player.controls = true; });
-    });
-    film.addEventListener("click", e => {
-      if (e.target === film || e.target.closest("[data-close-film]")) film.close();
-    });
-    film.addEventListener("close", () => player.pause());
-    addEventListener("pagehide", () => film.close());
-    document.addEventListener("visibilitychange", () => { if (document.hidden) player.pause(); });
-  }
 }
 
 // Open the correct section on direct, in-page and history navigation.

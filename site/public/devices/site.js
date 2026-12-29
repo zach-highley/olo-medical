@@ -1,4 +1,4 @@
-// Generated from playback.js, recovery.mjs and tour-player.mjs.
+// Generated from playback.js and tour-player.mjs.
 // A few WebKit decoders stop on frame one with the entire file in memory.
 // Moving less than a frame can leave the decoder on the identical image.
 // Cross the first frame boundary only if the entire film has already arrived.
@@ -83,31 +83,6 @@ export function watchStart(video) {
   video.closest?.("dialog")?.addEventListener("close", reset);
   document.addEventListener("visibilitychange", arm);
   arm();
-}
-
-if (typeof document !== "undefined") {
-  // The film dialogs on the scrolling tour have their own retry budget.
-  for (const video of document.querySelectorAll("video")) {
-    if (!video.closest(".story dialog, .family dialog")) watchStart(video);
-  }
-}
-
-
-// Keep the poster and the original film URL usable even on a bad connection.
-// Discard callbacks when the visitor scrolls away or changes direction.
-export function readSheet(image, url, current, ready, fail) {
-  let retried = false;
-  image.decoding = "async";
-  image.onload = () => { if (current()) ready(); };
-  image.onerror = () => {
-    if (!current()) return;
-    if (retried) return fail();
-    retried = true;
-    setTimeout(() => {
-      if (current()) image.src = url + "?retry=1";
-    }, 360);
-  };
-  image.src = url;
 }
 
 // Some browsers stop requesting bytes without a stalled or error event.
@@ -196,16 +171,6 @@ export function filmControl(dialog, video, direct) {
   };
 }
 
-// The story and device clips have direct links until enhancement succeeds.
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-const saver = Boolean(navigator.connection?.saveData);
-const header = document.querySelector("header");
-const introPanel = document.querySelector("#intro");
-const dialog = document.querySelector(".cinema");
-const clips = [...document.querySelectorAll(".routine")];
-const sections = [introPanel, document.querySelector("#family"), ...clips];
-const chapters = [...document.querySelectorAll(".chapters a")];
-
 function action(anchor, control) {
   anchor.setAttribute("role", "button");
   anchor.addEventListener("click", event => {
@@ -222,7 +187,7 @@ function action(anchor, control) {
 }
 
 // Some browsers wait for a viewer to choose captions, even with a default track.
-function captionsFor(video) {
+function captionsFor(dialog, video) {
   const cc = dialog.querySelector("[data-cc]");
   const source = video.querySelector("track");
   if (!cc || !source?.track) return;
@@ -238,7 +203,7 @@ function captionsFor(video) {
   cc.hidden = source.readyState === source.ERROR;
 }
 
-function cinema() {
+function cinema(dialog, onOpen, onClose) {
   if (!dialog.showModal) return;
   const button = document.querySelector("[data-watch]");
   const video = dialog.querySelector("video");
@@ -256,7 +221,7 @@ function cinema() {
     if (video.getAttribute("src") !== url) video.setAttribute("src", url);
     direct.setAttribute("href", url);
     open();
-    update();
+    onOpen?.();
   });
   function closeFilm() {
     // The close event can arrive a frame after the transcript is visible.
@@ -265,21 +230,42 @@ function cinema() {
   }
   dialog.querySelector("[autofocus]").addEventListener("click", closeFilm);
   dialog.addEventListener("cancel", () => video.pause());
-  captionsFor(video);
+  captionsFor(dialog, video);
   dialog.querySelector("[data-read]").addEventListener("click", () => {
     closeFilm();
-    document.querySelector("#transcript").open = true;
+    const transcript = document.querySelector("#transcript");
+    if (transcript) transcript.open = true;
   });
   dialog.addEventListener("click", e => {
     if (e.target !== dialog) return;
     const r = dialog.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeFilm();
   });
-  dialog.addEventListener("close", queueUpdate);
+  if (onClose) dialog.addEventListener("close", onClose);
+  addEventListener("pagehide", () => { if (dialog.open) closeFilm(); });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) video.pause();
   });
 }
+
+if (typeof document !== "undefined") {
+  // The large film handles its own startup, captions and retries.
+  for (const video of document.querySelectorAll("video")) {
+    if (!video.closest(".cinema, .family dialog")) watchStart(video);
+  }
+  const featured = document.querySelector(".patient-film .cinema");
+  if (featured) cinema(featured);
+}
+
+// The story and device clips have direct links until enhancement succeeds.
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const saver = Boolean(navigator.connection?.saveData);
+const header = document.querySelector("header");
+const introPanel = document.querySelector("#intro");
+const dialog = document.querySelector(".cinema");
+const clips = [...document.querySelectorAll(".routine")];
+const sections = [introPanel, document.querySelector("#family"), ...clips];
+const chapters = [...document.querySelectorAll(".chapters a")];
 
 function switches() {
   const groups = document.querySelectorAll(".switch");
@@ -486,7 +472,7 @@ function queueUpdate() {
 }
 
 switches();
-cinema();
+cinema(dialog, update, queueUpdate);
 requestPlayback();
 addEventListener("scroll", queueUpdate, { passive: true });
 addEventListener("resize", queueUpdate);

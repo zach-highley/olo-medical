@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { filmControl, readSheet } from "../recovery.mjs";
+import { filmControl } from "../public/edition/playback.js";
+import { readSheet } from "../recovery.mjs";
 
 function fixture(t) {
   t.mock.timers.enable({ apis: ["setTimeout"] });

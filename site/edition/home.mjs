@@ -1,4 +1,5 @@
-import { devices } from "../tour.mjs";
+import { devices, images } from "../tour.mjs";
+import { cinemaDialog, watch } from "./coffee.mjs";
 import { arrow, play } from "./navigation.mjs";
 import { render, sections, fold } from "./parts.mjs";
 
@@ -45,20 +46,14 @@ const start = `<section class="opening" aria-labelledby="headline">
 </section>`;
 
 const story = `<section id="example" class="patient-film">
-  <img loading="lazy" src="/assets/heart.webp" alt="Thomas fastening his shirt in the morning" width="1921" height="819">
+  <img loading="lazy" src="${images.opening}" alt="Mia and her dad laughing over coffee" width="1122" height="1402">
   <div class="story-words">
-    <p class="label">Thomas’s story</p>
-    <h2>More steps.<br>Still tired.</h2>
-    <a class="solid" data-story href="/heart/#call">${play} Watch 45 seconds</a>
+    <p class="label">Dad in North Carolina · Mia in San Francisco</p>
+    <h2>5:15 am.<br>It’s Dad.</h2>
+    <a class="solid" data-story ${watch}>${play} Watch their story <span>1:00</span></a>
+    <p class="honest">Fictional story · Includes future concepts</p>
   </div>
-  <dialog class="top-film" aria-label="Thomas’s fictional call">
-    <button type="button" data-close-film aria-label="Close film" autofocus>×</button>
-    <video width="1200" height="1500" controls playsinline preload="none" aria-label="Thomas’s check-in and his call to the surgery team">
-      <source src="/assets/the-call.mp4" type="video/mp4">
-      <track kind="descriptions" src="/assets/the-call.vtt" srclang="en" label="English">
-    </video>
-    <a href="/heart/#call">Read the five steps ${arrow}</a>
-  </dialog>
+  ${cinemaDialog("/devices#transcript")}
 </section>`;
 
 const showroom = `<section id="designs" class="horizon" aria-labelledby="designs-title">

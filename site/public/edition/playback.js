@@ -84,9 +84,174 @@ export function watchStart(video) {
   arm();
 }
 
-if (typeof document !== "undefined") {
-  // The film dialogs on the scrolling tour have their own retry budget.
-  for (const video of document.querySelectorAll("video")) {
-    if (!video.closest(".story dialog, .family dialog")) watchStart(video);
+// Some browsers stop requesting bytes without a stalled or error event.
+// Give the player a fresh request once at startup. A mid-film interruption
+// must never rewind playback. Always keep a direct link after a failed retry.
+export function filmControl(dialog, video, direct) {
+  let retried = false;
+  let nudged = false;
+  let timer;
+  let visit = 0;
+  let original = video.getAttribute("src");
+  const clear = () => clearTimeout(timer);
+  function fail() {
+    clear();
+    if (dialog.open) direct.hidden = false;
   }
+  function watch() {
+    clear();
+    if (dialog.open && !document.hidden && !video.paused && !video.ended) {
+      // A buffered decoder needs no network grace period. Leave a slower
+      // connection time to fetch the first bytes before a single fresh load.
+      timer = setTimeout(recover, bufferedStart(video) ? 1500 : 6000);
+    }
+  }
+  function play() {
+    const id = visit;
+    video.play().catch(error => {
+      if (id === visit && error.name !== "AbortError") fail();
+    });
+    watch();
+  }
+  function recover() {
+    clear();
+    if (!dialog.open || document.hidden || video.paused || video.ended) return;
+    if (video.currentTime >= 0.15) return fail();
+
+    if (!nudged && resumeBuffered(video)) {
+      nudged = true;
+      watch();
+      return;
+    }
+    if (retried) return fail();
+    retried = true;
+    nudged = false;
+    // Avoid reusing a stuck partial response in the media loader.
+    video.setAttribute("src", original + "?retry=1");
+    video.load();
+    play();
+  }
+  video.addEventListener("stalled", () => {
+    if (video.readyState < video.HAVE_FUTURE_DATA) recover();
+  });
+  video.addEventListener("waiting", watch);
+  video.addEventListener("loadeddata", watch);
+  video.addEventListener("play", watch);
+  video.addEventListener("playing", () => { direct.hidden = true; watch(); });
+  video.addEventListener("timeupdate", () => {
+    if (video.currentTime > 0.15 && video.readyState >= video.HAVE_FUTURE_DATA) {
+      direct.hidden = true;
+      clear();
+    }
+  });
+  video.addEventListener("pause", () => { if (video.paused) clear(); });
+  video.addEventListener("ended", clear);
+  video.addEventListener("error", fail);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) clear();
+    else if (video.readyState < video.HAVE_FUTURE_DATA || video.currentTime < 0.15) watch();
+  });
+  dialog.addEventListener("close", () => {
+    visit++;
+    clear();
+    video.pause();
+    if (retried) video.setAttribute("src", original);
+    else video.currentTime = 0;
+  });
+  return () => {
+    // The story chooses a new cut between visits if the screen has rotated.
+    original = video.getAttribute("src");
+    visit++;
+    retried = false;
+    nudged = false;
+    direct.hidden = true;
+    dialog.showModal();
+    play();
+  };
+}
+
+function action(anchor, control) {
+  anchor.setAttribute("role", "button");
+  anchor.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    control();
+  });
+  anchor.addEventListener("keydown", event => {
+    if (event.key === " ") {
+      event.preventDefault();
+      control();
+    }
+  });
+}
+
+// Some browsers wait for a viewer to choose captions, even with a default track.
+function captionsFor(dialog, video) {
+  const cc = dialog.querySelector("[data-cc]");
+  const source = video.querySelector("track");
+  if (!cc || !source?.track) return;
+  const sync = () => cc.setAttribute("aria-pressed", String(source.track.mode === "showing"));
+  cc.addEventListener("click", () => {
+    source.track.mode = source.track.mode === "showing" ? "disabled" : "showing";
+    sync();
+  });
+  video.textTracks.addEventListener("change", sync);
+  video.addEventListener("loadedmetadata", sync);
+  source.addEventListener("error", () => { cc.hidden = true; });
+  sync();
+  cc.hidden = source.readyState === source.ERROR;
+}
+
+function cinema(dialog, onOpen, onClose) {
+  if (!dialog.showModal) return;
+  const button = document.querySelector("[data-watch]");
+  const video = dialog.querySelector("video");
+  const direct = dialog.querySelector(".direct");
+  const wide = button.getAttribute("href");
+  const portrait = matchMedia("(orientation: portrait)");
+  const open = filmControl(dialog, video, direct);
+  const choose = () => button.setAttribute("href", portrait.matches ? button.dataset.portrait : wide);
+  choose();
+  portrait.addEventListener("change", choose);
+  action(button, () => {
+    if (dialog.open) return;
+    const url = button.getAttribute("href");
+    dialog.toggleAttribute("data-tall", portrait.matches);
+    if (video.getAttribute("src") !== url) video.setAttribute("src", url);
+    direct.setAttribute("href", url);
+    open();
+    onOpen?.();
+  });
+  function closeFilm() {
+    // The close event can arrive a frame after the transcript is visible.
+    video.pause();
+    dialog.close();
+  }
+  dialog.querySelector("[autofocus]").addEventListener("click", closeFilm);
+  dialog.addEventListener("cancel", () => video.pause());
+  captionsFor(dialog, video);
+  dialog.querySelector("[data-read]").addEventListener("click", () => {
+    closeFilm();
+    const transcript = document.querySelector("#transcript");
+    if (transcript) transcript.open = true;
+  });
+  dialog.addEventListener("click", e => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeFilm();
+  });
+  if (onClose) dialog.addEventListener("close", onClose);
+  addEventListener("pagehide", () => { if (dialog.open) closeFilm(); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) video.pause();
+  });
+}
+
+if (typeof document !== "undefined") {
+  // The large film handles its own startup, captions and retries.
+  for (const video of document.querySelectorAll("video")) {
+    if (!video.closest(".cinema, .family dialog")) watchStart(video);
+  }
+  const featured = document.querySelector(".patient-film .cinema");
+  if (featured) cinema(featured);
 }

@@ -22,6 +22,19 @@ test("the story connects two homes and compares both stages of care", () => {
   assert.match(html, /href="\/for\/patients\/#family"/);
 });
 
+test("the homepage offers the same film and keeps the practice call on Heart", () => {
+  const home = bytes("index.html").toString();
+  const once = page => page.match(/<dialog [^>]*class="cinema">[\s\S]*?<\/dialog>/)[0];
+  assert.equal(once(home).replace("/devices#transcript", "#transcript"), once(html));
+  assert.match(home, /data-watch data-portrait="\/devices\/media\/film\/coffee-phone.mp4"/);
+  assert.match(home, /href="\/devices\/media\/film\/coffee.mp4" data-watch/);
+  assert.match(home, /Fictional story · Includes future concepts/);
+  assert.doesNotMatch(once(home), /autoplay|preload="auto"/);
+  assert.match(bytes("heart/index.html").toString(), /src="\/assets\/the-call.mp4"/);
+  assert.match(home, /href="#example-call"/);
+  assert.match(home, /href="#example-chat"/);
+});
+
 test("all four patient requests are short and the same follow-up appears in the story", () => {
   const patients = bytes("for/patients/index.html").toString();
   const drafts = Array.from(patients.matchAll(/<p class="draft-text">([^<]+)<\/p>/g), match => match[1]);

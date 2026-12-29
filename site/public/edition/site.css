@@ -155,7 +155,34 @@ body > .skip:focus { z-index: 80; }
 }
 @media (max-height: 35em) { :root { --bar-height: 3rem; } }
 @media print {
-  .olo-top.mast, .olo-foot, .quick-links, .top-film { display: none !important; }
+  .olo-top.mast, .olo-foot, .quick-links, .cinema { display: none !important; }
   .read-more > summary { display: none; }
 }
 .direct-film { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; }
+
+/* Coffee’s on me on the homepage and the devices page. */
+.cinema {
+  --room: calc(100dvh - 52px); --fit: calc(var(--room) * 16 / 9);
+  width: min(100%, var(--fit), 100rem); min-width: min(100%, 18rem);
+  margin: auto; padding: 0; border: none; background: #061618; color: #fff;
+  max-width: 100%; max-height: 100dvh; overflow: auto;
+}
+/* Keep the controls wide enough for a thumb when a portrait film rotates. */
+.cinema[data-tall] { --fit: calc(var(--room) * 9 / 16) }
+.cinema:has(.direct:not([hidden])) { --room: calc(100dvh - 96px) }
+.cinema::backdrop { background: #010b0df2 }
+html:has(.cinema[open]) { overflow: hidden }
+.cinema [hidden] { display: none !important }
+.cinema-bar { display: flex; align-items: center; min-height: 48px; justify-content: space-between; padding-inline: 1rem .25rem }
+.cinema-bar button { padding: 0; border: 0; background: transparent; cursor: pointer; color: inherit; flex-shrink: 0; width: 48px; height: 48px; font: 400 2.5rem/1 Atkinson, sans-serif }
+.cinema-bar a { margin-right: auto }
+.cinema-bar button[data-cc] { min-width: 50px; margin-right: .5rem; font: 650 .92rem/1 Atkinson, sans-serif }
+.cinema-bar [data-cc] span { border: 2px solid; border-radius: .34rem; padding: .13rem .32rem }
+.cinema-bar [data-cc][aria-pressed=true] span { background: #d5f9ed; border-color: #d5f9ed; color: var(--frame-ink) }
+.cinema :focus-visible { outline: 3px solid #adf7e4; outline-offset: -3px }
+.cinema-bar a, .cinema .direct { color: inherit; text-decoration: none; display: flex; align-items: center; min-height: 44px }
+.cinema-bar a:hover { text-decoration: underline }
+.cinema .direct { justify-content: center; text-decoration: underline }
+.cinema video { display: block; width: 100%; max-width: var(--fit); margin-inline: auto; height: auto; aspect-ratio: 16/9; background: #030808 }
+.cinema[data-tall] video { aspect-ratio: 9/16 }
+.cinema video::cue { font-family: Atkinson, system-ui; color: #fff; background: #03141ce8 }

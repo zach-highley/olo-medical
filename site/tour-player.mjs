@@ -8,81 +8,6 @@ const clips = [...document.querySelectorAll(".routine")];
 const sections = [introPanel, document.querySelector("#family"), ...clips];
 const chapters = [...document.querySelectorAll(".chapters a")];
 
-function action(anchor, control) {
-  anchor.setAttribute("role", "button");
-  anchor.addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    control();
-  });
-  anchor.addEventListener("keydown", event => {
-    if (event.key === " ") {
-      event.preventDefault();
-      control();
-    }
-  });
-}
-
-// Some browsers wait for a viewer to choose captions, even with a default track.
-function captionsFor(video) {
-  const cc = dialog.querySelector("[data-cc]");
-  const source = video.querySelector("track");
-  if (!cc || !source?.track) return;
-  const sync = () => cc.setAttribute("aria-pressed", String(source.track.mode === "showing"));
-  cc.addEventListener("click", () => {
-    source.track.mode = source.track.mode === "showing" ? "disabled" : "showing";
-    sync();
-  });
-  video.textTracks.addEventListener("change", sync);
-  video.addEventListener("loadedmetadata", sync);
-  source.addEventListener("error", () => { cc.hidden = true; });
-  sync();
-  cc.hidden = source.readyState === source.ERROR;
-}
-
-function cinema() {
-  if (!dialog.showModal) return;
-  const button = document.querySelector("[data-watch]");
-  const video = dialog.querySelector("video");
-  const direct = dialog.querySelector(".direct");
-  const wide = button.getAttribute("href");
-  const portrait = matchMedia("(orientation: portrait)");
-  const open = filmControl(dialog, video, direct);
-  const choose = () => button.setAttribute("href", portrait.matches ? button.dataset.portrait : wide);
-  choose();
-  portrait.addEventListener("change", choose);
-  action(button, () => {
-    if (dialog.open) return;
-    const url = button.getAttribute("href");
-    dialog.toggleAttribute("data-tall", portrait.matches);
-    if (video.getAttribute("src") !== url) video.setAttribute("src", url);
-    direct.setAttribute("href", url);
-    open();
-    update();
-  });
-  function closeFilm() {
-    // The close event can arrive a frame after the transcript is visible.
-    video.pause();
-    dialog.close();
-  }
-  dialog.querySelector("[autofocus]").addEventListener("click", closeFilm);
-  dialog.addEventListener("cancel", () => video.pause());
-  captionsFor(video);
-  dialog.querySelector("[data-read]").addEventListener("click", () => {
-    closeFilm();
-    document.querySelector("#transcript").open = true;
-  });
-  dialog.addEventListener("click", e => {
-    if (e.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeFilm();
-  });
-  dialog.addEventListener("close", queueUpdate);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) video.pause();
-  });
-}
-
 function switches() {
   const groups = document.querySelectorAll(".switch");
   const versions = document.querySelectorAll("[data-version]");
@@ -288,7 +213,7 @@ function queueUpdate() {
 }
 
 switches();
-cinema();
+cinema(dialog, update, queueUpdate);
 requestPlayback();
 addEventListener("scroll", queueUpdate, { passive: true });
 addEventListener("resize", queueUpdate);
