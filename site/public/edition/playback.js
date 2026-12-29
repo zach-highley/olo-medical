@@ -203,6 +203,11 @@ function captionsFor(dialog, video) {
   source.addEventListener("error", () => { cc.hidden = true; });
   sync();
   cc.hidden = source.readyState === source.ERROR;
+  return () => {
+    if (source.default) source.track.mode = "showing";
+    // WebKit dispatches change later. Expose the right choice on this click.
+    sync();
+  };
 }
 
 function cinema(dialog, onOpen, onClose) {
@@ -213,8 +218,7 @@ function cinema(dialog, onOpen, onClose) {
   const wide = button.getAttribute("href");
   const portrait = matchMedia("(orientation: portrait)");
   const open = filmControl(dialog, video, direct);
-  const track = video.querySelector("track[default]");
-  let firstVisit = true;
+  let initialCaptions = captionsFor(dialog, video);
   const choose = () => button.setAttribute("href", portrait.matches ? button.dataset.portrait : wide);
   choose();
   portrait.addEventListener("change", choose);
@@ -227,8 +231,8 @@ function cinema(dialog, onOpen, onClose) {
     open();
     // Begin with captions even when WebKit defers its default track.
     // Leave later visits alone so someone can choose to turn them off.
-    if (firstVisit && track?.track) track.track.mode = "showing";
-    firstVisit = false;
+    initialCaptions?.();
+    initialCaptions = undefined;
     onOpen?.();
   });
   function closeFilm() {
@@ -238,7 +242,6 @@ function cinema(dialog, onOpen, onClose) {
   }
   dialog.querySelector("[autofocus]").addEventListener("click", closeFilm);
   dialog.addEventListener("cancel", () => video.pause());
-  captionsFor(dialog, video);
   dialog.querySelector("[data-read]").addEventListener("click", () => {
     closeFilm();
     const transcript = document.querySelector("#transcript");

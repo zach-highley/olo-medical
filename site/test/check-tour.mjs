@@ -12,14 +12,21 @@ const files = ["/nav.js", "/edition/site.css", "/edition/scale-example.mp3", ...
 async function film(page, interact) {
   const story = page.locator(".cinema video");
   assert.equal(await story.evaluate(v => v.paused && !v.autoplay), true);
+  await page.evaluate(() => {
+    document.querySelector("[data-watch]").addEventListener("click", () => {
+      const caption = document.querySelector(".cinema [data-cc]");
+      window.firstCC = [document.querySelector(".cinema track").track.mode, caption.getAttribute("aria-pressed")];
+    }, { once: true });
+  });
   await interact("[data-watch]");
+  assert.deepEqual(await page.evaluate(() => window.firstCC), ["showing", "true"]);
   await page.waitForFunction(() => {
     const v = document.querySelector(".cinema video");
     return v.closest("dialog").open && v.currentTime > .2 && !v.paused;
   });
   const cc = page.locator("[data-cc]");
   await cc.waitFor();
-  if (await cc.getAttribute("aria-pressed") === "false") await interact("[data-cc]");
+  assert.equal(await cc.getAttribute("aria-pressed"), "true");
   await page.waitForFunction(() => document.querySelector("track").readyState === 2 &&
     document.querySelector("track").track.mode === "showing");
   const result = await story.evaluate(v => {
