@@ -12,6 +12,7 @@ The four custom devices are design studies. The illustrations show intended use.
 - [Practice a call with Thomas](https://olomedical.com/heart/#call) or [read one of Dad’s texts](https://olomedical.com/for/patients/#family).
 - Use the [gallery](https://olomedical.com/devices/notes) for stills, films and 3D controls.
 - On the wristband page, tap a number for an explanation. Print the page to keep all three explanations.
+- See [Dad’s new screen, the film and the public checks](reports/coffee/), including the slow connection and 200% text tests.
 - Find the [current edit and credits](site/film/coffee/) and the [earlier illustrated film and production checks](reports/five-fifteen).
 - The [earlier 3D tour report](reports/at-home.md) documents a previous release.
 - See the [design research](reports/design-research.md), [rendering process](site/render) and [Band development checks](band).
