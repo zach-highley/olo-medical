@@ -69,7 +69,7 @@ async function visit([engine, profile, origin, mbps]) {
     await page.waitForFunction(() => document.querySelector("track").track.activeCues?.length);
     await page.waitForFunction(() => window.oloTest.storyFrame && document.querySelector("dialog video").currentTime > 2);
     const actual = await page.locator("dialog video").evaluate(v => [v.videoWidth, v.videoHeight, v.duration, v.textTracks[0].cues.length]);
-    assert.deepEqual(actual, [1080, 1920, 45, 18]);
+    assert.deepEqual(actual, [1080, 1920, 60, 19]);
     await page.locator("dialog [autofocus]").tap();
     await page.waitForFunction(() => document.querySelector("dialog video").paused);
     await page.locator('.chapters [href="#family"]').tap();

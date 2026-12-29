@@ -22,6 +22,24 @@ test("the story connects two homes and compares both stages of care", () => {
   assert.match(html, /href="\/for\/patients\/#family"/);
 });
 
+test("all four patient requests are short and the same follow-up appears in the story", () => {
+  const patients = bytes("for/patients/index.html").toString();
+  const drafts = Array.from(patients.matchAll(/<p class="draft-text">([^<]+)<\/p>/g), match => match[1]);
+  assert.deepEqual(drafts, [
+    "Can we make a call together? I need help taking notes.",
+    "Can you help me follow up on my call?",
+    "Can you help me connect my wristband to my phone?",
+    "Could you call me? I’d like some company.",
+  ]);
+  assert.ok(html.includes(drafts[1]));
+  assert.equal(patients.match(/class="family-example">/g).length, 1);
+  assert.match(patients, /Nothing is sent/);
+  assert.match(patients, /Call or ask for help/);
+  assert.match(patients, /Ask family or a friend/);
+  assert.match(patients, /In a US emergency, call 911/);
+  assert.doesNotMatch(patients, /sit with me while I make|make sure I have the next step/);
+});
+
 test("a visitor can read the entire narrated story without audio or scripts", () => {
   const cues = bytes(stem + ".vtt").toString().trim().split("\n\n");
   assert.equal(cues.shift(), "WEBVTT");
@@ -54,6 +72,8 @@ test("a visitor can read the entire narrated story without audio or scripts", ()
 });
 
 test("the filmed opening is separate from the uninterrupted app recording", () => {
+  assert.match(html, /together\.webp" width="1122" height="1402" fetchpriority="high"/);
+  assert.ok(bytes("devices/media/img/together.webp").length < 135_000);
   assert.match(html, /iPhone Simulator · Sample data/);
   assert.match(html, /<video muted playsinline aria-hidden="true" preload="none" data-intro="[^"]+morning.mp4"/);
   assert.match(html, /<details class="idea">\s*<summary>Family view · Concept only/);

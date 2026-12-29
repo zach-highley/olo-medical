@@ -3,10 +3,11 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { mast, footer, arrow, play } from "./edition/navigation.mjs";
 import { esc, icon } from "./media.mjs";
+import { requests } from "./edition/requests.mjs";
 import { devices, family, film, portraitFilm, preview, requestFilm, captions, images } from "./tour.mjs";
 
 const here = path => fileURLToPath(new URL(path, import.meta.url));
-const request = "Can you help me follow up on my call?";
+const request = requests.get("Help me follow up");
 const chapters = `<nav class="chapters" aria-label="Story and devices">
   <a href="#intro">Story</a><a href="#family">Family</a>
   ${devices.map(d => `<a href="#${d.id}">${d.name}</a>`).join("")}
@@ -36,13 +37,13 @@ const transcript = script.map(part => part.note ? `<p>${esc(part.note)}</p>`
 
 const intro = `<section class="feature story" id="intro" aria-labelledby="headline">
   <div class="opening-shot">
-    <img src="${images.opening}" width="1280" height="1000" fetchpriority="high" alt="A hand holds a phone showing Thomas’s plan in Olo Heart">
+    <img src="${images.opening}" width="1122" height="1402" fetchpriority="high" alt="Dad and Mia laughing together over coffee">
     <video muted playsinline aria-hidden="true" preload="none" data-intro="${preview}"></video>
   </div>
   <div class="opening">
     <p class="eyebrow">Olo Heart · Fictional story</p>
     <h1 id="headline">“Coffee’s <span>on me.”</span></h1>
-    <p>Dad’s home after heart bypass in North Carolina. His daughter picks up in San Francisco at 5:15 am.</p>
+    <p>Dad’s home after bypass in North Carolina. In San Francisco, Mia picks up at 5:15 am.</p>
     <div class="actions">
       <a class="solid" href="${film}" data-watch data-portrait="${portraitFilm}">${play} Watch their story <span>1:00</span></a>
       <a href="#message">See his text ${icon("down")}</a>
@@ -70,7 +71,7 @@ const before = `<div data-version="before" class="moment">
   </div>
   <div class="steps">
     <h3>Before surgery</h3>
-    <p>She keeps meaning to ask who’ll drive Dad home.</p>
+    <p>Who’s driving Dad home? She forgot to ask.</p>
     <h3>Four days home</h3>
     <p>She hangs up wondering what “fine” means.</p>
   </div>
@@ -83,9 +84,9 @@ const after = `<div data-version="after" class="moment">
   </div>
   <div class="steps">
     <h3>Before surgery</h3>
-    <p>They go through Dad’s plan together. Her brother will drive. She’ll take the morning calls.</p>
+    <p>They open Dad’s plan. Her brother will drive. Mia will call each morning.</p>
     <h3>Four days home</h3>
-    <p>Dad checks “Tired.” He asks his daughter to help him follow up, and she calls his surgery team.</p>
+    <p>Dad taps “Tired” and asks Mia for help. She calls his surgery team.</p>
     <a class="more" href="/heart/#check-in">Try the check-in ${arrow}</a>
   </div>
 </div>`;
@@ -117,18 +118,18 @@ const familyStory = `<section id="family" class="distance" aria-labelledby="near
     <div>
       <p class="eyebrow">Olo Heart · Private testing</p>
       <h2 id="near">What can she see?</h2>
-      <p>Only his text. Dad reviews it in Messages and decides whether to send it. No remote monitoring or automatic alerts. The shared check-in in the film is a concept.</p>
-      <a class="more" href="/for/patients/#family">See Dad’s choices ${arrow}</a>
+      <p>Only his text. Dad checks it in Messages and decides whether to send. No remote monitoring or automatic alerts.</p>
+      <a class="more" href="/for/patients/#family">Try a sample text ${arrow}</a>
       <details class="idea">
       <summary>Family view · Concept only</summary>
       <h3>What if Dad could share a check-in?</h3>
       <div class="phone">
         <p>Her phone · San Francisco</p>
-        <p class="clock">5:06 am</p>
+        <p class="clock">5:15 am</p>
         <div class="preview" aria-live="polite" aria-atomic="true">
           <div class="initial" aria-hidden="true"></div>
-          <p data-note="8:06 am · “Could you join my call with the nurse?”">
-            <strong>Dad · North Carolina</strong><span data-sample>Checked in at 8:06 am.</span>
+          <p data-note="8:15 am · “Could you join my call with the nurse?”">
+            <strong>Dad · North Carolina</strong><span data-sample>Checked in at 8:15 am.</span>
           </p>
         </div>
       </div>
@@ -136,7 +137,7 @@ const familyStory = `<section id="family" class="distance" aria-labelledby="near
         <button data-share="time" aria-pressed="true">Time only</button>
         <button data-share="note" aria-pressed="false">Add his note</button>
       </div>
-      <p class="fine">Dad would decide what she sees. This isn’t in the app.</p>
+      <p class="fine">The shared check-in in the film is a future idea. It isn’t in the app.</p>
       </details>
     </div>
     <figure class="app-recording">

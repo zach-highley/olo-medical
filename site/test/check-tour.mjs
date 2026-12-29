@@ -78,7 +78,7 @@ async function compare(page, interact) {
   assert.match(await page.locator(".phone").innerText(), /San Francisco/);
   const text = page.locator("[data-sample]");
   const height = await page.locator(".preview").evaluate(e => e.offsetHeight);
-  for (const [key, expected] of [["note", /join my call with the nurse/], ["time", /8:06 am/]]) {
+  for (const [key, expected] of [["note", /join my call with the nurse/], ["time", /8:15 am/]]) {
     await interact("[data-share=" + key + "]");
     assert.match(await text.textContent(), expected);
     assert.equal(await page.locator(".preview").evaluate(e => e.offsetHeight), height);

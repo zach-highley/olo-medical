@@ -192,7 +192,9 @@ const openingShot = introPanel.querySelector("[data-intro]");
 const picker = document.querySelector(".app-recording video");
 let canStart = !saver && !reduced.matches && ["", "#intro"].includes(location.hash);
 openingShot.addEventListener("playing", () => openingShot.classList.add("visible"));
-openingShot.addEventListener("error", () => openingShot.classList.remove("visible"));
+for (const event of ["ended", "error", "pause"]) {
+  openingShot.addEventListener(event, () => openingShot.classList.remove("visible"));
+}
 function opening(visible) {
   if (!visible || reduced.matches) {
     openingShot.pause();

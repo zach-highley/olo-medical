@@ -92,12 +92,12 @@ export const requestFilm = feature("his-request");
 export const captions = film.replace(/mp4$/, "vtt");
 const picture = name => `/devices/media/img/${name}.webp`;
 export const images = {
-  opening: picture("morning"), before: picture("first-call"),
+  opening: picture("together"), before: picture("first-call"),
   after: picture("written-down"), request: picture("his-request"),
 };
 
 // Earlier films remain available at their original URLs for older links.
-const earlier = [feature("five-fifteen"), "/devices/media/film/five-fifteen.vtt",
+const earlier = [picture("morning"), feature("five-fifteen"), "/devices/media/film/five-fifteen.vtt",
   feature("their-call"), feature("their-call-phone"), "/devices/media/film/their-call.vtt",
   ...["carolina", "sanfrancisco", "papers", "pen"].map(picture)];
 export const mediaPaths = [

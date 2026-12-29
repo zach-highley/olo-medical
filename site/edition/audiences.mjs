@@ -1,5 +1,6 @@
 import { element, fold, menu, render, sections, swap } from "./parts.mjs";
 import { arrow } from "./navigation.mjs";
+import { forFamily } from "./requests.mjs";
 
 const edit = (panel, title, copy) => {
   const head = swap(panel, "<h1", old => old.replace(/>[\s\S]*</, ">" + title + "<"));
@@ -19,7 +20,7 @@ function patient([hero, safety, night, weight, wrist, activities, call, week, fa
     fold("Checking your weight", weight),
     fold("Making a note for your call", activities + call),
     fold("Taking your week to a visit", week),
-    fold("Asking family to help", family),
+    fold("Asking family to help", forFamily(family)),
     backup, dialog,
   ];
 }
