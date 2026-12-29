@@ -211,7 +211,7 @@
 }
 .story-words { width: var(--rail); margin-inline: auto; padding-block: 4rem; }
 .home .patient-film h2 { font-size: clamp(3.65rem, 7.6vw, 8rem); }
-.story-words .label { max-width: 21ch; line-height: 1.24; text-wrap: balance; }
+.story-words .label { max-width: 24ch; line-height: 1.24; text-wrap: balance; }
 .home .story-words .honest { color: #d1e7e5; text-wrap: balance; max-width: 35vw; }
 .home .patient-film .solid { color: #071f25; background: #fff; }
 .home .patient-film .solid:hover { background: #d8ffef; }

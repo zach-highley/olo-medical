@@ -41,6 +41,26 @@ test("silent startup stall gets one fresh range request and a direct fallback", 
   assert.equal(video.loads, 1);
 });
 
+test("a delayed close event cannot pause a new visit to the same film", t => {
+  const { video, dialog, fire, start, close, direct, original } = fixture(t);
+  video.currentTime = 8;
+  video.pause();
+  dialog.open = false;
+  // The browser queues the old close event for the next rendering frame.
+  start();
+  assert.equal(video.currentTime, 0);
+  video.currentTime = .4;
+  fire(dialog, "close");
+  assert.equal(dialog.open, true);
+  assert.equal(video.paused, false);
+  assert.equal(video.currentTime, .4);
+  assert.equal(video.src, original);
+  assert.equal(direct.hidden, true);
+  close();
+  assert.equal(video.paused, true);
+  assert.equal(video.currentTime, 0);
+});
+
 test("reopening in portrait retries the new file, including after an earlier retry", t => {
   const { video, start, close, fire } = fixture(t);
   fire(video, "stalled");

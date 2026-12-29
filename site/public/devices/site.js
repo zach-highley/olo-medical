@@ -153,6 +153,8 @@ export function filmControl(dialog, video, direct) {
     else if (video.readyState < video.HAVE_FUTURE_DATA || video.currentTime < 0.15) watch();
   });
   dialog.addEventListener("close", () => {
+    // A rapid reopen can beat the previous close event by a frame.
+    if (dialog.open) return;
     visit++;
     clear();
     video.pause();
@@ -162,6 +164,7 @@ export function filmControl(dialog, video, direct) {
   return () => {
     // The story chooses a new cut between visits if the screen has rotated.
     original = video.getAttribute("src");
+    if (video.currentTime > 0) video.currentTime = 0;
     visit++;
     retried = false;
     nudged = false;
@@ -211,6 +214,8 @@ function cinema(dialog, onOpen, onClose) {
   const wide = button.getAttribute("href");
   const portrait = matchMedia("(orientation: portrait)");
   const open = filmControl(dialog, video, direct);
+  const track = video.querySelector("track[default]");
+  let firstVisit = true;
   const choose = () => button.setAttribute("href", portrait.matches ? button.dataset.portrait : wide);
   choose();
   portrait.addEventListener("change", choose);
@@ -221,6 +226,10 @@ function cinema(dialog, onOpen, onClose) {
     if (video.getAttribute("src") !== url) video.setAttribute("src", url);
     direct.setAttribute("href", url);
     open();
+    // Begin with captions even when WebKit defers its default track.
+    // Leave later visits alone so someone can choose to turn them off.
+    if (firstVisit && track?.track) track.track.mode = "showing";
+    firstVisit = false;
     onOpen?.();
   });
   function closeFilm() {

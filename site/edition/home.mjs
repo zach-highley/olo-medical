@@ -48,7 +48,7 @@ const start = `<section class="opening" aria-labelledby="headline">
 const story = `<section id="example" class="patient-film">
   <img loading="lazy" src="${images.opening}" alt="Mia and her dad laughing over coffee" width="1122" height="1402">
   <div class="story-words">
-    <p class="label">Dad in North Carolina · Mia in San Francisco</p>
+    <p class="label">Dad’s in North Carolina.<br>Mia’s in San Francisco.</p>
     <h2>5:15 am.<br>It’s Dad.</h2>
     <a class="solid" data-story ${watch}>${play} Watch their story <span>1:00</span></a>
     <p class="honest">Fictional story · Includes future concepts</p>
