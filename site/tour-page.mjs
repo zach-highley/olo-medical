@@ -109,8 +109,8 @@ const familyStory = `<section id="family" class="distance" aria-labelledby="near
   <div class="wrap future">
     <div>
       <p class="eyebrow">Olo Heart · Private testing</p>
-      <h2 id="near">What can she see?</h2>
-      <p>Only his text. Dad checks it in Messages and decides whether to send. No remote monitoring or automatic alerts.</p>
+      <h2 id="near">What can Mia see?</h2>
+      <p>Only his text, if Dad sends it in Messages. No remote monitoring or automatic alerts.</p>
       <a class="more" href="/for/patients/#family">Try a sample text ${arrow}</a>
       <details class="idea">
       <summary>Family view · Concept only</summary>

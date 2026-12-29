@@ -6,7 +6,7 @@ export const watch = `href="${film}" data-watch data-portrait="${portraitFilm}"`
 export function cinemaDialog(transcript) {
   return `  <dialog aria-label="Coffee’s on me, a fictional story" class="cinema">
     <div class="cinema-bar">
-      <a href="${transcript}" data-read>Read the story</a>
+      <a href="${transcript}" data-read>Read story</a>
       <button type="button" data-cc aria-pressed="false" aria-label="English captions" hidden><span aria-hidden="true">CC</span></button>
       <button type="button" aria-label="Close film" data-close-film autofocus>×</button>
     </div>
