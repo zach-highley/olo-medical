@@ -20,7 +20,7 @@ main :is(a, button, summary, video) { scroll-margin-block: .85rem }
 [hidden] { display: none !important }
 body, h1, h2, h3, p, figure { margin: 0 }
 h1, h2, h3 { font-weight: 495; text-wrap: balance; line-height: .99; letter-spacing: -.05em }
-h2 { font-size: clamp(2.8rem, 5vw, 5.4rem) }
+h2 { font-size: min(19vw, clamp(2.8rem, 5vw, 5.4rem)) }
 a { color: inherit; text-decoration: none }
 button, summary { border: 0; font: inherit; color: inherit; padding: 0; background: transparent; cursor: pointer }
 :focus-visible { outline: 3px solid #00746a; outline-offset: 4px }
@@ -28,7 +28,8 @@ button, summary { border: 0; font: inherit; color: inherit; padding: 0; backgrou
 .fine { font-size: 1rem; line-height: 1.32; color: var(--sub) }
 .sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 .skip:focus { position: fixed; inset: 6px auto auto 8px; padding: .85rem; background: white }
-.wrap { width: var(--rail); margin-inline: auto }
+.wrap { width: var(--rail); margin-inline: auto; overflow-wrap: anywhere }
+.heading > *, .moment > *, .future > *, .film-pair > *, .preview p { min-width: 0 }
 .actions, .actions a, .links, .links a, .more, .readout, .details-link, .chapters, .heading, .switch {
   display: flex; align-items: center;
 }
@@ -36,6 +37,7 @@ button, summary { border: 0; font: inherit; color: inherit; padding: 0; backgrou
   width: fit-content; min-height: 44px; gap: .55rem; font-size: clamp(1rem, 1.3vw, 1.22rem);
   font-weight: 565; letter-spacing: -.012em; scroll-margin-block: .8rem;
 }
+.olo-top:has(.chapters) { container: chapters / inline-size }
 .chapters {
   justify-content: center; gap: clamp(.75rem, 3.5vw, 3.65rem); min-height: 46px;
   background: #f6f9f9; padding-inline: .65rem; flex-wrap: wrap; row-gap: 0;
@@ -85,6 +87,7 @@ button, summary { border: 0; font: inherit; color: inherit; padding: 0; backgrou
 /* Leave both versions readable if the switch cannot start. */
 .difference, .future, .label { padding-block: clamp(4rem, 7.5vw, 8.2rem) }
 .heading { flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; margin-bottom: clamp(2rem, 3.8vw, 4.2rem) }
+.difference, .idea { container: choices / inline-size }
 .switch { gap: .1rem; border-radius: 6rem; background: #edf2f2; padding: .24rem; width: fit-content; max-width: 100% }
 .switch button {
   padding: .6rem clamp(1rem, 1.6vw, 2rem); min-height: 46px; border-radius: 5rem; color: #234349;
@@ -236,7 +239,7 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
   .actions { justify-content: center; max-width: none; gap: .44rem 1.05rem; margin-top: 1.42rem }
   .solid { padding: .82rem 1rem }
   .actions a { gap: .34rem }
-  .moment, .future, .film-pair, .routine:nth-child(odd) .film-pair, .missing { grid-template-columns: 1fr; gap: 2rem }
+  .moment, .future, .film-pair, .routine:nth-child(odd) .film-pair, .missing { grid-template-columns: minmax(0, 1fr); gap: 2rem }
   .future, .difference { padding-block: 3.4rem }
   .heading { gap: 1.3rem; margin-bottom: 1.4rem }
   .future h2, .copy h2 { max-width: 18ch; margin-block: .5rem 1rem }
@@ -264,6 +267,20 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
   .switch button { padding-inline: .85rem }
   .idea .switch button { padding-inline: .7rem }
   .opening-shot { bottom: 13.25rem }
+}
+/* When text grows, keep all six chapters visible and leave room for each choice. */
+@container chapters (max-width: 19.5em) {
+  .chapters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 }
+  .chapters a { justify-content: center }
+}
+@container choices (max-width: 17em) {
+  .switch { flex-direction: column; align-items: stretch; width: 100%; border-radius: 1.25rem }
+  .switch button { border-radius: 1rem; padding-inline: .5rem }
+  .phone, .preview { padding: .5rem }
+  .initial { display: none }
+  .messages { margin: .5rem }
+  .messages p { padding: .65em }
+  .conversation { aspect-ratio: auto; padding-top: 4rem }
 }
 @media (max-height: 39em) and (orientation: portrait) {
   .feature { min-height: calc(100svh - var(--nav)) }

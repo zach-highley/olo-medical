@@ -212,6 +212,15 @@ function queueUpdate() {
   requestAnimationFrame(() => update());
 }
 
+// Text enlargement can put the chapters on two rows. Keep anchor targets
+// and keyboard focus below the full sticky header at either height.
+function measureHeader() {
+  document.documentElement.style.setProperty("--nav", header.offsetHeight + "px");
+  queueUpdate();
+}
+measureHeader();
+if (window.ResizeObserver) new ResizeObserver(measureHeader).observe(header);
+
 switches();
 cinema(dialog, update, queueUpdate);
 requestPlayback();

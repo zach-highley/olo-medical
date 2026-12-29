@@ -100,11 +100,11 @@ body > .skip:focus { z-index: 80; }
 .olo-top :focus-visible, .olo-foot :focus-visible { outline: 3px solid #008579; outline-offset: 3px; }
 .olo-foot :focus-visible { outline-color: #87f2de; }
 @media (max-width: 68em) {
-  :root { --bar-height: 3.875rem; --rail: min(91%, 88rem); }
-  .olo-bar { flex-wrap: wrap; gap: 0 .6rem; }
+  :root { --bar-height: min(3.875rem, 74px); --rail: min(91%, 88rem); }
+  .olo-bar { flex-wrap: wrap; gap: 0 min(.6rem, 3vw); }
   .olo-bar .olo-logo { margin-right: auto; }
-  .olo-bar .olo-setup { font-size: .975rem; min-height: 44px; padding: .45rem 1rem; }
-  .olo-logo svg { width: 4.125rem; }
+  .olo-bar .olo-setup { font-size: .975rem; min-height: 44px; padding: .45rem min(1rem, 4vw); white-space: nowrap; }
+  .olo-logo svg { width: min(4.125rem, 66px); }
   .js-nav .olo-bar [data-menu]:not([hidden]) {
     display: grid;
     place-items: center;
@@ -148,12 +148,12 @@ body > .skip:focus { z-index: 80; }
   :root:not(.js-nav) .olo-top.mast { position: relative; }
 }
 @media (max-width: 44em) {
-  .olo-end { grid-template-columns: 1fr 1fr; gap: 1.3rem 1rem; }
+  .olo-end { grid-template-columns: repeat(auto-fit, minmax(clamp(40%, 8rem, 100%), 1fr)); gap: 1.3rem 1rem; }
   .olo-limits { grid-column: 1/-1; }
   .olo-foot .olo-fine { column-gap: 1.3rem; }
   .olo-fine a:last-child { margin-left: 0; }
 }
-@media (max-height: 35em) { :root { --bar-height: 3rem; } }
+@media (max-height: 35em) { :root { --bar-height: min(3rem, 74px); } }
 @media print {
   .olo-top.mast, .olo-foot, .quick-links, .cinema { display: none !important; }
   .read-more > summary { display: none; }
@@ -173,10 +173,10 @@ body > .skip:focus { z-index: 80; }
 .cinema::backdrop { background: #010b0df2 }
 html:has(.cinema[open]) { overflow: hidden }
 .cinema [hidden] { display: none !important }
-.cinema-bar { display: flex; align-items: center; min-height: 48px; justify-content: space-between; padding-inline: 1rem .25rem }
-.cinema-bar button { padding: 0; border: 0; background: transparent; cursor: pointer; color: inherit; flex-shrink: 0; width: 48px; height: 48px; font: 400 2.5rem/1 Atkinson, sans-serif }
+.cinema-bar { display: flex; align-items: center; min-height: 48px; justify-content: space-between; padding-inline: min(1rem, 4vw) .25rem; gap: 4px }
+.cinema-bar button { padding: 0; border: 0; background: transparent; cursor: pointer; color: inherit; flex-shrink: 0; width: 48px; height: 48px; font: 400 min(2.5rem, 40px)/1 Atkinson, sans-serif }
 .cinema-bar a { margin-right: auto }
-.cinema-bar button[data-cc] { min-width: 50px; margin-right: .5rem; font: 650 .92rem/1 Atkinson, sans-serif }
+.cinema-bar button[data-cc] { min-width: 50px; width: auto; margin-right: 4px; font: 650 .92rem/1 Atkinson, sans-serif }
 .cinema-bar [data-cc] span { border: 2px solid; border-radius: .34rem; padding: .13rem .32rem }
 .cinema-bar [data-cc][aria-pressed=true] span { background: #d5f9ed; border-color: #d5f9ed; color: var(--frame-ink) }
 .cinema :focus-visible { outline: 3px solid #adf7e4; outline-offset: -3px }
