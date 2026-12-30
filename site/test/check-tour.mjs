@@ -120,6 +120,27 @@ async function routines(page, interact) {
   }
 }
 
+// Simulate a failed clip in this tab only. A keyboard user should still be
+// able to press Enter on the direct link unless they already moved on.
+async function filmLinks(page) {
+  for (const [index, { id, routine }] of devices.entries()) {
+    const section = page.locator("#" + id);
+    const control = section.locator(".toggle");
+    const details = section.locator(".details-link");
+    const moved = index % 2 !== 0;
+    await control.focus();
+    if (moved) await details.focus();
+    const before = await page.evaluate(() => window.scrollY);
+    await section.locator("video").dispatchEvent("error");
+    const direct = section.locator(".toggle.fallback");
+    assert.equal(await direct.getAttribute("href"), routine);
+    assert.equal(await direct.getAttribute("role"), null);
+    const expected = moved ? details : direct;
+    assert.ok(await expected.evaluate(el => el === document.activeElement), id + " retained focus");
+    assert.equal(await page.evaluate(() => window.scrollY), before);
+  }
+}
+
 async function run(engine, profile) {
   const browser = await engine.launch();
   try {
@@ -163,6 +184,7 @@ async function run(engine, profile) {
     await film(page, interact);
     await compare(page, interact);
     await routines(page, interact);
+    await filmLinks(page);
     assert.equal(requests.some(p => /\.glb$|model-viewer|-turn-/.test(p)), false);
     assert.deepEqual(await page.context().cookies(), []);
     assert.deepEqual(errors, []);

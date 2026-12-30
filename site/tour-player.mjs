@@ -52,7 +52,9 @@ function routine(section) {
     anchor.classList.add("fallback");
     anchor.textContent = "Open film";
     anchor.setAttribute("aria-label", "Open " + name + " film directly");
+    const focused = document.activeElement === trigger;
     trigger.replaceWith(anchor);
+    if (focused) anchor.focus({ preventScroll: true });
     video.pause();
     video.classList.remove("show");
     photo.removeAttribute("aria-hidden");
