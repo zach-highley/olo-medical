@@ -491,13 +491,18 @@ function update(changed = false) {
   if (!reduced.matches && offset > -innerHeight) {
     introPanel.style.setProperty("--slide", Math.max(0, top - offset) * .14 + "px");
   }
+  // Starting an earlier clip can pause a later one before it remembers to
+  // resume. Let every outgoing clip handle its own pause first.
+  let selected;
   clips.forEach((section, i) => {
     const rect = section.querySelector(".clip").getBoundingClientRect();
     if (rect.bottom > top && rect.top < innerHeight + 120) showPhoto(section);
     const pixels = Math.min(innerHeight, rect.bottom) - Math.max(top, rect.top);
     const visible = pixels >= Math.min(rect.height, available) * .51;
-    players[i](visible, active && chosen === section, changed || !active);
+    if (active && chosen === section) selected = () => players[i](visible, true, changed);
+    else players[i](visible, false, changed || !active);
   });
+  selected?.();
 }
 function queueUpdate() {
   if (queued) return;
