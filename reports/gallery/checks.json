@@ -1,0 +1,193 @@
+{
+  "label": "TEST public Linux browser sessions on 2026-12-30 UTC. Phone sizes and touch were emulated.",
+  "siteRevision": "ddfdca6e8c75f246bdd5d75cb6f2850bbc4d0950",
+  "previousRevision": "15dc4caa7dfa6afbaf44b22d402e7c7f97ab3889",
+  "scriptSHA256": "532339f7eda7f4fc885e563795c48c824925552af73a5a8b8bf7ce1692517fd1",
+  "earlierUnavailableWebGL": {
+    "browser": "chromium",
+    "version": "159.0.8154.6",
+    "profile": "pixel",
+    "models": {
+      "scale": {
+        "viewerReportedReady": true,
+        "twoRightArrowsRadians": 0.0,
+        "sixRightArrowsRadians": 0.0,
+        "touchDragRadians": 0.0
+      },
+      "pillbox": {
+        "viewerReportedReady": true,
+        "twoRightArrowsRadians": 0.0,
+        "sixRightArrowsRadians": 0.0,
+        "touchDragRadians": 0.0
+      },
+      "mirror": {
+        "viewerReportedReady": true,
+        "twoRightArrowsRadians": 0.0,
+        "sixRightArrowsRadians": 0.0,
+        "touchDragRadians": 0.0
+      },
+      "band": {
+        "viewerReportedReady": true,
+        "twoRightArrowsRadians": 0.0,
+        "sixRightArrowsRadians": 0.0,
+        "touchDragRadians": 0.0
+      }
+    },
+    "galleryFilmsSeconds": {
+      "family": 12,
+      "scale": 8,
+      "pillbox": 8,
+      "mirror": 8,
+      "band": 8
+    }
+  },
+  "gallery": [
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "profile": "mobile",
+      "models": {
+        "scale": {
+          "viewerReportedReady": true,
+          "twoRightArrowsRadians": 0.7854,
+          "resetErrorRadians": 0.0,
+          "positiveRenderSize": true
+        },
+        "pillbox": {
+          "viewerReportedReady": true,
+          "twoRightArrowsRadians": 0.7854,
+          "resetErrorRadians": 0.0,
+          "positiveRenderSize": true
+        },
+        "mirror": {
+          "viewerReportedReady": true,
+          "twoRightArrowsRadians": 0.7854,
+          "resetErrorRadians": 0.0,
+          "positiveRenderSize": true
+        },
+        "band": {
+          "viewerReportedReady": true,
+          "twoRightArrowsRadians": 0.7854,
+          "resetErrorRadians": 0.0,
+          "positiveRenderSize": true
+        }
+      },
+      "galleryFilmsSeconds": {
+        "family": 12,
+        "scale": 8,
+        "pillbox": 8,
+        "mirror": 8,
+        "band": 8
+      }
+    },
+    {
+      "browser": "chromium",
+      "version": "159.0.8154.6",
+      "profile": "pixel",
+      "models": {
+        "scale": {
+          "viewerReportedReady": true,
+          "twoRightArrowsRadians": 0.7854,
+          "resetErrorRadians": 0.0,
+          "positiveRenderSize": true,
+          "touchDragRadians": 2.01062,
+          "touchResetErrorRadians": 0.0
+        },
+        "pillbox": {
+          "viewerReportedReady": true,
+          "twoRightArrowsRadians": 0.7854,
+          "resetErrorRadians": 0.0,
+          "positiveRenderSize": true,
+          "touchDragRadians": 2.01062,
+          "touchResetErrorRadians": 0.0
+        },
+        "mirror": {
+          "viewerReportedReady": true,
+          "twoRightArrowsRadians": 0.7854,
+          "resetErrorRadians": 0.0,
+          "positiveRenderSize": true,
+          "touchDragRadians": 2.01062,
+          "touchResetErrorRadians": 0.0
+        },
+        "band": {
+          "viewerReportedReady": true,
+          "twoRightArrowsRadians": 0.7854,
+          "resetErrorRadians": 0.0,
+          "positiveRenderSize": true,
+          "touchDragRadians": 2.01062,
+          "touchResetErrorRadians": 0.0
+        }
+      },
+      "galleryFilmsSeconds": {
+        "family": 12,
+        "scale": 8,
+        "pillbox": 8,
+        "mirror": 8,
+        "band": 8
+      }
+    }
+  ],
+  "desktopKeyboardAndMouse": [
+    "scale",
+    "pillbox",
+    "mirror",
+    "band"
+  ],
+  "unavailableWebGL": {
+    "contextCreationFailed": {
+      "browser": "chromium",
+      "version": "159.0.8154.6",
+      "profile": "pixel",
+      "contextCreated": false,
+      "stillWidths": {
+        "scale": 1280,
+        "pillbox": 1280,
+        "mirror": 1280,
+        "band": 1280
+      },
+      "scaleSecondsOnRetry": 8
+    },
+    "disabled": {
+      "browser": "chromium",
+      "version": "159.0.8154.6",
+      "profile": "pixel",
+      "contextCreated": false,
+      "stillWidths": {
+        "scale": 1280,
+        "pillbox": 1280,
+        "mirror": 1280,
+        "band": 1280
+      },
+      "scaleSecondsOnRetry": 8
+    }
+  },
+  "simulatedFaults": [
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "passed": [
+        "Scale buffered and stalled",
+        "App recording fallback",
+        "Dropped Scale request",
+        "Story resume",
+        "Story link"
+      ]
+    },
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.6",
+      "passed": [
+        "Scale buffered and stalled",
+        "App recording fallback",
+        "Dropped Scale request",
+        "Story resume",
+        "Story link"
+      ]
+    }
+  ],
+  "capturesSHA256": {
+    "scale-before.png": "69edb3a7f62400c88cd4b68b8620c34997030ba164aa2f052769c02ea0fb69e5",
+    "scale-no-webgl.png": "ae05495d6b2bc649afd6ba896259f44ff386dfebcbe533ed3c9d80c5aaa41d16",
+    "scale-dragged.png": "9acdbe14ddd68c06c4fbdbe5b31c1e3873a9ec85dce359511af3c7e25268bb16"
+  }
+}
