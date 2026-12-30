@@ -2,6 +2,26 @@
 // Only an explicit selection of 3D should load the viewer or a model.
 const loadLocalViewer = () => import("./vendor/model-viewer.min.js");
 
+// A model can finish loading even when the browser cannot create a WebGL
+// context. Wait for the viewer to size a rendering surface as well. Either
+// event can arrive first. No second WebGL context is needed to check this.
+function whenDrawable(viewer, show, waitForRenderer) {
+  let loaded = false;
+  let sized = false;
+  function size({ detail }) {
+    if (!(detail?.pixelWidth > 0 && detail.pixelHeight > 0)) return;
+    viewer.removeEventListener("render-scale", size);
+    sized = true;
+    if (loaded) show();
+  }
+  viewer.addEventListener("render-scale", size);
+  viewer.addEventListener("load", () => {
+    loaded = true;
+    if (sized) show();
+    else waitForRenderer();
+  }, { once: true });
+}
+
 export function createGallery(figure, loadViewer = loadLocalViewer) {
   const select = (selector) => figure.querySelector(selector);
   const video = select("video");
@@ -25,12 +45,12 @@ export function createGallery(figure, loadViewer = loadLocalViewer) {
 
   function syncModel() {
     if (!model || model.hidden) return;
-    const ready = viewer?.loaded && !failed;
+    const ready = viewer?.loaded && !pending;
     turn.classList.toggle("reset", Boolean(ready));
     turn.querySelector("span").textContent = ready ? "Reset view" : failed ? "Retry 3D" : "Loading 3D";
     status.textContent = ready
       ? "Drag or use the arrow keys to turn. Pinch or scroll to zoom."
-      : failed ? "3D unavailable. Showing the still image." : "Opening the model…";
+      : failed ? "3D unavailable. View the still image or play the film." : "Opening the model…";
   }
 
   function showFilm(show) {
@@ -64,7 +84,7 @@ export function createGallery(figure, loadViewer = loadLocalViewer) {
   }
 
   async function openModel() {
-    if (!model.hidden && viewer?.loaded) {
+    if (!model.hidden && viewer?.loaded && !pending) {
       viewer.cameraOrbit = viewer.getAttribute("camera-orbit");
       viewer.cameraTarget = "auto auto auto";
       viewer.fieldOfView = "auto";
@@ -85,14 +105,20 @@ export function createGallery(figure, loadViewer = loadLocalViewer) {
       await loadViewer();
       if (id !== request) return;
       viewer = model.querySelector("template").content.firstElementChild.cloneNode(true);
+      viewer.inert = true;
       viewer.addEventListener("error", fail, { once: true });
-      viewer.addEventListener("load", () => {
+      whenDrawable(viewer, () => {
         if (id !== request) return;
         pending = false;
         clearTimeout(timer);
+        viewer.inert = false;
         viewer.classList.add("ready");
         syncModel();
-      }, { once: true });
+      }, () => {
+        if (id !== request || model.hidden) return;
+        clearTimeout(timer);
+        timer = setTimeout(fail, 3000);
+      });
       model.append(viewer);
     } catch {
       fail();

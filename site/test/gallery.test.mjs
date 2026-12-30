@@ -4,6 +4,11 @@ import { test } from "node:test";
 
 import { createGallery, setupPage } from "../public/devices/notes.js";
 
+function renderer(viewer, pixelWidth = 750, pixelHeight = 750) {
+  const detail = { pixelWidth, pixelHeight };
+  viewer.dispatchEvent(new CustomEvent("render-scale", { detail }));
+}
+
 class Element extends EventTarget {
   hidden = true;
   classes = new Set();
@@ -109,8 +114,12 @@ test("load at first request only, pause on switch, reset, return and reuse", asy
   assert.equal(video.hidden, true);
   assert.equal(clones.length, 1);
   const viewer = clones[0];
+  renderer(viewer);
+  assert.ok(viewer.inert);
+  assert.equal(viewer.classes.has("ready"), false);
   viewer.loaded = true;
   viewer.dispatchEvent(new Event("load"));
+  assert.equal(viewer.inert, false);
   assert.equal(model.hidden, false);
   assert.ok(viewer.classes.has("ready"));
   assert.match(status.textContent, /arrow keys/);
@@ -125,6 +134,59 @@ test("load at first request only, pause on switch, reset, return and reuse", asy
   assert.equal(model.hidden, false);
   assert.equal(imports, 1);
   assert.equal(turn.span.textContent, "Reset view");
+});
+
+test("loading a file without a renderer keeps the still and film available", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const { figure, status, turn, play, video, model, clones } = fixture();
+  createGallery(figure, async () => {});
+  turn.click();
+  await setImmediate();
+  const first = clones[0];
+  first.loaded = true;
+  first.dispatchEvent(new Event("load"));
+  renderer(first, 0, 720);
+  renderer(first, 720, 0);
+  turn.click();
+  assert.ok(first.inert);
+  assert.equal(first.reset, undefined);
+  assert.equal(first.classes.has("ready"), false);
+  assert.equal(turn.span.textContent, "Loading 3D");
+  assert.equal(model.hidden, false);
+  t.mock.timers.tick(3001);
+  assert.ok(first.removed);
+  assert.equal(turn.span.textContent, "Retry 3D");
+  assert.match(status.textContent, /play the film/);
+  turn.click();
+  await setImmediate();
+  const retry = clones[1];
+  retry.loaded = true;
+  retry.dispatchEvent(new Event("load"));
+  renderer(first);
+  assert.equal(turn.span.textContent, "Loading 3D");
+  assert.equal(retry.classes.has("ready"), false);
+  renderer(retry);
+  t.mock.timers.tick(31000);
+  assert.equal(turn.span.textContent, "Reset view");
+  play.click();
+  assert.equal(model.hidden, true);
+  assert.equal(video.paused, false);
+});
+
+test("a missing renderer cannot interrupt a film or replace its controls", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const { figure, play, video, turn, status, clones } = fixture();
+  createGallery(figure, async () => {});
+  turn.click();
+  await setImmediate();
+  clones[0].loaded = true;
+  clones[0].dispatchEvent(new Event("load"));
+  play.click();
+  t.mock.timers.tick(31000);
+  assert.equal(video.paused, false);
+  assert.equal(video.hidden, false);
+  assert.equal(status.textContent, "");
+  assert.equal(play.span.textContent, "Pause film");
 });
 
 test("a loading failure, a late event and a context loss keep a still or film", async () => {
@@ -142,6 +204,7 @@ test("a loading failure, a late event and a context loss keep a still or film", 
   await setImmediate();
   play.click();
   clones[0].loaded = true;
+  renderer(clones[0]);
   clones[0].dispatchEvent(new Event("load"));
   assert.equal(model.hidden, true);
   assert.equal(status.textContent, "");
@@ -187,6 +250,8 @@ test("a late model event cannot complete a second request", async () => {
   assert.equal(turn.span.textContent, "Loading 3D");
   second.loaded = true;
   second.dispatchEvent(new Event("load"));
+  assert.equal(turn.span.textContent, "Loading 3D");
+  renderer(second);
   assert.equal(turn.span.textContent, "Reset view");
   assert.equal(model.hidden, false);
 });
@@ -206,6 +271,7 @@ test("a stalled viewer script can time out before the model exists", async () =>
     await setImmediate();
     assert.equal(clones.length, 1);
     clones[0].loaded = true;
+    renderer(clones[0]);
     clones[0].dispatchEvent(new Event("load"));
     assert.equal(turn.span.textContent, "Reset view");
   } finally {
