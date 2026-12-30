@@ -52,32 +52,35 @@ button, summary { border: 0; font: inherit; color: inherit; padding: 0; backgrou
 /* One filmed gesture frames the story. The first frame also works on its own. */
 .feature {
   position: relative; isolation: isolate; overflow: hidden; overflow: clip; background: #061b21; color: #fff;
-  display: grid; align-items: center; min-height: clamp(34rem, calc(100svh - var(--nav)), 57vw);
+  display: grid; grid-template-rows: 1fr auto; align-items: center; min-height: clamp(34rem, calc(100svh - var(--nav)), 57vw);
 }
 .opening-shot { position: absolute; inset: 0 0 0 27%; z-index: -1; overflow: hidden }
 .opening-shot img, .opening-shot video {
   position: absolute; width: 100%; height: 108%; object-fit: cover; object-position: 50% 48%;
   transform: translateY(var(--slide, 0px)); inset: -7% 0 auto;
 }
-.opening-shot img { left: 17%; width: 83%; object-position: center 38% }
+.opening-shot img {
+  left: 17%; width: 83%; object-position: center 38%;
+  mask-image: linear-gradient(90deg, transparent, black 19%);
+}
 .opening-shot video { opacity: 0; transition: opacity .45s ease }
 .opening-shot video.visible { opacity: 1; transition-delay: .65s }
 .opening-shot::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg,#061b21 0%,#061b21ed 12%,#061b21c9 23%,#061b212e 41%,transparent 55%);
+  background: linear-gradient(90deg,#061b21 0%,#061b21ed 12%,#061b21cc 27%,#061b212e 43%,transparent 55%);
 }
 .opening { width: var(--rail); margin: 0 auto; padding: 3.75rem 0 }
 .opening h1 {
-  font-size: clamp(4.5rem, 8.25vw, 9.6rem); line-height: .97; margin: 1.2rem 0 1.65rem;
+  font-size: min(11vw, clamp(4.5rem, 8.25vw, 9.6rem)); line-height: .97; margin: 1.2rem 0 1.65rem;
   letter-spacing: -.052em; font-weight: 460; margin-left: -.34em;
 }
 .opening h1 span { display: block; padding-left: .34em }
-.opening .eyebrow { color: #b5eadb; font-size: clamp(1rem, 1.16vw, 1.25rem) }
+.opening .eyebrow { max-width: 40vw; text-wrap: balance; color: #b5eadb; font-size: clamp(1rem, 1.16vw, 1.25rem) }
 .opening h1 + p {
   max-width: min(35vw, 30ch); font-size: clamp(1.25rem, 1.78vw, 1.76rem);
   letter-spacing: -.016em; text-wrap: pretty; line-height: 1.32; color: #f2f7f6;
 }
-.actions { gap: .4rem 1.65rem; flex-wrap: wrap; margin-top: clamp(1.6rem, 3.9svh, 3.2rem) }
+.actions { max-width: 40vw; gap: .4rem 1.65rem; flex-wrap: wrap; margin-top: clamp(1.6rem, 3.9svh, 3.2rem) }
 .solid, .readout { color: var(--ink); background: #fff; border-radius: 9rem; padding: .94rem 1.5rem }
 .solid span { font-size: .89em; color: var(--sub); margin-left: .3rem; font-variant-numeric: tabular-nums }
 .actions a.solid:hover { background: #d8f6e9 }
@@ -227,12 +230,16 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
   .chapters { padding-inline: 3%; gap: 0; justify-content: space-between }
   .chapters a { font-size: clamp(.8rem, 3.82vw, 1rem) }
   .feature { min-height: clamp(31rem, calc(100svh - var(--nav)), 58rem); align-items: end }
-  .opening-shot { inset: 0 0 13.7rem }
-  .opening-shot img { width: 100%; left: 0 }
+  /* Keep large reading sizes below the filmed button. Only the fade meets the first line. */
+  .opening-shot {
+    position: relative; inset: auto; align-self: stretch;
+    min-height: calc(min(92vw, clamp(14rem, 38svh, 23rem)) + 32px); margin-bottom: -32px;
+  }
+  .opening-shot img { width: 100%; left: 0; mask-image: none }
   .opening-shot img, .opening-shot video { object-position: 54% 39% }
-  .opening-shot::after { background: linear-gradient(180deg, transparent 34%, #061b2144 55%, #061b21 99.8%) }
-  .opening { text-align: center; padding: clamp(14rem, 38svh, 23rem) 0 clamp(1.7rem, 5svh, 3rem); width: 95% }
-  .opening .eyebrow { font-size: 1rem; text-shadow: 0 1px 8px #061b21 }
+  .opening-shot::after { background: linear-gradient(180deg, transparent 34%, #061b2144 55%, #061b21 95%) }
+  .opening { text-align: center; padding: 0 0 clamp(1.7rem, 5svh, 3rem); width: 95% }
+  .opening .eyebrow { max-width: none; font-size: 1rem; text-shadow: 0 1px 8px #061b21 }
   .opening h1 { font-size: min(12.25vw, 5.35rem); margin: .7rem 0 .95rem }
   .opening h1 span { display: inline; padding: 0 }
   .opening h1 + p { max-width: 34ch; margin: auto; font-size: clamp(1.14rem, 4.91vw, 1.4rem); padding-inline: .65rem; text-wrap: balance }
@@ -266,7 +273,6 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
   .solid span { display: none }
   .switch button { padding-inline: .85rem }
   .idea .switch button { padding-inline: .7rem }
-  .opening-shot { bottom: 13.25rem }
 }
 /* When text grows, keep all six chapters visible and leave room for each choice. */
 @container chapters (max-width: 19.5em) {
@@ -284,10 +290,10 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
 }
 @media (max-height: 39em) and (orientation: portrait) {
   .feature { min-height: calc(100svh - var(--nav)) }
-  .opening { padding-block: 32svh 1.1rem }
+  .opening { padding-block: 0 1.1rem }
   .opening h1 { margin-block: .35rem .55rem }
   .actions { margin-top: .86rem }
-  .opening-shot { bottom: 11.8rem }
+  .opening-shot { min-height: calc(32svh + 32px) }
 }
 @media (max-height: 34em) and (orientation: landscape) {
   .sample-screen { width: min(100%, 13rem, max(9rem, (100svh - var(--nav)) * .55)) }
@@ -296,10 +302,11 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
   .opening h1 { font-size: 5.38vw; margin: .45rem 0 .7rem }
   .opening h1 span { display: inline; padding: 0 }
   .opening h1 + p { margin: 0; padding: 0; max-width: 42vw; font-size: 1.08rem }
-  .opening-shot { inset: 0 0 0 38% }
+  .opening .eyebrow { max-width: 46vw }
+  .opening-shot { position: absolute; inset: 0 0 0 38%; min-height: 0; margin: 0 }
   .opening-shot video { object-position: 50% 16% }
-  .opening-shot img { width: 88%; left: 12%; object-position: center 37% }
-  .opening-shot::after { background: linear-gradient(90deg,#061b21 0%,#061b21bb 26%,transparent 53%) }
+  .opening-shot img { width: 88%; left: 12%; object-position: center 37%; mask-image: linear-gradient(90deg, transparent, black 19%) }
+  .opening-shot::after { background: linear-gradient(90deg,#061b21 0%,#061b21ce 28%,transparent 53%) }
   .actions { flex-wrap: wrap; justify-content: start; gap: 0 .85rem; max-width: 46vw; margin-top: 1rem }
   .actions a { padding-block: .65rem; gap: .3rem }
   .solid { padding-inline: .85rem }
@@ -310,7 +317,7 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
   .opening { padding-block: .5rem }
   .opening h1 { margin-block: .25rem .45rem }
   .opening h1 + p { font-size: 1rem; max-width: 49vw }
-  .actions { margin-top: .6rem; gap: 0 .55rem; max-width: 54vw }
+  .actions { margin-top: .6rem; gap: 0 .55rem; max-width: 49vw }
   .actions a { font-size: .94rem }
 }
 @media (prefers-reduced-motion: reduce) {

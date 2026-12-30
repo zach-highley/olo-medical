@@ -25,6 +25,8 @@ The scale, the wristband, the shared check-in and Mia’s view of it are future 
 
 The film shows one invented family. It makes no claims about treatment or outcomes, and it isn’t advice about symptoms. For general background, see [MedlinePlus on going home after heart bypass](https://medlineplus.gov/ency/patientinstructions/000102.htm).
 
+In the [4.8-second silent opening](../../public/devices/media/film/morning.mp4), the thumb lands on “Get ready for surgery.” The hand was filmed separately. The screen is one continuous stretch of the same Simulator take as the plan in the story. These recordings predate two changes elsewhere in the app, on discharge day and in wristband status.
+
 The [eight-second app clip](../../public/devices/media/film/his-request.mp4) on the page shows a request to help with a call. Tom picks “Change request,” then “Help me follow up.” This is a continuous, uncropped recording in sample mode. No text goes out.
 
 ## Credits
@@ -33,7 +35,7 @@ We used selected live-action shots and composited them into this film. The peopl
 
 - Asad Mehmood filmed the [Golden Gate Bridge](https://www.pexels.com/video/golden-gate-bridge-at-dusk-aerial-view-34024355/). Jaxon Matthew Willis filmed the [mountain sunrise](https://www.pexels.com/video/drone-footage-of-a-mountain-landscape-at-sunrise-12742745/).
 - Taryn Elliott filmed the [morning pour](https://www.pexels.com/video/a-woman-pouring-coffee-7301093/). Milko Robles filmed the [hand writing a note](https://www.pexels.com/video/close-up-video-of-a-person-writing-on-a-paper-8631661/).
-- KoolShooters filmed the two phones used for the [plan](https://www.pexels.com/video/video-of-a-person-using-a-smartphone-6620395/) and the [incoming call](https://www.pexels.com/video/video-of-a-person-using-a-phone-6620404/).
+- KoolShooters filmed the two phones used for the [plan](https://www.pexels.com/video/video-of-a-person-using-a-smartphone-6620395/) and the [incoming call and silent opening](https://www.pexels.com/video/video-of-a-person-using-a-phone-6620404/).
 - Hanna Pad filmed [moving shadows](https://www.pexels.com/video/a-shadow-of-leaves-swaying-in-the-wind-8516625/) and yudith djo filmed [morning leaves](https://www.pexels.com/video/morning-sunlight-shining-through-tree-branches-17082576/).
 - Ivan S filmed the [window scene](https://www.pexels.com/video/woman-using-a-smartphone-by-the-window-7670136/).
 
@@ -53,6 +55,7 @@ for take in testAPlan checkin call; do
     -c:v libx264 -preset ultrafast -qp 0 -g 25 scratch/$take.mkv
 done
 python3 tracking.py 6620395 6620404
+python3 preview.py
 python3 meter.py
 python3 encode.py wide phone
 python3 captions.py
@@ -60,6 +63,12 @@ bash finish.sh
 ```
 
 `cut.py` holds the timeline and the spoken lines. `captions.py` writes the caption file from those lines, and the page builds its transcript from the caption file. `soundtrack.py` and `levels.py` document the mix of the voice takes. A picture edit only needs the supplied mix. Update the tests and poster frames with any story changes.
+
+## Silent opening
+
+The page plays this once, leaving a still of Tom and Mia. It skips the download for Reduce Motion, a reported data-saving preference or a direct link to another chapter. The still also works if autoplay is unavailable.
+
+`preview.py` needs only the plan capture, clip 6620404 and its tracking data. It pairs frames 230–349 of the filmed phone with 8–127 of the plan at 25 frames per second, counting from zero. The plan starts changing on frame 65 of the export. Review the fingertip and the button together if you use another take. The script writes `out/morning.mp4` with 120 frames at 1280 × 1000 and no audio track.
 
 ## Family request clip
 

@@ -87,10 +87,14 @@ def grade(f,label):
 def corners(clip):
     return np.float32([f[0] for f in json.loads(Path(f'scratch/track-{clip}.json').read_text())])
 
-def inplace(clip,t,app):
+def inplace(clip,t,app,camera=None):
     """Project an app capture or labeled concept into a moving phone in a live-action plate."""
     src=frame(clip,t)
     q=corners(clip)[round(t*FPS)]
+    if camera is not None:
+        # Project the original app pixels at the new scale, preserving the thumb in front.
+        src=cv.warpAffine(src,camera,(1280,1000),flags=cv.INTER_CUBIC)
+        q=cv.transform(q[None,:,:],camera)[0]
     # Keep the moving camera aperture, finger, reflections and home gesture bar.
     # Overscan to the edge. The plate has its own notch over the status area.
     over=np.float32([[-8,54],[1214,54],[1214,2588],[-8,2588]])

@@ -1,6 +1,8 @@
 # The morning call
 
-[Watch with captions](https://olomedical.com/devices) · [Landscape](../../public/devices/media/film/their-call.mp4) · [Portrait](../../public/devices/media/film/their-call-phone.mp4) · [English captions](../../public/devices/media/film/their-call.vtt) · [Read it](https://olomedical.com/devices#transcript)
+This is an earlier film. [The current story, opening and request clip](../coffee/) use new recordings. The instructions below describe the original edit.
+
+[Landscape](../../public/devices/media/film/their-call.mp4) · [Portrait](../../public/devices/media/film/their-call-phone.mp4) · [English captions](../../public/devices/media/film/their-call.vtt)
 
 At 5:15 am a daughter in San Francisco calls her dad in North Carolina. They work out who will drive him home after heart bypass surgery and who will call in the morning. Four days home, he asks her to help write down the next step.
 
@@ -8,7 +10,7 @@ At 5:15 am a daughter in San Francisco calls her dad in North Carolina. They wor
 
 The family and their dialogue are fictional. Olo Heart is in private testing. We recorded the working iPhone app in the iOS 26.5 Simulator on a simulated iPhone 17 Pro, using the app’s built-in sample. The screens are from the patient’s side. No real patient, physical iPhone, remote monitoring, family inbox, appointment, sent message or completed call is shown.
 
-The main film is an edit. We matched the captured app to filmed phone gestures, reframed the actual display to make small text readable and cut between separate sample sessions. The close camera tracks the moving check-in card. The daughter’s view of a text and her replies are story elements. The [six-second app clip](../../public/devices/media/film/his-request.mp4) is a continuous, uncropped display recording. It shows the selected request change. Sample mode disables sending. Outside sample mode, Dad controls the handoff to Messages and decides whether to send.
+The main film is an edit. We matched the captured app to filmed phone gestures, reframed the actual display to make small text readable and cut between separate sample sessions. The close camera tracks the moving check-in card. The daughter’s view of a text and her replies are story elements. The [six-second app clip](https://github.com/zach-highley/olo-medical/blob/d60997ce5c73b8ac7771eff766647d4a9fb5c208/site/public/devices/media/film/his-request.mp4) is a continuous, uncropped display recording. It shows the selected request change. Sample mode disables sending. Outside sample mode, Dad controls the handoff to Messages and decides whether to send.
 
 | Time | Image |
 | --- | --- |
