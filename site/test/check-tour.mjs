@@ -120,6 +120,17 @@ async function routines(page, interact) {
   }
 }
 
+// WebKit can scroll a newly focused link below the sticky header on the
+// next frame. Separate that movement from a jump caused by replacing Play.
+async function settledScroll(page) {
+  return page.evaluate(async () => {
+    const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+    await frame();
+    await frame();
+    return window.scrollY;
+  });
+}
+
 // Simulate a failed clip in this tab only. A keyboard user should still be
 // able to press Enter on the direct link unless they already moved on.
 async function filmLinks(page) {
@@ -130,14 +141,16 @@ async function filmLinks(page) {
     const moved = index % 2 !== 0;
     await control.focus();
     if (moved) await details.focus();
-    const before = await page.evaluate(() => window.scrollY);
+    const before = await settledScroll(page);
+    const focused = moved ? details : control;
+    assert.ok(await focused.evaluate(el => el === document.activeElement), id + " focused before error");
     await section.locator("video").dispatchEvent("error");
     const direct = section.locator(".toggle.fallback");
     assert.equal(await direct.getAttribute("href"), routine);
     assert.equal(await direct.getAttribute("role"), null);
     const expected = moved ? details : direct;
     assert.ok(await expected.evaluate(el => el === document.activeElement), id + " retained focus");
-    assert.equal(await page.evaluate(() => window.scrollY), before);
+    assert.equal(await settledScroll(page), before, id + " retained scroll position");
   }
 }
 

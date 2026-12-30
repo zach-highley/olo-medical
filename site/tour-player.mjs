@@ -49,6 +49,7 @@ function routine(section) {
   function fallback() {
     if (failed) return;
     failed = true;
+    showPhoto(section);
     anchor.classList.add("fallback");
     anchor.textContent = "Open film";
     anchor.setAttribute("aria-label", "Open " + name + " film directly");
@@ -184,6 +185,13 @@ function opening(visible) {
 }
 
 const players = clips.map(routine);
+const pendingPhotos = new Map();
+function showPhoto(section) {
+  const next = pendingPhotos.get(section);
+  if (!next) return;
+  next.image.src = next.src;
+  pendingPhotos.delete(section);
+}
 let queued = false, lastSection = null;
 function update(changed = false) {
   queued = false;
@@ -214,6 +222,7 @@ function update(changed = false) {
   }
   clips.forEach((section, i) => {
     const rect = section.querySelector(".clip").getBoundingClientRect();
+    if (rect.bottom > top && rect.top < innerHeight + 120) showPhoto(section);
     const pixels = Math.min(innerHeight, rect.bottom) - Math.max(top, rect.top);
     const visible = pixels >= Math.min(rect.height, available) * .51;
     players[i](visible, active && chosen === section, changed || !active);
@@ -252,6 +261,23 @@ function bookmark() {
 }
 addEventListener("hashchange", bookmark);
 bookmark();
+// Some browsers fetch all four lazy images on a jump to Scale, stalling
+// the first seconds of playback. Keep the alt text and space in the page.
+// The HTML still has normal images if scripts are unavailable.
+document.addEventListener("toggle", queueUpdate, true);
+document.fonts?.ready.then(queueUpdate);
+addEventListener("beforeprint", () => {
+  for (const section of clips) {
+    section.querySelector("img").loading = "eager";
+    showPhoto(section);
+  }
+});
+for (const section of clips) {
+  const image = section.querySelector("img");
+  if (image.complete || image.currentSrc) continue;
+  pendingPhotos.set(section, { image, src: image.getAttribute("src") });
+  image.removeAttribute("src");
+}
 update();
 
 function setupReading(button) {
