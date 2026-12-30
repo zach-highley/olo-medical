@@ -36,10 +36,18 @@ LINES = [
 ]
 
 # First changed frame after each real touch in the simulator takes.
-PLAN_TAP = 13.76
-TODAY_TAPS = [16.68, 22.40, 28.24, 33.12]
-TODAY_AT = [18.77, 19.84, 20.90, 21.79]
-TODAY_POINTS = [(151, 606), (305, 426), (197, 474), (323, 587)]
+PLAN_TAP = 2.92
+PLAN_AT = 3.28
+PLAN_POINT = (347.2, 275.0)
+TODAY_TAPS = [2.8, 7.2, 13.16, 18.84]
+TODAY_AT = [18.52, 19.68, 21.00, 22.24]
+TODAY_POINTS = [(318.66, 617.0), (321.84, 483.67), (290.04, 665.0), (315.52, 804.0)]
+
+# The call log first asks what happened, then who spoke and who called.
+# Cut over the two Next buttons, retaining the answers and the separate Save tap.
+CALL_TAPS = [2.92, 15.68, 28.24, 37.0]
+CALL_AT = [44.52, 45.56, 46.60, 47.64]
+CALL_POINTS = [(335.52, 302.33), (317.82, 302.33), (303.66, 368.33), (303.66, 635.33)]
 
 
 def photo(name, w, h, x, y, zoom, t, k=.13):
@@ -62,28 +70,61 @@ def portrait(name, w, h, at, u, wide, tall):
     return finish(g)
 
 
-def log_call(w,h,at):
-    """A second sample session. Incoming, answered, and saved by hand."""
-    tall = h > w
-    # Program time, first changed source frame, and touch position in iPhone points.
-    actions = [(45.51, 24.60, 259, 324), (46.75, 31.36, 280, 617), (47.93, 41.0, 266, 801)]
-    index = 0 if at < 46.12 else 1 if at < 47.35 else 2
-    hit, src, x, y = actions[index]
-    seconds = src + at - hit - .04
-    if tall:
-        ratio = 1.03 if index != 2 else .96
-        center = 340 if index == 0 else 491 if index == 1 else 655
-    else:
-        ratio = .56 if index != 2 else .52
-        center = (342, 610, 736)[index]
-    if index < 2:
-        center += (12 if tall else 10)*ramp(at,hit-.70,hit+.75)
-    plate = detailed(w, h, at, seconds, ratio, center, -.5, .006, light=at-31, take='call')
+def sample_camera(w, h, at, take, seconds, ratio, center, roll, light):
+    # Leave space beside the phone for the sample label in landscape.
+    cx = 201 if h > w else 201 - max(0, (ratio-.42)*201/ratio)
+    plate = detailed(w, h, at, seconds, ratio, center, roll, .008, cx=cx, light=light, take=take)
     g = Draw(plate)
+    if h > w:
+        g.fade(0, 124, 0, 352, DEEP, 1)
+        g.fade(0, 1920, 0, 1570, DEEP, .90)
+    return g
+
+
+def mark(g, point, at, hit):
+    x, y = point
     p = detailed.matrix @ np.float64([x, y, 1])
+    g.taps(p[0]/p[2], p[1]/p[2], at, hit, 30 if g.tall else 27)
+
+
+def plan(w, h, at):
+    """Cut from the filmed hand to the real sample before Dad opens his plan."""
+    tall = h > w
+    seconds = PLAN_TAP + at - PLAN_AT - .04
+    if at < 2.76:
+        screen = frame('testAPlan', seconds)
+        plate = inplace(6620395, 8.50+(at-1.90), screen)
+        zoom = (1.06 if tall else 1.1) + .05*ramp(at, 1.8, 2.9)
+        g = Draw(grade(fill(plate, w, h, .525, .53, zoom), "glass"))
+    else:
+        center = (394 if tall else 276) + 50*ramp(at, 3.44, 4.5)
+        g = sample_camera(w, h, at, 'testAPlan', seconds, .99 if tall else .52, center, .44, at)
+        if at <= PLAN_AT:
+            mark(g, PLAN_POINT, at, PLAN_AT)
+    g.seal(False)
+    return finish(g)
+
+
+def log_call(w, h, at):
+    """Tom adds his own note after picking up the phone."""
+    tall = h > w
+    step = sum(at >= swap for swap in (45.00, 46.04, 47.08, 47.68))
+    i = min(step, 3)
+    hit = CALL_AT[i]
+    seconds = CALL_TAPS[i] + at - hit - .04
+    if step == 4:
+        # Skip the sheet animation. Hold on the actual saved entry.
+        seconds += .76
     if tall:
-        g.fade(0, 0, 0, 220, DEEP, .92)
-    g.taps(p[0]/p[2], p[1]/p[2], at, hit, 31 if tall else 27)
+        ratio = (1.01, 1.01, 1.01, .98, .99)[step]
+        center = (383, 383, 409, 532, 672)[step]
+    else:
+        ratio = (.57, .57, .56, .52, .55)[step]
+        center = (326, 326, 352, 598, 672)[step]
+    center += (10 if tall else 7)*ramp(at, hit-.60, hit+.58)
+    g = sample_camera(w, h, at, 'call', seconds, ratio, center, -.40, at-31)
+    if step < 4:
+        mark(g, CALL_POINTS[i], at, hit)
     g.seal(False)
     return finish(g)
 
@@ -144,39 +185,26 @@ def ringing(at):
 
 
 def today(w, h, at):
-    """Real check-in. Cut between taps, skipping the long waits and panel dissolves."""
+    """Four taps from one check-in, then hold on Dad’s saved answer."""
     tall = h > w
-    k = sum(at >= swap for swap in (18.84, 19.96, 21.42, 21.92))
+    # When tapping replaces the screen, cut on the next frame. The tap must stay on its own answer.
+    k = sum(at >= swap for swap in (18.56, 19.72, 21.60, 22.28))
     index = min(k, 3)
     hit = TODAY_AT[index]
     seconds = TODAY_TAPS[index] + (at-hit) - .04
     if k == 4:
-        seconds += .42
+        seconds += .64
     u = ramp(at, 17.2, 23.6)
+    slide = ramp(at, 21.38, 22.10)
     if tall:
-        ratio, cy, tilt = 1.06, 395+u*9, .01
+        ratio = (1.02, 1.02, .99, .99, 1.01)[k]
+        cy = (517, 434, 584+85*slide, 584+85*slide, 411)[k]
     else:
-        ratio = (.437, .605, .51, .51, .453)[k]
-        cy = (484, 398, 447, 447, 474)[k]
-        tilt = .019
-    out = detailed(w, h, at, seconds, ratio, cy, between(.42, -.25, u), tilt,
-                   light=at-12, take='checkin')
-    g = Draw(out)
-    if tall:
-        # Keep only the task at full contrast. Leave the controls and wording untouched.
-        g.fade(0, 0, 0, 466, DEEP, .95)
-        edge = [1670, 1420, 1590, 1590, 1640][k]
-        g.fade(0, 1920, 0, edge, DEEP, .97)
-    if k != 4:
-        x, y = TODAY_POINTS[index]
-        p = detailed.matrix @ np.float64([x,y,1])
-        if index == 2:
-            # A hollow marker lets the word Tired stay legible throughout.
-            r = 71 if tall else 62
-            a = ramp(at, hit-.35, hit-.11)*(1-ramp(at, hit, hit+.43))
-            g.dot(p[0]/p[2], p[1]/p[2], r*(1.4-.4*ramp(at,hit-.35,hit)), 'D65932', a, 5)
-        else:
-            g.taps(p[0]/p[2], p[1]/p[2], at, hit, 29)
+        ratio = (.53, .54, .55, .55, .48)[k]
+        cy = (556, 454, 677+86*slide, 677+86*slide, 424)[k]
+    g = sample_camera(w, h, at, 'checkin', seconds, ratio, cy, between(.42, -.25, u), at-12)
+    if k < 4:
+        mark(g, TODAY_POINTS[index], at, hit)
     g.seal(False)
     return finish(g)
 
@@ -208,13 +236,7 @@ def film(w, h, at):
             g.tag('Fictional story')
         out = beside('family', w, h, at, u, (.5, .36, 1.0) if tall else (.5, .40, 1.0), panel)
     elif cut == 1:
-        # The real touch on "Four ways to get ready", matched to the thumb at 5.2 s in the plate.
-        screen = frame('testAPlan', PLAN_TAP+(at-2.83)-.02)
-        plate = inplace(6620395, 5.2+(at-2.83), screen)
-        out = grade(fill(plate, w, h, .525, .53, lens(1.02, 1.08) if tall else lens(1.05, 1.22)), "glass")
-        g = Draw(out)
-        g.seal(False)
-        out = finish(g)
+        out = plan(w, h, at)
     elif cut == 2:
         out = shot(34024355, .4+dt*1.55, 'pacific', .455 if tall else .59, .49, 1.11)
         layer = Titles(out)
@@ -258,14 +280,14 @@ def film(w, h, at):
         else:
             out = detailed(w, h, at, ringing(at), between(.25, .27, u), 437+shake*1.4, -7+shake*.25, .09, cx=201, light=at-20)
     elif cut == 15:
-        if at < 44.88 and tall:
-            out = portrait('jo', w, h, at, dt/3.18, (.5, .30, 1.0), (.51, .43, 1.0))
-        elif at < 44.88:
+        if at < 44.04 and tall:
+            out = portrait('jo', w, h, at, dt/2.34, (.5, .30, 1.0), (.51, .43, 1.0))
+        elif at < 44.04:
             def nurse(g):
                 g.levels(1086, 412, at)
                 g.text('Jo', 1084, 566, 132, MILK, 430, True, 0)
                 g.text('Surgery team', 1086, 654, 58, MINT, 510, False, 0)
-            out = beside('jo', w, h, at, dt/3.18, (.5, .36, 1.), nurse)
+            out = beside('jo', w, h, at, dt/2.34, (.5, .36, 1.), nurse)
         else:
             out = log_call(w, h, at)
     elif cut == 16:

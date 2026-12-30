@@ -8,7 +8,7 @@ Before her dad’s heart bypass, Mia asks him to call her every morning. He’s 
 
 Tom, Mia and Jo are fictional. Their faces are AI-generated illustrations and their voices are synthetic. No real patient, clinician or family appears.
 
-Three scenes show the working app. We recorded Olo Heart in the iOS 26.5 Simulator on a simulated iPhone 17 Pro with the app’s built-in sample. They carry the label “Olo Heart · Sample data”. The plan screen is matched onto a filmed phone. In the check-in and call log, the camera moves closer to the relevant controls. A small circle marks each tap. We shortened the pauses between taps.
+Three scenes show the working app. We recorded Olo Heart in the iOS 26.5 Simulator on a simulated iPhone 17 Pro with the app’s built-in sample. They carry the label “Olo Heart · Sample data”. You first see the plan on a filmed phone. We cut to the recording before Tom taps “Get ready for surgery.” A circle shows where he touches the screen. We cut between answers in the check-in and call log, skipping the pauses and two taps on Next. After Tom taps “Save call,” you can see the confirmation in the app.
 
 The scale, the wristband, the shared check-in and Mia’s view of it are future concepts. They’re drawn for this film and labeled “Future concept”. They aren’t in the app. Olo Heart is in private testing, and sample mode can’t send a message. The phone call, the visit and the medicine change are part of the story.
 
@@ -16,16 +16,16 @@ The scale, the wristband, the shared check-in and Mia’s view of it are future 
 | --- | --- |
 | 0–10 s | Mia’s request, the plan in Olo Heart, San Francisco at 5:15 am, coffee |
 | 10–17 s | A future scale and wristband show his weight and pulse are up |
-| 17–24 s | He taps the dial for “Somewhat worse,” selects “Tired” and saves it |
+| 17–24 s | He taps “Somewhat worse,” opens “Record my concerns,” chooses “Tired” and saves it |
 | 24–31 s | He taps “Share once” and Mia reads his check-in, a future concept |
 | 31–42 s | Mia calls his surgery team and writes it down. His phone rings |
 | 42–45 s | Jo calls from his surgery team |
-| 45–49 s | Jo asks him to come in. He records that they spoke in Olo Heart |
+| 45–49 s | Jo asks him to come in. Tom picks “Spoke with someone,” “Surgery team” and “I got the call” in Olo Heart, then saves |
 | 49–60 s | After his visit, he’s back home and coffee’s on him tomorrow |
 
 The film shows one invented family. It makes no claims about treatment or outcomes, and it isn’t advice about symptoms. For general background, see [MedlinePlus on going home after heart bypass](https://medlineplus.gov/ency/patientinstructions/000102.htm).
 
-The [eight-second app clip](../../public/devices/media/film/his-request.mp4) on the page is a continuous, uncropped display recording of the family request screen in sample mode.
+The [eight-second app clip](../../public/devices/media/film/his-request.mp4) on the page shows a request to help with a call. Tom picks “Change request,” then “Help me follow up.” This is a continuous, uncropped recording in sample mode. No text goes out.
 
 ## Credits
 
@@ -60,3 +60,15 @@ bash finish.sh
 ```
 
 `cut.py` holds the timeline and the spoken lines. `captions.py` writes the caption file from those lines, and the page builds its transcript from the caption file. `soundtrack.py` and `levels.py` document the mix of the voice takes. A picture edit only needs the supplied mix. Update the tests and poster frames with any story changes.
+
+## Family request clip
+
+This uses a separate cleared recording of the full phone display at 25 fps. Use frames 63 through 262 inclusive. The poster shows the new draft on frame 243. Both frame numbers and the touch positions in the main edit are specific to the recordings in the manifest.
+
+```sh
+ffmpeg -v error -nostdin -y -i raw/testCFamily.mov -an -map 0:v:0 -map_metadata -1 \
+  -vf 'trim=start_frame=63:end_frame=263,setpts=PTS-STARTPTS,scale=804:1748:flags=lanczos,format=yuv420p' \
+  -c:v libx264 -threads 4 -preset slow -crf 18 -g 50 -profile:v high -pix_fmt yuv420p -movflags +faststart out/his-request.mp4
+ffmpeg -v error -nostdin -y -i raw/testCFamily.mov -an -map 0:v:0 -map_metadata -1 \
+  -vf 'select=eq(n\,243),scale=804:1748:flags=lanczos' -frames:v 1 -c:v libwebp -quality 91 out/his-request.webp
+```

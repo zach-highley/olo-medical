@@ -84,6 +84,21 @@ test("a visitor can read the entire narrated story without audio or scripts", ()
   }
 });
 
+test("the transcript follows Dad’s choices in all three app scenes", () => {
+  const story = html.split('<details id="transcript">')[1].split("</details>")[0];
+  const choices = ["Get ready for surgery", "Somewhat worse", "Record my concerns", "Tired", "Save", "Share once",
+    "Spoke with someone", "Surgery team", "I got the call", "Save call"];
+  let previous = -1;
+  for (const label of choices) {
+    const where = story.indexOf(label, previous + 1);
+    assert.ok(where > previous, label);
+    previous = where;
+  }
+  assert.doesNotMatch(story, /the second button on the dial/);
+  assert.match(story, /future concept, he taps “Share once/);
+  assert.match(story, /sample data/);
+});
+
 test("the filmed opening is separate from the uninterrupted app recording", () => {
   assert.match(html, /together\.webp" width="1122" height="1402" fetchpriority="high"/);
   assert.ok(bytes("devices/media/img/together.webp").length < 135_000);

@@ -19,12 +19,13 @@ const cues = readFileSync(here("public" + captions), "utf8").trim().split("\n\n"
 // Each note sits before the caption with that number. The rest is the film’s own dialogue.
 const notes = {
   0: "It’s 5:15 am in San Francisco and 8:15 am in North Carolina. Before her dad’s heart bypass, Mia asks for one thing.",
+  1: "Dad opens “Get ready for surgery” in Olo Heart.",
   3: "Day four at home. Tom steps on a scale and looks at a wristband. Both are future concepts.",
-  5: "In Olo Heart, Dad taps the second button on the dial for “Somewhat worse.” He chooses “Tired” and taps Save.",
+  5: "In Olo Heart, Dad taps “Somewhat worse,” then “Record my concerns.” He chooses “Tired” and taps Save.",
   6: "In a future concept, he taps “Share once.”",
   8: "Mia reads Dad’s check-in on her phone.",
   10: "She calls the number on his discharge papers.",
-  15: "Dad logs the call in Olo Heart. He taps “I got the call,” then “Spoke with someone” and “Save call.”",
+  15: "Dad logs the call in Olo Heart. He chooses “Spoke with someone,” “Surgery team” and “I got the call.” He taps “Save call.”",
   17: "After his visit.",
 };
 const script = [];
