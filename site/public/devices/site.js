@@ -311,7 +311,7 @@ function routine(section) {
   const photo = section.querySelector("img");
   const reading = section.querySelector("audio");
   const anchor = trigger.cloneNode(true);
-  let started = false, resume = false, manual = false, failed = false, inView = false, playingArea = false;
+  let started = false, resumeAt = null, manual = false, failed = false, inView = false, playingArea = false;
   function state(label, active) {
     trigger.setAttribute("aria-label", label + " " + name + " example");
     trigger.querySelector("span").textContent = label;
@@ -331,6 +331,23 @@ function routine(section) {
     video.classList.remove("show");
     photo.removeAttribute("aria-hidden");
   }
+  // A seek can finish before the restored picture arrives. Leave the
+  // photo up through the first frame if the decoder sends its opening shot.
+  let waiting = null;
+  function restore(at) {
+    video.currentTime = at;
+    if (!video.requestVideoFrameCallback) return;
+    const ready = () => {
+      if (waiting !== ready) return;
+      waiting = null;
+      reveal();
+    };
+    waiting = ready;
+    video.requestVideoFrameCallback((_, frame) => {
+      if (frame.mediaTime + .08 < at) video.requestVideoFrameCallback(ready);
+      else ready();
+    });
+  }
   function play(fromButton = false) {
     started = true;
     manual = fromButton;
@@ -338,7 +355,12 @@ function routine(section) {
     for (const other of clips) {
       if (other !== section) other.querySelector("video").pause();
     }
+    // An offscreen decoder can restart at zero even when the browser
+    // reports the previous time and a full buffer. Restore that time on play.
+    waiting = null;
     if (video.ended) video.currentTime = 0;
+    else if (resumeAt > 0) restore(resumeAt);
+    resumeAt = null;
     video.play().catch(error => {
       if (error.name === "AbortError") return;
       if (fromButton || error.name !== "NotAllowedError") fallback();
@@ -346,18 +368,24 @@ function routine(section) {
     });
   }
   action(trigger, () => {
-    resume = false;
     if (video.paused) play(true);
     else video.pause();
   });
   video.addEventListener("error", fallback);
-  video.addEventListener("play", () => state("Pause", true));
+  video.addEventListener("play", () => {
+    // A browser may start an offscreen clip by itself on return. Only a
+    // requested play above clears the saved pause, including in Reduce Motion.
+    if (resumeAt !== null) return video.pause();
+    state("Pause", true);
+  });
   // The first timeupdate can arrive several frames into a seven-second clip.
-  video.addEventListener("playing", () => {
-    if (failed || video.paused) return;
+  function reveal() {
+    if (failed || video.paused || video.seeking || waiting) return;
     video.classList.add("show");
     photo.setAttribute("aria-hidden", "true");
-  });
+  }
+  video.addEventListener("playing", reveal);
+  video.addEventListener("seeked", reveal);
   video.addEventListener("timeupdate", () => {
     if (video.duration > 0 && !failed) {
       trigger.style.setProperty("--arc", 360 * video.currentTime / video.duration + "deg");
@@ -378,12 +406,16 @@ function routine(section) {
     playingArea = active;
     if (!visible || !active || (changed && reduced.matches)) {
       if (!video.paused) {
-        resume = !manual && !video.ended;
+        // Zero is a valid starting position. A deliberate pause stays paused.
+        resumeAt = video.ended ? null : video.currentTime;
         video.pause();
+        if (resumeAt > 0 && !changed && photo.naturalWidth) {
+          video.classList.remove("show");
+          photo.removeAttribute("aria-hidden");
+        }
       }
       if (!visible || !active) reading?.pause();
-    } else if (!failed && !reduced.matches && !saver && (!started || resume)) {
-      resume = false;
+    } else if (!failed && !reduced.matches && !saver && !manual && (!started || resumeAt !== null)) {
       play();
     }
   };
