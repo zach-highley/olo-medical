@@ -1,5 +1,7 @@
 # Coffee’s on me
 
+This report covers the earlier edit. [See the current film and verification](../check-in/).
+
 [Watch the minute](https://olomedical.com/#example) · [Read the conversation](https://olomedical.com/devices#transcript) · [Try a family request](https://olomedical.com/for/patients/#family)
 
 It’s 5:15 am in San Francisco. Mia’s dad is four days home from heart surgery in North Carolina. Today he’s tired, and he wants her on the call.
