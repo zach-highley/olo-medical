@@ -233,6 +233,8 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
   /* Keep large reading sizes below the filmed button. Only the fade meets the first line. */
   .opening-shot {
     position: relative; inset: auto; align-self: stretch;
+    /* Keep a fractional device pixel of video from leaking below the fade. */
+    mask-image: linear-gradient(black 97%, transparent 99%);
     min-height: calc(min(92vw, clamp(14rem, 38svh, 23rem)) + 32px); margin-bottom: -32px;
   }
   .opening-shot img { width: 100%; left: 0; mask-image: none }
@@ -303,7 +305,7 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
   .opening h1 span { display: inline; padding: 0 }
   .opening h1 + p { margin: 0; padding: 0; max-width: 42vw; font-size: 1.08rem }
   .opening .eyebrow { max-width: 46vw }
-  .opening-shot { position: absolute; inset: 0 0 0 38%; min-height: 0; margin: 0 }
+  .opening-shot { position: absolute; inset: 0 0 0 38%; min-height: 0; margin: 0; mask-image: none }
   .opening-shot video { object-position: 50% 16% }
   .opening-shot img { width: 88%; left: 12%; object-position: center 37%; mask-image: linear-gradient(90deg, transparent, black 19%) }
   .opening-shot::after { background: linear-gradient(90deg,#061b21 0%,#061b21ce 28%,transparent 53%) }
