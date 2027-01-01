@@ -1,5 +1,7 @@
 # The sound Mia misses
 
+**Archived** · These results are for the [earlier cut](https://github.com/zach-highley/olo-medical/tree/685f890b6ffed5871640418ec2e6d8e47a840c0e/site/film/coffee/). The website now shows [two morning calls](../mornings/). Links to the live site open the current version.
+
 [Watch their call · 1 min](https://olomedical.com/#example) · [Read the story](https://olomedical.com/devices#transcript) · [See the edit and credits](../../site/film/coffee/) · [Check the measurements](checks.json)
 
 It’s 5:15 am in San Francisco. Mia’s on the phone with her dad in North Carolina. It takes her a few seconds to realize why his kitchen sounds so quiet.

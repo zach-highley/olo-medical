@@ -4,6 +4,8 @@
 
 Tom’s in North Carolina, three hours ahead of Mia in San Francisco. He likes to grind his own coffee. Four days after he comes home from bypass surgery, his daughter calls. Why is the kitchen so quiet?
 
+[See the playback and phone checks](../../../reports/mornings/) · [Compare the previous cut](https://github.com/zach-highley/olo-medical/tree/685f890b6ffed5871640418ec2e6d8e47a840c0e/site/film/coffee/)
+
 ## Two mornings
 
 | Time | Picture and sound |
@@ -66,7 +68,7 @@ bash poster.sh
 python3 meter.py
 ```
 
-`cut.py` sets the pace for the two compositions. `captions.py` holds the spoken lines and sound cues. The site reads its transcript from the same caption file, adding short descriptions of the action. `soundtrack.py` documents how we mixed the individual takes. A picture edit needs only the finished mix. `meter.py` checks the audio in both exports, including loudness, mono compatibility and identical AAC packets. If the edit changes, review the tap times, captions, transcript, poster and tests together.
+`cut.py` sets the pace for the two compositions. `captions.py` holds the spoken lines and sound cues. The site reads its transcript from the same caption file, adding short descriptions of the action. On the web, two short descriptions of background sounds sit at the upper right during the check-in to keep the choices clear. Some external players choose their own caption position. `soundtrack.py` documents how we mixed the individual takes. A picture edit needs only the finished mix. `meter.py` checks the audio in both exports, including loudness, mono compatibility and identical AAC packets. If the edit changes, review the tap times, captions, transcript, poster and tests together.
 
 ## Silent opening
 

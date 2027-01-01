@@ -16,6 +16,7 @@ The four custom devices are design studies. The illustrations show intended use.
 - [Practice a call with Thomas](https://olomedical.com/heart/#call) or [read one of Dad’s texts](https://olomedical.com/for/patients/#family).
 - Turn a device in the [gallery](https://olomedical.com/devices/notes). If your browser cannot show 3D, you can still see the device and play the film. [See the comparison and browser checks](reports/gallery/).
 - On the wristband page, tap a number for an explanation. Print the page to keep all three explanations.
+- See [the new film checks](reports/mornings/) for timing, captions, phone layouts and recovery after a stall.
 - See [the previous morning call](https://github.com/zach-highley/olo-medical/tree/685f890b6ffed5871640418ec2e6d8e47a840c0e/reports/conversation/), including playback and caption checks.
 - The [earlier check-in](reports/check-in/) and [first edit](reports/coffee/) are archived.
 - Find the [current edit and credits](site/film/coffee/) and the [earlier illustrated film and production checks](reports/five-fifteen).
