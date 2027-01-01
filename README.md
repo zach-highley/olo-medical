@@ -16,6 +16,7 @@ This fictional story combines licensed footage, synthetic voices, Olo Heart in t
 - [Practice a call with Thomas](https://olomedical.com/heart/#call) or [read one of Dad’s texts](https://olomedical.com/for/patients/#family).
 - Turn a device in the [gallery](https://olomedical.com/devices/notes). If your browser cannot show 3D, you can still see the device and play the film. [See the comparison and browser checks](reports/gallery/).
 - On the wristband page, tap a number for an explanation. Print the page to keep all three explanations.
+- [See the family alerts walkthrough and TEST results](reports/family-alerts/), including the two consent screens and the Scale playback checks.
 - The [previous edition](reports/mornings/) includes timing, caption, phone layout and stall recovery checks.
 - See [the previous morning call](https://github.com/zach-highley/olo-medical/tree/685f890b6ffed5871640418ec2e6d8e47a840c0e/reports/conversation/), including playback and caption checks.
 - The [earlier check-in](reports/check-in/) and [first edit](reports/coffee/) are archived.
