@@ -57,7 +57,7 @@ const intro = `<section class="feature story" id="intro" aria-labelledby="headli
     <p>It’s 5:15 am in San Francisco. Mia’s phone lights up. Dad’s home after bypass in North Carolina.</p>
     <div class="actions">
       <a class="solid" ${watch}>${play} Watch their story <span>1:00</span></a>
-      <a href="#message">What works today? ${icon("down")}</a>
+      <a href="#message">Dad’s text ${icon("down")}</a>
     </div>
   </div>
   ${cinemaDialog("#transcript")}
