@@ -302,8 +302,15 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
   .opening { padding-block: .5rem }
   .opening h1 { margin-block: .25rem .45rem }
   .opening h1 + p { font-size: 1rem; max-width: 49vw }
+}
+@media (max-height: 23em) and (orientation: landscape) {
   .actions { margin-top: .6rem; gap: 0 .55rem; max-width: 49vw }
   .actions a { font-size: .94rem }
+  /* Keep both actions on the first screen without shrinking their hit areas. */
+  .solid { padding-inline: .55rem }
+}
+@media (max-width: 35em) and (max-height: 23em) and (orientation: landscape) {
+  .actions svg { display: none }
 }
 @media (prefers-reduced-motion: reduce) {
   .opening-shot :is(img,video) { transform: none; transition: none }
