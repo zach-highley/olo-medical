@@ -98,14 +98,21 @@ test("a visitor can read the entire narrated story without audio or scripts", ()
   const text = html.replace(/\s+/g, " ");
   assert.equal(cues.length, 34);
   let at = 0;
+  const upper = [];
   for (const cue of cues) {
     const [line, ...words] = cue.split("\n");
-    const [start, end] = line.split(" --> ").map(t => Number(t.replace(/^00:00:/, "")));
+    const [from, to, ...settings] = line.split(/ --> | /);
+    const [start, end] = [from, to].map(t => Number(t.replace(/^00:00:/, "")));
+    if (settings.length) {
+      assert.deepEqual(settings, ["line:2%", "position:94%", "align:end"]);
+      upper.push([start, words.join(" ")]);
+    }
     assert.ok(start >= at && end > start && end <= 60);
     at = end;
     const said = words.join(" ").replace(/^<v [A-Z][a-z]+>/, "");
     assert.ok(said && !said.includes("<") && text.includes(said), said);
   }
+  assert.deepEqual(upper, [[11.95, "[Soft music]"], [16.2, "[Birds chirp]"]]);
   assert.ok(at >= 57);
   assert.match(html, /<track kind="captions"[^>]+ default>/);
   assert.match(html, /data-cc aria-pressed="false" aria-label="English captions"/);

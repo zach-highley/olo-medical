@@ -10,7 +10,7 @@ LINES = [
     (6.94, 8.40, 'Tom', '[chuckles] Oh, well then.'),
     (8.42, 10.48, 'Mia', 'Wait. You want me getting these alerts?'),
     (10.53, 11.78, 'Tom', 'Yeah. I do.'),
-    (11.95, 14.66, '', '[Soft guitar and piano]'),
+    (11.95, 14.66, '', '[Soft music]'),
     (16.20, 17.86, '', '[Birds chirp]'),
     (18.62, 20.04, '', '[Footsteps on the scale]'),
     (21.00, 22.06, '', '[Wristband buzzes]'),
@@ -49,7 +49,10 @@ def captions():
     for a, b, who, words in LINES:
         assert previous <= a < b <= 60
         previous = b
-        out += [f"{stamp(a)} --> {stamp(b)}", (f"<v {who}>" if who else "")+words, ""]
+        # Leave the check-in answers clear. The sample label sits at top left.
+        upper = words in ("[Soft music]", "[Birds chirp]")
+        settings = " line:2% position:94% align:end" if upper else ""
+        out += [f"{stamp(a)} --> {stamp(b)}{settings}", (f"<v {who}>" if who else "")+words, ""]
     return "\n".join(out)
 
 
