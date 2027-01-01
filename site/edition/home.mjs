@@ -49,9 +49,9 @@ const story = `<section id="example" class="patient-film">
   <img loading="lazy" src="${poster}" alt="Mia laughs on the phone. Her dad smiles at the window." width="1122" height="1402">
   <div class="story-words">
     <p class="label">Dad’s in North Carolina.<br>Mia’s in San Francisco.</p>
-    <h2>5:15 am.<br>It’s Dad.</h2>
+    <h2>5:15 am.<br>Coffee?</h2>
     <a class="solid" data-story ${watch}>${play} Watch their story <span>1:00</span></a>
-    <p class="honest">Fictional story · Includes future concepts</p>
+    <p class="honest">Fictional story · Family alerts are a concept</p>
   </div>
   ${cinemaDialog("/devices#transcript")}
 </section>`;

@@ -12,6 +12,6 @@ for pair in wide:coffee phone:coffee-phone; do
     -color_primaries bt709 -colorspace bt709 -color_trc bt709 \
     -c:a aac -ac 2 -ar 48000 -b:a 144k -movflags +faststart \
     -metadata title="Coffee’s on me · Olo Heart" \
-    -metadata comment="Fictional story. App scenes are Olo Heart with sample data. Wristband, scale and sharing are future concepts." \
+    -metadata comment="Fictional story. App scenes are Olo Heart with sample data. Wristband, scale and automatic family alerts are future concepts." \
     -t 60 "$target"
 done

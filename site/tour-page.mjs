@@ -23,16 +23,18 @@ const cues = readFileSync(here("public" + captions), "utf8").trim().split("\n\n"
 // Place each action before the first caption it accompanies. Keep names and
 // spoken words in the VTT so both versions and the transcript stay in sync.
 const notes = new Map([
-  [0, "Before his heart bypass, Tom gets a call from his daughter, Mia."],
-  [3.08, "Dad opens “Get ready for surgery” in Olo Heart."],
-  [7.26, "It’s 5:15 am in San Francisco and 8:15 am in North Carolina."],
-  [9.60, "Day four at home. In this future concept, the scale shows 3.5 pounds more than yesterday. His wristband shows a higher pulse."],
-  [18.67, "In Olo Heart, Dad taps “Somewhat worse,” then “Record my concerns.” He chooses “Tired” and taps Save."],
-  [25.81, "In a future concept, he taps “Share once.”"],
-  [26.81, "Mia reads the check-in Dad shared."],
-  [32.25, "She calls the number on his discharge papers."],
-  [45.55, "Dad logs the call in Olo Heart. He chooses “Spoke with someone,” “Surgery team” and “I got the call.” He taps “Save call.”"],
-  [50.17, "After his visit, Tom writes in his notebook."],
+  [0.06, "Before his heart bypass, Tom talks to his daughter, Mia."],
+  [2.64, "Dad opens “Get ready for surgery” in Olo Heart."],
+  [6.04, "It’s 5:15 am in San Francisco and 8:15 am in North Carolina."],
+  [10.53, "In a future concept, Dad taps “Allow alerts” so Mia can hear about changes in his weight or pulse."],
+  [11.95, "Day four at home. In Olo Heart, Dad picks “Somewhat worse,” chooses “Tired” and taps Save."],
+  [18.62, "Two device concepts. The scale shows 3.5 pounds more than yesterday. His wristband shows a higher pulse."],
+  [26.36, "The alert reads “Dad’s readings changed.” Mia taps “Call Dad” in San Francisco."],
+  [38.74, "Mia calls Dad’s surgery team."],
+  [45.02, "Dad’s phone rings."],
+  [48.30, "In Olo Heart, Dad chooses “I got the call” and taps “Save call.” He sees that it’s saved."],
+  [49.95, "The next morning, Mia calls again. Dad makes coffee."],
+  [57.92, "Two cups of coffee. It’s 5:15 am for Mia and 8:15 am for Dad."],
 ]);
 const script = [];
 cues.forEach(([time, who, words]) => {
@@ -50,12 +52,12 @@ const intro = `<section class="feature story" id="intro" aria-labelledby="headli
     <video muted playsinline aria-hidden="true" preload="none" data-intro="${preview}"></video>
   </div>
   <div class="opening">
-    <p class="eyebrow">Olo Heart · Fictional story</p>
+    <p class="eyebrow">Fictional story · Family alerts are a concept</p>
     <h1 id="headline">“Coffee’s <span>on me.”</span></h1>
-    <p>Dad’s home after bypass in North Carolina. In San Francisco, Mia picks up at 5:15 am.</p>
+    <p>It’s 5:15 am in San Francisco. Mia’s phone lights up. Dad’s home after bypass in North Carolina.</p>
     <div class="actions">
       <a class="solid" ${watch}>${play} Watch their story <span>1:00</span></a>
-      <a href="#message">See his text ${icon("down")}</a>
+      <a href="#message">What works today? ${icon("down")}</a>
     </div>
   </div>
   ${cinemaDialog("#transcript")}
@@ -85,14 +87,14 @@ const after = `<div data-version="after" class="moment">
     <h3>Before surgery</h3>
     <p>They open Dad’s plan. Her brother will drive. Mia will call each morning.</p>
     <h3>Four days home</h3>
-    <p>Dad taps “Tired” and asks Mia for help. She calls his surgery team.</p>
+    <p>Dad reviews the text in Messages. He decides whether to send it.</p>
     <a class="more" href="/heart/#check-in">Try the check-in ${arrow}</a>
   </div>
 </div>`;
 
 const comparison = `<section class="difference wrap" id="message" aria-labelledby="changed">
   <div class="heading">
-    <h2 id="changed">What changed?</h2>
+    <h2 id="changed">In the app today</h2>
     <div class="switch" role="group" aria-label="Compare their experience" hidden>
       <button data-compare="before" aria-pressed="false">Before Olo</button>
       <button data-compare="after" aria-pressed="true">After Olo</button>
@@ -107,7 +109,7 @@ const comparison = `<section class="difference wrap" id="message" aria-labelledb
     <div class="script">
       <h3>Coffee’s on me</h3>
       ${transcript}
-      <p class="fine">This fictional story about heart bypass surgery (CABG) uses licensed footage and synthetic voices. The people on screen play fictional roles. The app scenes show Olo Heart in the iPhone Simulator with sample data. The wristband, scale and shared check-in are future concepts. Olo Heart is in private testing. Sample mode can’t send a message.</p>
+      <p class="fine">This fictional story about heart bypass surgery (CABG) uses licensed footage and synthetic voices. The people on screen play fictional roles. The app scenes show Olo Heart in the iPhone Simulator with sample data. The wristband, scale and automatic family alerts are future concepts. Olo Heart is in private testing. Sample mode can’t send a message.</p>
     </div>
   </details>
 </section>`;
@@ -136,7 +138,7 @@ const familyStory = `<section id="family" class="distance" aria-labelledby="near
         <button data-share="time" aria-pressed="true">Time only</button>
         <button data-share="note" aria-pressed="false">Add his note</button>
       </div>
-      <p class="fine">The shared check-in in the film is a future idea. It isn’t in the app.</p>
+      <p class="fine">This view and the alert in the film are ideas for the future.</p>
       </details>
     </div>
     <figure class="app-recording">

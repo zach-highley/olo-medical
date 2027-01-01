@@ -29,7 +29,11 @@ test("the homepage offers the same film and keeps the practice call on Heart", (
   assert.equal(once(home).replace("/devices#transcript", "#transcript"), once(html));
   assert.match(home, /data-watch data-portrait="\/devices\/media\/film\/coffee-phone\.mp4\?cut=[0-9a-f]{12}"/);
   assert.match(home, /href="\/devices\/media\/film\/coffee\.mp4\?cut=[0-9a-f]{12}" data-watch/);
-  assert.match(home, /Fictional story · Includes future concepts/);
+  assert.match(home, /5:15 am[.]<br>Coffee[?]/);
+  assert.match(home, /Fictional story · Family alerts are a concept/);
+  assert.match(html.split('id="headline"')[0], /Fictional story · Family alerts are a concept/);
+  assert.match(html, /No remote monitoring or automatic alerts/);
+  assert.doesNotMatch(html, /Mia picks up|Share once|check-in in the film/);
   assert.doesNotMatch(once(home), /autoplay|preload="auto"/);
   assert.match(bytes("heart/index.html").toString(), /src="\/assets\/the-call.mp4"/);
   assert.match(home, /href="#example-call"/);
@@ -50,11 +54,13 @@ test("both videos, the dialogue, poster and direct links share a content version
 
 test("readers can follow the calls, the missed coffee and the visit without sound", () => {
   const scene = html.split('<details id="transcript">')[1].split("</details>")[0];
-  const beats = ["Before his heart bypass", "Five fifteen.", "Day four at home",
-    "where’s that noisy grinder?", "I had to sit down.", "Share once", "[Mia’s phone buzzes]",
-    "check-in Dad shared", "Can I call your team?", "Would you?", "Could you call him?",
-    "[Tom’s phone buzzes]", "Could you come in this morning?", "After his visit",
-    "They changed one of my meds.", "[Coffee grinder whirs]", "Coffee’s on me."];
+  const beats = ["Before his heart bypass", "Five fifteen.", "You want me getting these alerts?",
+    "Allow alerts", "Yeah. I do.", "Day four at home", "Somewhat worse", "Tired",
+    "3.5 pounds", "higher pulse", "[Mia’s phone pings]", "Call Dad", "Hey, hon.",
+    "I just got a ping", "I don’t hear your grinder.", "Had to sit down.", "Want me to call your team?",
+    "Could you call him?", "I’ll call him now.", "Can you come in this morning?", "Save call",
+    "I can get a ride.", "The next morning", "How are you feeling?", "Better.",
+    "They changed one of my pills yesterday.", "[Coffee grinder whirs]", "Coffee’s on me."];
   let previous = -1;
   for (const line of beats) {
     const next = scene.indexOf(line, previous + 1);
@@ -90,7 +96,7 @@ test("a visitor can read the entire narrated story without audio or scripts", ()
   const cues = bytes(stem + ".vtt").toString().trim().split("\n\n");
   assert.equal(cues.shift(), "WEBVTT");
   const text = html.replace(/\s+/g, " ");
-  assert.equal(cues.length, 35);
+  assert.equal(cues.length, 34);
   let at = 0;
   for (const cue of cues) {
     const [line, ...words] = cue.split("\n");
@@ -119,8 +125,8 @@ test("a visitor can read the entire narrated story without audio or scripts", ()
 
 test("the transcript follows Dad’s choices in all three app scenes", () => {
   const story = html.split('<details id="transcript">')[1].split("</details>")[0];
-  const choices = ["Get ready for surgery", "Somewhat worse", "Record my concerns", "Tired", "Save", "Share once",
-    "Spoke with someone", "Surgery team", "I got the call", "Save call"];
+  const choices = ["Get ready for surgery", "Allow alerts", "Somewhat worse", "Tired", "Save",
+    "Dad’s readings changed", "Call Dad", "I got the call", "Save call"];
   let previous = -1;
   for (const label of choices) {
     const where = story.indexOf(label, previous + 1);
@@ -128,7 +134,9 @@ test("the transcript follows Dad’s choices in all three app scenes", () => {
     previous = where;
   }
   assert.doesNotMatch(story, /the second button on the dial/);
-  assert.match(story, /future concept, he taps “Share once/);
+  assert.match(story, /future concept, Dad taps “Allow alerts/);
+  assert.match(story, /Mia taps “Call Dad/);
+  assert.match(html, /Dad reviews the text in Messages/);
   assert.match(story, /sample data/);
 });
 

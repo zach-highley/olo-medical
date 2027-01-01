@@ -84,6 +84,11 @@
       "url": "https://www.pexels.com/video/close-up-video-of-person-using-a-smartwatch-9130464/",
       "author": "Dario Fernandez Ruz",
       "sha256": "95bfbe5e3b40de4d8ec7ec9faa9047d175e36f6295cb08d211a780d09c86c03b"
+    },
+    "852348": {
+      "author": "Distill",
+      "url": "https://www.pexels.com/video/coffee-at-the-morning-852348/",
+      "sha256": "9232a04106fd5b754cbb445cf63f3d05b8a030e43d4a2ef8fa525e03f0b133c1"
     }
   },
   "app_captures": {
@@ -92,5 +97,5 @@
     "call": "e61b3c8429e466a62f68fdce1121a306b8e177e867435cf4ff667bad10c0dfeb",
     "testCFamily": "0d6aa4d410b6b9863fbb429ea15ffedd7c2ddfbecd0ae4006e4e156bd742e061"
   },
-  "mixed_audio": "a8b4a22654245841f1b51b8477e82b76d3a39e1e5d9a2c28c30dbe67644b3a53"
+  "mixed_audio": "8f2f7a953e15f6fbed14a6e0059004f49b5afb1f6590dd99ab8dd321dddda188"
 }
