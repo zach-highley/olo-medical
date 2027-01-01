@@ -2,6 +2,10 @@
 // Both engines run on a computer. This does not exercise iOS Dynamic Type.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+const track = new URL("../site/public/devices/media/film/coffee.vtt", import.meta.url);
+const cueCount = readFileSync(track, "utf8").split(" --> ").length - 1;
+assert.ok(cueCount > 0);
 const { chromium, webkit, devices } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || "@playwright/test");
 
 async function check(browser, engine, host, path) {
@@ -68,10 +72,10 @@ async function check(browser, engine, host, path) {
       assert.ok(fits, "Full video and all controls must fit");
     }
     async function captions() {
-      await page.waitForFunction(() => {
+      await page.waitForFunction(expected => {
         const track = document.querySelector(".cinema video").textTracks[0];
-        return track.mode === "showing" && track.cues?.length === 21;
-      });
+        return track.mode === "showing" && track.cues?.length === expected;
+      }, cueCount);
     }
     const cc = dialog.locator("[data-cc]");
     await start.tap();

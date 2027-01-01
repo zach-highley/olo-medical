@@ -12,6 +12,7 @@ The four custom devices are design studies. The illustrations show intended use.
 - [Practice a call with Thomas](https://olomedical.com/heart/#call) or [read one of Dad’s texts](https://olomedical.com/for/patients/#family).
 - Turn a device in the [gallery](https://olomedical.com/devices/notes). If your browser cannot show 3D, you can still see the device and play the film. [See the comparison and browser checks](reports/gallery/).
 - On the wristband page, tap a number for an explanation. Print the page to keep all three explanations.
+- Check [the live family film](reports/conversation/), including portrait playback, caption placement and recovery on a slow connection.
 - The [previous cut](reports/check-in/) and [earlier edit](reports/coffee/) are archived.
 - Find the [current edit and credits](site/film/coffee/) and the [earlier illustrated film and production checks](reports/five-fifteen).
 - The [earlier 3D tour report](reports/at-home.md) documents a previous release.

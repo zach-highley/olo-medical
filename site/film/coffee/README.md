@@ -32,14 +32,14 @@ The [eight-second app clip](../../public/devices/media/film/his-request.mp4) on 
 
 ## Footage and sound
 
-The [source list](sources.json) links to all 17 shots with credits and checksums. The two phone recordings on the page and the story use four sample captures in total.
+The [source list](sources.json) links to all 17 source videos with credits and checksums. We used four Olo Heart sample captures across the story, the silent opening and the request clip.
 
 - Coverr supplied the family and grinder footage, including [answering](https://coverr.co/videos/an-old-man-answering-his-smartphone-ug5uizjcgo), [dialing](https://coverr.co/videos/old-man-making-a-call-plxza4ckex), [taking notes](https://coverr.co/videos/old-man-writing-in-a-notebook-jujkfmmbxj), [waiting by the window](https://coverr.co/videos/an-old-man-looking-out-of-the-window-czawtxw8ov), [leaving for the visit](https://coverr.co/videos/an-old-man-leaving-his-apartment-1sysg5mtjd), [the early call](https://coverr.co/videos/a-woman-smiling-while-using-her-smartphone-5kfvzwrrni), [listening](https://coverr.co/videos/emotionally-talking-by-mobile-phone-rpkkoummqw), [the coffee grinder](https://coverr.co/videos/coffee-grinding-process-xtltnwkvvw). See the [Coverr license](https://coverr.co/license) and [terms](https://coverr.co/terms).
 - Zlatin Georgiev filmed the [weigh-in](https://www.pexels.com/video/close-up-video-of-person-a-using-weighing-scale-7555158/). Dario Fernandez Ruz filmed the [watch](https://www.pexels.com/video/close-up-video-of-person-using-a-smartwatch-9130464/).
 - Asad Mehmood filmed the [Golden Gate Bridge](https://www.pexels.com/video/golden-gate-bridge-at-dusk-aerial-view-34024355/). Jaxon Matthew Willis filmed the [mountain sunrise](https://www.pexels.com/video/drone-footage-of-a-mountain-landscape-at-sunrise-12742745/).
 - Taryn Elliott filmed the [morning pour](https://www.pexels.com/video/a-woman-pouring-coffee-7301093/). Milko Robles filmed the [hand writing a note](https://www.pexels.com/video/close-up-video-of-a-person-writing-on-a-paper-8631661/).
-- KoolShooters filmed the two phones used for the [plan](https://www.pexels.com/video/video-of-a-person-using-a-smartphone-6620395/) and the [incoming call and silent opening](https://www.pexels.com/video/video-of-a-person-using-a-phone-6620404/).
-- Hanna Pad filmed [moving shadows](https://www.pexels.com/video/a-shadow-of-leaves-swaying-in-the-wind-8516625/) and yudith djo filmed [morning leaves](https://www.pexels.com/video/morning-sunlight-shining-through-tree-branches-17082576/).
+- KoolShooters filmed the two phones used for the [plan](https://www.pexels.com/video/video-of-a-person-using-a-smartphone-6620395/) and the [shared check-in, call to the team and silent opening](https://www.pexels.com/video/video-of-a-person-using-a-phone-6620404/).
+- Hanna Pad filmed [moving shadows](https://www.pexels.com/video/a-shadow-of-leaves-swaying-in-the-wind-8516625/).
 
 The Golden Gate shot was filmed at dusk. See the [Pexels license](https://www.pexels.com/license/) and [terms](https://www.pexels.com/terms-of-service/). We discarded all source audio. We used Sound for the fictional voices, original score and sound effects. The [finished stereo mix](coffee.flac) goes with both cuts. The wordmark and type are from this site.
 

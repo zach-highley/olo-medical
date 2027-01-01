@@ -2,8 +2,13 @@
 // A fresh browser has no login. Only signed-out same-origin GET requests are allowed.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { poster } from "../site/edition/coffee.mjs";
+import { film, portraitFilm, captions } from "../site/tour.mjs";
 import { requests } from "../site/edition/requests.mjs";
 const { chromium, webkit, devices } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || "@playwright/test");
+// A browser may request the default caption track or probe a source before play.
+const cut = new URL(poster, "https://olomedical.com").search;
+const media = new Set([poster, film + cut, portraitFilm + cut, captions + cut]);
 const cases = [
   [chromium, "olomedical.com", null, true],
   [webkit, "www.olomedical.com", "iPhone 13", true],
@@ -22,7 +27,8 @@ for (const [engine, host, device, js] of cases) {
     await context.route("**/*", route => {
       const req = route.request(), u = new URL(req.url());
       if (["data:", "blob:"].includes(u.protocol)) return route.continue();
-      if (req.method() === "GET" && u.origin === origin && !/^\/founders/i.test(u.pathname) && !u.search) {
+      if (req.method() === "GET" && u.origin === origin && !/^\/founders/i.test(u.pathname) &&
+          (!u.search || media.has(u.pathname + u.search))) {
         return route.continue();
       }
       errors.push("Unexpected request");

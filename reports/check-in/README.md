@@ -1,5 +1,7 @@
 # When Dad is too tired to explain
 
+> This report covers the December 30 edit. See [the live-action version and current checks](../conversation/) or [the files tested here](https://github.com/zach-highley/olo-medical/tree/4fd1cf836185a3a87962df7c10a7433209f18c39/site).
+
 [Watch their story · 1 min](https://olomedical.com/devices) · [See his draft](https://olomedical.com/devices#family) · [Read the dialogue](https://olomedical.com/devices#transcript)
 
 Four days home from heart surgery in North Carolina, Tom feels worn out. His daughter Mia lives in San Francisco. Here’s what he taps before they talk.
