@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 const bytes = path => readFileSync(new URL("../public/" + path, import.meta.url));
@@ -26,13 +27,45 @@ test("the homepage offers the same film and keeps the practice call on Heart", (
   const home = bytes("index.html").toString();
   const once = page => page.match(/<dialog [^>]*class="cinema">[\s\S]*?<\/dialog>/)[0];
   assert.equal(once(home).replace("/devices#transcript", "#transcript"), once(html));
-  assert.match(home, /data-watch data-portrait="\/devices\/media\/film\/coffee-phone.mp4"/);
-  assert.match(home, /href="\/devices\/media\/film\/coffee.mp4" data-watch/);
+  assert.match(home, /data-watch data-portrait="\/devices\/media\/film\/coffee-phone\.mp4\?cut=[0-9a-f]{12}"/);
+  assert.match(home, /href="\/devices\/media\/film\/coffee\.mp4\?cut=[0-9a-f]{12}" data-watch/);
   assert.match(home, /Fictional story · Includes future concepts/);
   assert.doesNotMatch(once(home), /autoplay|preload="auto"/);
   assert.match(bytes("heart/index.html").toString(), /src="\/assets\/the-call.mp4"/);
   assert.match(home, /href="#example-call"/);
   assert.match(home, /href="#example-chat"/);
+});
+
+test("both videos, the dialogue, poster and direct links share a content version", () => {
+  const parts = [stem + ".mp4", stem + "-phone.mp4", stem + ".vtt", "devices/media/img/together.webp"];
+  const hash = createHash("sha256");
+  for (const asset of parts) hash.update(bytes(asset));
+  const cut = "?cut=" + hash.digest("hex").slice(0, 12);
+  for (const page of [html, bytes("index.html").toString()]) {
+    const found = Array.from(page.matchAll(/(?:href|src|data-portrait)="\/(devices\/media\/(?:film\/coffee|img\/together)[^"]*)"/g), m => m[1]);
+    assert.equal(found.length, 6);
+    assert.deepEqual(new Set(found), new Set(parts.map(part => part + cut)));
+  }
+});
+
+test("readers can follow the calls, the missed coffee and the visit without sound", () => {
+  const scene = html.split('<details id="transcript">')[1].split("</details>")[0];
+  const beats = ["Before his heart bypass", "Five fifteen.", "Day four at home",
+    "where’s that noisy grinder?", "I had to sit down.", "Share once", "[Mia’s phone buzzes]",
+    "check-in Dad shared", "Can I call your team?", "Would you?", "Could you call him?",
+    "[Tom’s phone buzzes]", "Could you come in this morning?", "After his visit",
+    "They changed one of my meds.", "[Coffee grinder whirs]", "Coffee’s on me."];
+  let previous = -1;
+  for (const line of beats) {
+    const next = scene.indexOf(line, previous + 1);
+    assert.ok(next > previous, line);
+    previous = next;
+  }
+  for (const page of [scene, bytes("about/index.html").toString()]) {
+    assert.match(page, /licensed footage/);
+    assert.match(page, /synthetic voices/);
+    assert.doesNotMatch(page, /AI-generated characters/);
+  }
 });
 
 test("all four patient requests are short and the same follow-up appears in the story", () => {
@@ -57,7 +90,7 @@ test("a visitor can read the entire narrated story without audio or scripts", ()
   const cues = bytes(stem + ".vtt").toString().trim().split("\n\n");
   assert.equal(cues.shift(), "WEBVTT");
   const text = html.replace(/\s+/g, " ");
-  assert.ok(cues.length > 12);
+  assert.equal(cues.length, 35);
   let at = 0;
   for (const cue of cues) {
     const [line, ...words] = cue.split("\n");
@@ -70,8 +103,8 @@ test("a visitor can read the entire narrated story without audio or scripts", ()
   assert.ok(at >= 57);
   assert.match(html, /<track kind="captions"[^>]+ default>/);
   assert.match(html, /data-cc aria-pressed="false" aria-label="English captions"/);
-  assert.ok(html.includes('href="/' + stem + '.mp4"'));
-  assert.ok(html.includes('data-portrait="/' + stem + '-phone.mp4"'));
+  assert.ok(html.includes('href="/' + stem + '.mp4?cut='));
+  assert.ok(html.includes('data-portrait="/' + stem + '-phone.mp4?cut='));
   for (const variant of ["", "-phone"]) {
     const video = bytes(stem + variant + ".mp4");
     assert.ok(video.length < 12 * 1024 ** 2);
@@ -100,7 +133,7 @@ test("the transcript follows Dad’s choices in all three app scenes", () => {
 });
 
 test("the filmed opening is separate from the uninterrupted app recording", () => {
-  assert.match(html, /together\.webp" width="1122" height="1402" fetchpriority="high"/);
+  assert.match(html, /together\.webp\?cut=[0-9a-f]{12}" width="1122" height="1402" fetchpriority="high"/);
   assert.ok(bytes("devices/media/img/together.webp").length < 135_000);
   assert.match(html, /iPhone Simulator · Sample data/);
   assert.match(html, /<video muted playsinline aria-hidden="true" preload="none" data-intro="[^"]+morning.mp4"/);

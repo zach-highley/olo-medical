@@ -1,14 +1,18 @@
-"""The clearly identified 'what if' passage is editorial animation, not the patient app."""
-import math
-import cv2 as cv
-import numpy as np
+"""Tom chooses one share. This entire passage is a labeled concept."""
 from functools import lru_cache
-from scene import Draw, still, background, plate, live, bgr, DEEP, MILK, MINT, PEACH, TEAL, finish
-from rushes import ramp, fill, frame, inplace, grade
+import numpy as np
+from locations import live
+from scene import Draw, background, bgr, DEEP, MINT, TEAL, finish
+from rushes import ramp, fill, inplace, grade
 
-@lru_cache(maxsize=3)
+
+@lru_cache(maxsize=2)
 def head(name):
-    return fill(still(name),244,244,.566 if name=='dad' else .453,.369,1.56 if name=='dad' else 1.38)
+    # Contact thumbnails from the same two live-action takes.
+    if name == "dad":
+        return live("pickup", 8.32, 244, 244, "east", .511, .396, 1.38)
+    return live("respond", 2.18, 244, 244, "west", .530, .370, 2.14)
+
 
 def card(g,t,inbox=False):
     """Local design space is 900 by 720, 46 pt minimum type."""
@@ -42,30 +46,29 @@ def card(g,t,inbox=False):
         g.taps(684,619,t,25.55,37)
     c.restore()
 
-def share(w,h,t):
-    tall=h>w
-    step=ramp(t,23.68,24.02)
-    if tall:
-        view=background(w,h,t)
-        hh=round(h*.651)
-        view[:hh]=fill(still('dad'),w,hh,.566,.44)
-        g=Draw(view)
-        g.fade(540,1245,540,570,'052124',1)
-        x,y,s=67,732,1.05
+def share(w, h, t):
+    """His finger lands while Share once is pressed. Nothing is sent."""
+    step = ramp(t, 23.62, 23.95)
+    seconds = .02+(t-23.60)*.985
+    if h > w:
+        view = background(w,h,t)
+        hh = round(h*.57)
+        view[:hh] = live('make', seconds, w, hh, 'cardigan', .512, .574, 1.43)
+        g = Draw(view)
+        g.fade(540, hh/g.scale, 540, hh/g.scale-429, DEEP, 1)
+        x,y,s = 67,712,1.05
     else:
-        back=live(17082576,1.3+t-23.60,w,h,'home',.5,.25)
-        fog=cv.GaussianBlur(cv.resize(back,(77,48)),(21,21),7)
-        bg=cv.transform(cv.resize(fog,(w,h)),np.float32([[.42,0,0,9],[0,.40,0,13],[0,0,.38,7]]))
-        bg[:,:w//2]=fill(still('dad'),w//2,h,.596,.48)
-        g=Draw(bg)
-        x,y,s=1040,142,.90
+        g = Draw(live('make', seconds, w, h, 'cardigan', .69, .53, 1.52))
+        g.fade(1758,0,760,0,DEEP,.79)
+        x,y,s = 1010,150,.90
     g.c.save()
-    g.c.translate(x+(1-step)*25,y)
+    g.c.translate(x+29*(1-step),y)
     g.c.scale(s,s)
     card(g,t)
     g.c.restore()
     g.seal()
     return finish(g)
+
 
 def shared_phone(t):
     """A fictional single-update display for the screen in the moving hand."""
@@ -91,25 +94,24 @@ def arrives(w,h,t):
     g.seal()
     return finish(g)
 
-def inbox(w,h,t):
-    """Pull into the paired composition, with an identical update on her side."""
-    tall=h>w
-    if tall:
-        v=background(w,h,t)
-        hh=round(h*.524)
-        v[:hh]=live(7670136,3.03+t-27.52,w,hh,'dawn',.61,.55,1.28)
-        g=Draw(v)
-        g.fade(0,930,0,390,DEEP,1)
-        x,y,s=58,756,1.069
-        g.text('Mia  ·  San Francisco',540,681,58,MILK,595)
+def inbox(w, h, t):
+    """The same update arrives on Mia's phone across the country."""
+    seconds = 1.48+(t-27.36)*.79
+    if h > w:
+        v = background(w,h,t)
+        hh = round(h*.541)
+        v[:hh] = live('smile', seconds, w, hh, 'west', .485, .455, 1.07)
+        g = Draw(v)
+        g.fade(0,hh/g.scale,0,577,DEEP,1)
+        x,y,s = 58,723,1.069
     else:
-        image=live(7670136,3.03+t-27.52,w,h,'dawn',.625,.43,1.27)
-        g=Draw(image)
-        g.fade(0,0,1364,0,DEEP,.69)
-        x,y,s=116,181,.842
-        g.fade(1920,995,1424,440,DEEP,.76)
-        g.text('Mia  ·  San Francisco',1810,750,50,MILK,600,align=1)
-    g.c.save();g.c.translate(x,y);g.c.scale(s,s)
+        image = live('smile', seconds, w, h, 'west', .324, .49, 1.44)
+        g = Draw(image)
+        g.fade(0,165,1280,439,DEEP,.79)
+        x,y,s = 81,172,.84
+    g.c.save()
+    g.c.translate(x,y)
+    g.c.scale(s,s)
     card(g,t,True)
     g.c.restore()
     g.seal()

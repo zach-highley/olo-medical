@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { mast, footer, arrow, play } from "./edition/navigation.mjs";
 import { esc, icon } from "./media.mjs";
 import { requests } from "./edition/requests.mjs";
-import { cinemaDialog, watch } from "./edition/coffee.mjs";
+import { cinemaDialog, poster, watch } from "./edition/coffee.mjs";
 import { devices, family, preview, requestFilm, captions, images } from "./tour.mjs";
 
 const here = path => fileURLToPath(new URL(path, import.meta.url));
@@ -15,22 +15,28 @@ const chapters = `<nav class="chapters" aria-label="Story and devices">
 </nav>`;
 
 const cues = readFileSync(here("public" + captions), "utf8").trim().split("\n\n").slice(1)
-  .map(cue => cue.split("\n").slice(1).join(" ").match(/^(?:<v ([^>]+)>)?(.*)$/).slice(1));
-// Each note sits before the caption with that number. The rest is the film’s own dialogue.
-const notes = {
-  0: "It’s 5:15 am in San Francisco and 8:15 am in North Carolina. Before her dad’s heart bypass, Mia asks for one thing.",
-  1: "Dad opens “Get ready for surgery” in Olo Heart.",
-  3: "Day four at home. Tom steps on a scale and looks at a wristband. Both are future concepts.",
-  5: "In Olo Heart, Dad taps “Somewhat worse,” then “Record my concerns.” He chooses “Tired” and taps Save.",
-  6: "In a future concept, he taps “Share once.”",
-  8: "Mia reads Dad’s check-in on her phone.",
-  10: "She calls the number on his discharge papers.",
-  15: "Dad logs the call in Olo Heart. He chooses “Spoke with someone,” “Surgery team” and “I got the call.” He taps “Save call.”",
-  17: "After his visit.",
-};
+  .map(cue => {
+    const [timing, ...lines] = cue.split("\n");
+    const start = Number(timing.split(" --> ")[0].slice(6));
+    return [start, ...lines.join(" ").match(/^(?:<v ([^>]+)>)?(.*)$/).slice(1)];
+  });
+// Place each action before the first caption it accompanies. Keep names and
+// spoken words in the VTT so both versions and the transcript stay in sync.
+const notes = new Map([
+  [0, "Before his heart bypass, Tom gets a call from his daughter, Mia."],
+  [3.08, "Dad opens “Get ready for surgery” in Olo Heart."],
+  [7.26, "It’s 5:15 am in San Francisco and 8:15 am in North Carolina."],
+  [9.60, "Day four at home. In this future concept, the scale shows 3.5 pounds more than yesterday. His wristband shows a higher pulse."],
+  [18.67, "In Olo Heart, Dad taps “Somewhat worse,” then “Record my concerns.” He chooses “Tired” and taps Save."],
+  [25.81, "In a future concept, he taps “Share once.”"],
+  [26.81, "Mia reads the check-in Dad shared."],
+  [32.25, "She calls the number on his discharge papers."],
+  [45.55, "Dad logs the call in Olo Heart. He chooses “Spoke with someone,” “Surgery team” and “I got the call.” He taps “Save call.”"],
+  [50.17, "After his visit, Tom writes in his notebook."],
+]);
 const script = [];
-cues.forEach(([who, words], at) => {
-  if (notes[at]) script.push({ note: notes[at] });
+cues.forEach(([time, who, words]) => {
+  if (notes.has(time)) script.push({ note: notes.get(time) });
   const last = script.at(-1);
   if (who && last?.who === who) last.said.push(words);
   else script.push(who ? { who, said: [words] } : { note: words });
@@ -40,7 +46,7 @@ const transcript = script.map(part => part.note ? `<p>${esc(part.note)}</p>`
 
 const intro = `<section class="feature story" id="intro" aria-labelledby="headline">
   <div class="opening-shot">
-    <img src="${images.opening}" width="1122" height="1402" fetchpriority="high" alt="Dad and Mia laughing together over coffee">
+    <img src="${poster}" width="1122" height="1402" fetchpriority="high" alt="Mia laughs on the phone. Her dad smiles at the window.">
     <video muted playsinline aria-hidden="true" preload="none" data-intro="${preview}"></video>
   </div>
   <div class="opening">
@@ -101,7 +107,7 @@ const comparison = `<section class="difference wrap" id="message" aria-labelledb
     <div class="script">
       <h3>Coffee’s on me</h3>
       ${transcript}
-      <p class="fine">This is a fictional story about heart bypass surgery (CABG). It shows one invented family, not a result to expect. The app scenes are recordings of Olo Heart running in the iPhone Simulator with sample data. The wristband, scale and shared check-in are future concepts. They aren’t in the app. Tom, Mia and Jo are AI-generated characters with synthetic voices. Olo Heart is in private testing. Sample mode can’t send a message.</p>
+      <p class="fine">This fictional story about heart bypass surgery (CABG) uses licensed footage and synthetic voices. The people on screen play fictional roles. The app scenes show Olo Heart in the iPhone Simulator with sample data. The wristband, scale and shared check-in are future concepts. Olo Heart is in private testing. Sample mode can’t send a message.</p>
     </div>
   </details>
 </section>`;

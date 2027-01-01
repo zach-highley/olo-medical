@@ -1,11 +1,8 @@
 """Camera plates and editorial overlays. Positions for the two cuts are independent."""
-from pathlib import Path
-from functools import lru_cache
-import math
 import skia
 import cv2 as cv
 import numpy as np
-from rushes import fill, frame, scale, grade, ramp
+from rushes import frame, scale, ramp
 from lettering import Titles, color, fontface
 
 MILK='FFF9EE'
@@ -17,39 +14,11 @@ PEACH='FFB794'
 def bgr(h):
     return tuple(bytes.fromhex(h)[::-1])
 
-@lru_cache(maxsize=10)
-def still(name):
-    image=cv.imread('source/'+name+'.png')
-    if image is None:raise FileNotFoundError(name)
-    return image
-
-def live(clip,at,w,h,style,x=.5,y=.5,z=1):
-    return grade(fill(frame(clip,at),w,h,x,y,z),style)
-
-def plate(src,w,h,x=.5,y=.5,z=1):
-    """Fixed photographic framing. No animated stretching of people."""
-    sh,sw=src.shape[:2]
-    r=max(w/sw,h/sh)*z
-    left=min(sw-w/r,max(0,sw*x-w/r/2))
-    top=min(sh-h/r,max(0,sh*y-h/r/2))
-    return fill(src,w,h,x,y,z),lambda a,b:((a-left)*r,(b-top)*r),r
-
 def background(w,h,t,style='morning'):
     light=frame(8516625,t%10)
     reduced=cv.GaussianBlur(scale(light,90,116),(23,23),8)
     ambient=scale(reduced,w,h)
     return cv.transform(ambient,np.float32([[.21,0,0,16],[0,.22,0,15],[0,0,.13,4]]))
-
-def silence(w,h,t):
-    # An out of focus moving patch of Pacific sky.
-    src=frame(34024355,18+t*.9)
-    wash=cv.GaussianBlur(cv.resize(src,(44,32)),(11,11),2.7)
-    return cv.transform(cv.resize(wash,(w,h)),np.float32([[.48,0,0,17],[0,.44,0,15],[0,0,.31,3]]))
-
-@lru_cache(maxsize=1)
-def levels():
-    # A meter derived from the final program. It is never a real biometric trace.
-    return np.array(__import__('json').loads(Path('scratch/call-levels.json').read_text()))
 
 def pen(h,a=1,width=0):
     style=skia.Paint.kStroke_Style if width>0 else skia.Paint.kFill_Style
@@ -111,16 +80,6 @@ class Draw(Titles):
         if t>=0:
             z=ramp(t,0,.57)
             self.dot(x,y,r+rad*1.8*z,'FA6B47',1-z,5-z*4)
-    def levels(self,x,y,t,col=MINT,amplitude=1):
-        values=levels()
-        for n in range(17):
-            pos=round(t*50)+n-9
-            v=values[np.clip(pos,0,len(values)-1)]
-            h=4+amplitude*(.8+.2*math.cos(.2*n))*v*29
-            self.line(x+n*12,y-h,x+n*12,y+h,col,1,6)
-    def caller(self,x,y,t,name,a=1):
-        self.levels(x,y-17,t,amplitude=a)
-        self.text(name,x+229,y,48,MILK,580,False,0)
     def tick(self,x,y,r,shade,a=1):
         self.line(x-r,y,x-r*.29,y+r*.68,shade,a,r*.33)
         self.line(x-r*.29,y+r*.68,x+r,y-r*.67,shade,a,r*.33)

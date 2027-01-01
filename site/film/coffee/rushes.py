@@ -26,7 +26,7 @@ def scale(src, width, height):
 
 class Media:
     def __init__(self, name):
-        path = f'scratch/{name}.mkv' if isinstance(name,str) else f'source/{name}.mp4'
+        path = f'scratch/{name}.mkv' if name in ('call', 'checkin', 'testAPlan', 'testCFamily') else f'source/{name}.mp4'
         self.reader = cv.VideoCapture(path, cv.CAP_FFMPEG, [cv.CAP_PROP_N_THREADS, 3])
         if not self.reader.isOpened():
             raise FileNotFoundError(path)
@@ -71,6 +71,11 @@ CURVES = {
     "home": [(15,10,7),(48,51,53),(122,131,142),(185,201,212),(233,245,251)],
     "glass": [(9,7,9),(37,40,40),(108,117,124),(195,204,207),(243,250,254)],
     "dawn": [(12,7,5),(54,42,32),(117,91,78),(164,143,129),(212,198,189)],
+    "east": [(10,7,5), (101,107,117), (171,185,197), (219,231,243), (235,245,252)],
+    "cardigan": [(10,7,5), (116,121,132), (175,188,200), (213,229,239), (237,246,251)],
+    "hall": [(12,9,6), (103,115,119), (165,174,183), (206,217,225), (232,241,248)],
+    "west": [(12,7,5), (87,77,74), (155,147,149), (218,219,224), (245,247,251)],
+    "wrist": [(15,8,6), (66,62,60), (129,126,123), (193,191,187), (247,246,243)],
     "pen": [(12,8,6),(56,55,54),(135,136,136),(202,205,209),(241,248,252)],
 }
 

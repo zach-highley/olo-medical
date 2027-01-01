@@ -1,6 +1,6 @@
 # Olo films
 
-[Coffee’s on me](coffee/) is the current family film. It runs 60 seconds and combines licensed footage, AI-generated characters, synthetic voices and three recordings of Olo Heart in the iPhone Simulator with sample data. Its wristband, scale and shared check-in are future concepts. The [portrait film](../public/devices/media/film/coffee-phone.mp4) and [landscape film](../public/devices/media/film/coffee.mp4) share the same audio and captions.
+[Coffee’s on me](coffee/) is the current family film. It runs 60 seconds and combines licensed live-action footage, synthetic voices and three recordings of Olo Heart in the iPhone Simulator with sample data. Its wristband, scale and shared check-in are future concepts. The [portrait film](../public/devices/media/film/coffee-phone.mp4) and [landscape film](../public/devices/media/film/coffee.mp4) share the same audio and captions.
 
 [The morning call](morning/) is the earlier 45-second film. Its [portrait](../public/devices/media/film/their-call-phone.mp4) and [landscape](../public/devices/media/film/their-call.mp4) cuts stay at their original addresses.
 

@@ -1,5 +1,5 @@
-import { devices, images } from "../tour.mjs";
-import { cinemaDialog, watch } from "./coffee.mjs";
+import { devices } from "../tour.mjs";
+import { cinemaDialog, poster, watch } from "./coffee.mjs";
 import { arrow, play } from "./navigation.mjs";
 import { render, sections, fold } from "./parts.mjs";
 
@@ -46,7 +46,7 @@ const start = `<section class="opening" aria-labelledby="headline">
 </section>`;
 
 const story = `<section id="example" class="patient-film">
-  <img loading="lazy" src="${images.opening}" alt="Mia and her dad laughing over coffee" width="1122" height="1402">
+  <img loading="lazy" src="${poster}" alt="Mia laughs on the phone. Her dad smiles at the window." width="1122" height="1402">
   <div class="story-words">
     <p class="label">Dad’s in North Carolina.<br>Mia’s in San Francisco.</p>
     <h2>5:15 am.<br>It’s Dad.</h2>

@@ -116,7 +116,7 @@ function rehearsal([intro, exercise, repeat]) {
 }
 
 function about([hero, people, heart, privacy, images, contact]) {
-  const credit = `<p>Our family stories are fictional. Coffee’s on me combines licensed footage, AI-generated characters, synthetic voices and recordings of Olo Heart running in the iPhone Simulator with sample data. We placed one recording on a filmed phone. Its wristband, scale and shared check-in are design ideas. Other scenes use AI illustrations and computer voices. The four unbuilt devices and synthetic Scale voice illustrate design ideas.</p>
+  const credit = `<p>Coffee’s on me uses licensed footage and synthetic voices to tell a fictional story. The app scenes show Olo Heart in the iPhone Simulator with sample data. We placed one recording on a filmed phone. The four devices and shared check-in are design ideas. Other films use AI illustrations and a synthetic Scale voice.</p>
       <p><a href="https://github.com/zach-highley/olo-medical/tree/main/site/film" rel="noreferrer">Film credits</a></p>`;
   return [
     edit(hero, "Between visits.", "We’re building Olo Heart to help people explain what changed after bypass surgery."),

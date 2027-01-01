@@ -1,5 +1,17 @@
 // Both entry points share the same two edits, captions, fallback and controls.
-import { film, portraitFilm, captions } from "../tour.mjs";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { film as wide, portraitFilm as tall, captions as track, images } from "../tour.mjs";
+
+// Media can stay in a browser for an hour. Change all four links together
+// when any part of the edit changes. The unversioned files still work.
+const hash = createHash("sha256");
+for (const path of [wide, tall, track, images.opening]) {
+  hash.update(readFileSync(new URL("../public" + path, import.meta.url)));
+}
+const cut = "?cut=" + hash.digest("hex").slice(0, 12);
+const film = wide + cut, portraitFilm = tall + cut, captions = track + cut;
+export const poster = images.opening + cut;
 
 export const watch = `href="${film}" data-watch data-portrait="${portraitFilm}"`;
 

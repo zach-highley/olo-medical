@@ -128,7 +128,7 @@ export function filmControl(dialog, video, direct) {
     retried = true;
     nudged = false;
     // Avoid reusing a stuck partial response in the media loader.
-    video.setAttribute("src", original + "?retry=1");
+    video.setAttribute("src", original + (original.includes("?") ? "&" : "?") + "retry=1");
     video.load();
     play();
   }

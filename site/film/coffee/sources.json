@@ -1,5 +1,45 @@
 {
   "footage": {
+    "make": {
+      "author": "Coverr",
+      "url": "https://coverr.co/videos/old-man-making-a-call-plxza4ckex",
+      "sha256": "45a9e290aca367b78beb511d3120a3764584f0c39b13df24ee47ebed226270a9"
+    },
+    "pickup": {
+      "author": "Coverr",
+      "url": "https://coverr.co/videos/an-old-man-answering-his-smartphone-ug5uizjcgo",
+      "sha256": "9031874f3e24ade0208ca84ba24d204340b32688b478c0462d59c65043594c86"
+    },
+    "window": {
+      "author": "Coverr",
+      "url": "https://coverr.co/videos/an-old-man-looking-out-of-the-window-czawtxw8ov",
+      "sha256": "6961750934fe25819066cc683ee1f2c6383041a80777feb8d7070716b0dde262"
+    },
+    "out": {
+      "author": "Coverr",
+      "url": "https://coverr.co/videos/an-old-man-leaving-his-apartment-1sysg5mtjd",
+      "sha256": "7c27d1e86f4d4806e258c29623399e058ecab05b7000e13bb836b3c3d50e2242"
+    },
+    "notes": {
+      "author": "Coverr",
+      "url": "https://coverr.co/videos/old-man-writing-in-a-notebook-jujkfmmbxj",
+      "sha256": "266dea9abe2f8f6c5d83561220daa0ee7cb505cbe6ea4efe1701ee54e777dd79"
+    },
+    "grind": {
+      "author": "Coverr",
+      "url": "https://coverr.co/videos/coffee-grinding-process-xtltnwkvvw",
+      "sha256": "6045c29e937e37cfef9cc93cee96fd4829f756b59677ffd80e8be3f74f78bb02"
+    },
+    "respond": {
+      "author": "Coverr",
+      "url": "https://coverr.co/videos/emotionally-talking-by-mobile-phone-rpkkoummqw",
+      "sha256": "80f0bae9d0f4d4d62205ce1547e91ff33c8e354f7acf45a941e011a32fa8378f"
+    },
+    "smile": {
+      "author": "Coverr",
+      "url": "https://coverr.co/videos/a-woman-smiling-while-using-her-smartphone-5kfvzwrrni",
+      "sha256": "fa3909480fe3dc9520bd508792fd84d7ccfca5f6df4010282003460d73fba298"
+    },
     "6620395": {
       "author": "KoolShooters",
       "sha256": "6bc427c118af91e03a5d26df631f186346ff7dabeac7bf9f696cf6be5894afd6",
@@ -14,11 +54,6 @@
       "author": "Taryn Elliott",
       "sha256": "e01c5ef5681b9dab4a9868d4e4e17fca96668329cbf7b63fbd6dc0b02afecfc1",
       "url": "https://www.pexels.com/video/a-woman-pouring-coffee-7301093/"
-    },
-    "7670136": {
-      "author": "Ivan S",
-      "sha256": "d9bb9fead7855832bee19d3870167504ecb423e4b986362acfe6dc2240b0bfe4",
-      "url": "https://www.pexels.com/video/woman-using-a-smartphone-by-the-window-7670136/"
     },
     "8516625": {
       "author": "Hanna Pad",
@@ -35,15 +70,20 @@
       "sha256": "02096af0f528603dc5344273f5fec1c3c28ddeeca4be2f7e21cd068fdbb24520",
       "url": "https://www.pexels.com/video/drone-footage-of-a-mountain-landscape-at-sunrise-12742745/"
     },
-    "17082576": {
-      "author": "yudith djo",
-      "sha256": "cf679a2efe9a780f6e67d9d7e87c792aa671fb00b24c2f7522c1bb291997a203",
-      "url": "https://www.pexels.com/video/morning-sunlight-shining-through-tree-branches-17082576/"
-    },
     "34024355": {
       "author": "Asad Mehmood",
       "sha256": "53bfb83a3ac67d3bbb10e9cc35f571568bbc3102cc2cf8bb18034705d9bd41d3",
       "url": "https://www.pexels.com/video/golden-gate-bridge-at-dusk-aerial-view-34024355/"
+    },
+    "7555158": {
+      "url": "https://www.pexels.com/video/close-up-video-of-person-a-using-weighing-scale-7555158/",
+      "author": "Zlatin Georgiev",
+      "sha256": "9343d1bd7c3bf6c95c203295f40171190a123a0aec377dfdc6d5421a7d4c3d65"
+    },
+    "9130464": {
+      "url": "https://www.pexels.com/video/close-up-video-of-person-using-a-smartwatch-9130464/",
+      "author": "Dario Fernandez Ruz",
+      "sha256": "95bfbe5e3b40de4d8ec7ec9faa9047d175e36f6295cb08d211a780d09c86c03b"
     }
   },
   "app_captures": {
@@ -52,5 +92,5 @@
     "call": "e61b3c8429e466a62f68fdce1121a306b8e177e867435cf4ff667bad10c0dfeb",
     "testCFamily": "0d6aa4d410b6b9863fbb429ea15ffedd7c2ddfbecd0ae4006e4e156bd742e061"
   },
-  "mixed_audio": "dee37229e15179dc40c9155d75ce3ea16f35f1b1f6f293b4a587f49ff09a5d7d"
+  "mixed_audio": "a8b4a22654245841f1b51b8477e82b76d3a39e1e5d9a2c28c30dbe67644b3a53"
 }

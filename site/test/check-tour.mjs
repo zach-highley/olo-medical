@@ -43,14 +43,14 @@ async function film(page, interact) {
     const layout = await story.evaluate(v => {
       const dialog = v.closest("dialog");
       return {
-        sameCut: v.currentSrc.endsWith("/coffee-phone.mp4"),
+        sameCut: new URL(v.currentSrc).pathname.endsWith("/coffee-phone.mp4"),
         fits: dialog.scrollHeight <= dialog.clientHeight + 1 && v.getBoundingClientRect().bottom <= innerHeight + 1,
         buttons: [...dialog.querySelectorAll("button")].every(button => button.getBoundingClientRect().width >= 44),
       };
     });
     assert.deepEqual(layout, { sameCut: true, fits: true, buttons: true });
     await page.setViewportSize(initial);
-    await page.waitForFunction(() => document.querySelector("[data-watch]").href.endsWith("/coffee-phone.mp4"));
+    await page.waitForFunction(() => new URL(document.querySelector("[data-watch]").href).pathname.endsWith("/coffee-phone.mp4"));
   }
   await interact("[data-cc]");
   await page.waitForFunction(() => document.querySelector("track").track.mode === "disabled");

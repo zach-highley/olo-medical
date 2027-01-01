@@ -74,6 +74,21 @@ test("reopening in portrait retries the new file, including after an earlier ret
   assert.equal(video.src, portrait);
 });
 
+test("a retry leaves the selected release intact and a close restores its original URL", t => {
+  const { video, direct, fire, start, close } = fixture(t);
+  close();
+  const portrait = "/devices/media/film/coffee-phone.mp4?cut=abcdef012345";
+  video.src = portrait;
+  start();
+  fire(video, "stalled");
+  assert.equal(video.src, portrait + "&retry=1");
+  fire(video, "stalled");
+  assert.equal(video.loads, 1);
+  assert.equal(direct.hidden, false);
+  close();
+  assert.equal(video.src, portrait);
+});
+
 test("a second stalled event never loops and a successful start clears the link", t => {
   const { video, direct, fire } = fixture(t);
   fire(video, "stalled");
