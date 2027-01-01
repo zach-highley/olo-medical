@@ -215,6 +215,11 @@
 .home .story-words .honest { color: #d1e7e5; text-wrap: balance; max-width: 35vw; }
 .home .patient-film .solid { color: #071f25; background: #fff; }
 .home .patient-film .solid:hover { background: #d8ffef; }
+.home .family-link {
+  display: inline-flex; align-items: center; gap: .48rem; min-height: 48px; margin-top: .35rem;
+  font-size: 1.15rem; color: #dbfff1; font-weight: 570; text-decoration: none;
+}
+.home .family-link:hover { text-decoration: underline; text-underline-offset: .17em; }
 .home :is(.patient-film, .horizon) .solid { margin-top: clamp(1.75rem, 3.2vw, 3.25rem); }
 .home .horizon {
   display: grid;

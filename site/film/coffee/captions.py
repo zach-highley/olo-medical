@@ -1,61 +1,68 @@
-"""Dialogue and important sound cues, shared by both edits and the page."""
+"""Shared English closed captions and text for the illustrated transcript."""
 from pathlib import Path
 
 LINES = [
-    (.06, 2.64, 'Mia', 'When you get home, Dad, we’re still doing coffee.'),
-    (2.64, 3.80, 'Tom', 'From San Francisco?'),
-    (3.80, 4.63, 'Mia', 'I’ll call you.'),
-    (4.63, 6.04, 'Tom', 'At five in the morning?'),
-    (6.04, 6.94, 'Mia', 'Five fifteen.'),
-    (6.94, 8.40, 'Tom', '[chuckles] Oh, well then.'),
-    (8.42, 10.48, 'Mia', 'Wait. You want me getting these alerts?'),
-    (10.53, 11.78, 'Tom', 'Yeah. I do.'),
-    (11.95, 14.66, '', '[Soft music]'),
-    (16.20, 17.86, '', '[Birds chirp]'),
-    (18.62, 20.04, '', '[Footsteps on the scale]'),
-    (21.00, 22.06, '', '[Wristband buzzes]'),
-    (22.50, 24.10, '', '[Mia’s phone pings]'),
-    (26.36, 27.43, '', '[Phone rings]'),
-    (27.46, 28.43, 'Tom', 'Hey, hon.'),
-    (28.43, 30.74, 'Mia', 'Hey, Dad. I just got a ping. You okay?'),
-    (30.77, 31.99, 'Tom', 'I’m okay.'),
-    (32.03, 33.63, 'Mia', 'I don’t hear your grinder.'),
-    (33.68, 36.08, 'Tom', 'I didn’t make any. Had to sit down.'),
-    (36.09, 37.77, 'Mia', 'Want me to call your team?'),
-    (37.80, 38.69, 'Tom', 'Yeah.'),
-    (38.74, 40.35, 'Mia', 'Hi, it’s Mia, Tom’s daughter.'),
-    (40.35, 42.87, 'Mia', 'He’s up three and a half pounds and he’s just… wiped.'),
-    (42.87, 43.70, 'Mia', 'Could you call him?'),
-    (43.72, 44.76, 'Jo', 'I’ll call him now.'),
-    (45.02, 46.91, 'Jo', 'Hey, Tom, it’s Jo from surgery.'),
-    (46.91, 48.28, 'Jo', 'Can you come in this morning?'),
-    (48.30, 49.54, 'Tom', 'I can get a ride.'),
-    (49.95, 51.32, 'Mia', 'Hey, Dad. How are you feeling?'),
-    (51.34, 53.72, 'Tom', 'Better. They changed one of my pills yesterday.'),
-    (53.74, 54.40, 'Tom', 'Hey, listen.'),
-    (54.40, 55.20, '', '[Coffee grinder whirs]'),
-    (55.20, 57.89, 'Mia', '[laughs] Oh, I missed that sound.'),
-    (57.92, 59.60, 'Tom', 'Coffee’s on me.'),
+    (.09, 2.66, 'Tom', '[chuckles] We still on for coffee when I get home?'),
+    (2.67, 4.55, 'Mia', 'Of course. Eight, your time.'),
+    (4.55, 6.04, 'Tom', 'Honey, that’s five for you.'),
+    (6.04, 6.92, 'Mia', 'I know.'),
+    (6.92, 8.38, 'Tom', 'Okay, I put your code in.'),
+    (8.39, 9.62, 'Mia', 'See my email?'),
+    (9.62, 10.13, 'Tom', 'Yep.'),
+    (10.13, 11.62, 'Mia', 'Okay. Tap Allow.'),
+    (12.40, 13.26, 'Mia', 'Got it.'),
+    (13.26, 14.27, 'Tom', 'There you are.'),
+    (14.31, 15.80, '', '[Soft music and birdsong]'),
+    (16.12, 17.52, '', '[Footsteps on the scale]'),
+    (20.97, 22.76, '', '[Mia’s phone pings]'),
+    (27.85, 29.99, 'Mia', 'Hey, Dad. I just got an alert.'),
+    (30.03, 31.20, 'Mia', 'You okay?'),
+    (31.49, 34.20, 'Tom', 'I had to sit down just walking to the kitchen.'),
+    (34.35, 36.09, 'Mia', 'Can I call your nurse?'),
+    (36.10, 37.66, 'Tom', 'Yeah. Would you?'),
+    (38.19, 39.68, 'Mia', 'Hi, it’s Tom’s daughter.'),
+    (39.68, 41.15, 'Mia', 'He’s really wiped out today.'),
+    (41.15, 42.55, 'Mia', 'Could you give him a call?'),
+    (42.59, 43.97, 'Jo', 'Yeah, I’ll call him now.'),
+    (43.97, 44.95, '', '[Dad’s phone buzzes]'),
+    (44.97, 47.17, 'Jo', 'Hey, Tom. It’s Jo from surgery.'),
+    (47.17, 48.54, 'Jo', 'Can you come in this morning?'),
+    (48.54, 49.88, 'Tom', 'Yeah, I can do that.'),
+    (49.91, 50.74, '', '[Cup clinks]'),
+    (50.75, 52.43, 'Mia', 'Hey! How are you feeling?'),
+    (52.45, 53.46, 'Tom', 'A lot better.'),
+    (53.46, 55.46, 'Tom', 'They changed one of my pills yesterday.'),
+    (55.46, 57.22, 'Mia', 'Did you have coffee this morning?'),
+    (57.23, 58.03, '', '[Coffee pours]'),
+    (58.04, 59.67, 'Tom', 'I was waiting for you.'),
 ]
 
 
-def stamp(v):
-    return f"00:{int(v // 60):02d}:{v % 60:06.3f}"
+# The web player hides WebVTT voice annotations. Identify the off-screen
+# voice on speaker changes. The short setup instructions sit by the TEST badges.
+NAMED = {.09, 2.67, 4.55, 6.04, 6.92, 8.39, 9.62, 13.26, 27.85, 31.49,
+         34.35, 36.10, 38.19, 42.59, 44.97, 48.54, 50.75, 52.45, 55.46, 58.04}
+
+
+def stamp(t):
+    return f"00:{int(t // 60):02d}:{t % 60:06.3f}"
 
 
 def captions():
-    out = ["WEBVTT", ""]
+    output = ["WEBVTT", ""]
     previous = 0
-    for a, b, who, words in LINES:
-        assert previous <= a < b <= 60
-        previous = b
-        # Leave the check-in answers clear. The sample label sits at top left.
-        upper = words in ("[Soft music]", "[Birds chirp]")
+    for start, end, who, words in LINES:
+        assert previous <= start < end <= 60
+        previous = end
+        # Keep the two consent taps visible when native playback controls appear.
+        upper = start in (10.13, 12.40)
         settings = " line:2% position:94% align:end" if upper else ""
-        out += [f"{stamp(a)} --> {stamp(b)}{settings}", (f"<v {who}>" if who else "")+words, ""]
-    return "\n".join(out)
+        prefix = f"{who} — " if start in NAMED else ""
+        output += [f"{stamp(start)} --> {stamp(end)}{settings}", (f"<v {who}>" if who else "") + prefix + words, ""]
+    return "\n".join(output)
 
 
 if __name__ == "__main__":
+    Path("out").mkdir(exist_ok=True)
     Path("out/coffee.vtt").write_text(captions())
     print(len(LINES), "cues")

@@ -8,16 +8,16 @@ const html = bytes("devices.html").toString();
 const stem = "devices/media/film/coffee";
 
 test("the story connects two homes and compares both stages of care", () => {
-  for (const phrase of ["North Carolina", "San Francisco", "8:15", "5:15", "Before Olo", "After Olo",
+  for (const phrase of ["North Carolina", "San Francisco", "8 am", "5 am", "Before Olo", "After Olo",
     "Before surgery", "Four days home", "heart bypass", "Help me follow up", "Messages",
-    "Olo Heart is in private testing", "Only his text", "No remote monitoring", "Family view", "Concept only"]) {
+    "Olo Heart is in private testing", "His readings stay private", "Family alerts are on", "Accept alerts", "Either can stop"]) {
     assert.ok(html.includes(phrase), phrase);
   }
   assert.ok(html.indexOf("San Francisco") < html.indexOf('id="band"'));
   const ask = "Can you help me follow up on my call?";
   assert.ok(html.includes(ask));
-  assert.match(html, /Her phone · San Francisco/);
-  assert.match(html, /Dad · North Carolina/);
+  assert.match(html, /Dad chooses Mia for alerts/);
+  assert.match(html, /Mia sees “A pulse change.” She calls Dad, then his nurse/);
   assert.match(bytes("for/patients/index.html").toString(), /id="family"/);
   assert.match(html, /href="\/heart\/#check-in"/);
   assert.match(html, /href="\/for\/patients\/#family"/);
@@ -29,10 +29,11 @@ test("the homepage offers the same film and keeps the practice call on Heart", (
   assert.equal(once(home).replace("/devices#transcript", "#transcript"), once(html));
   assert.match(home, /data-watch data-portrait="\/devices\/media\/film\/coffee-phone\.mp4\?cut=[0-9a-f]{12}"/);
   assert.match(home, /href="\/devices\/media\/film\/coffee\.mp4\?cut=[0-9a-f]{12}" data-watch/);
-  assert.match(home, /5:15 am[.]<br>Coffee[?]/);
-  assert.match(home, /Fictional story · Family alerts are a concept/);
-  assert.match(html.split('id="headline"')[0], /Fictional story · Family alerts are a concept/);
-  assert.match(html, /No remote monitoring or automatic alerts/);
+  assert.match(home, /Coffee<br>at eight[.]/);
+  assert.match(home, /Fictional story · Olo Heart in private testing/);
+  assert.match(html.split('id="headline"')[0], /Fictional story · Olo Heart/);
+  assert.match(html, /Alerts can be late or missed. Your care team won’t get them./);
+  assert.match(home, /href="\/devices#family"/);
   assert.doesNotMatch(html, /Mia picks up|Share once|check-in in the film/);
   assert.doesNotMatch(once(home), /autoplay|preload="auto"/);
   assert.match(bytes("heart/index.html").toString(), /src="\/assets\/the-call.mp4"/);
@@ -52,15 +53,15 @@ test("both videos, the dialogue, poster and direct links share a content version
   }
 });
 
-test("readers can follow the calls, the missed coffee and the visit without sound", () => {
+test("readers can follow the invitation, alert and two mornings without sound", () => {
   const scene = html.split('<details id="transcript">')[1].split("</details>")[0];
-  const beats = ["Before his heart bypass", "Five fifteen.", "You want me getting these alerts?",
-    "Allow alerts", "Yeah. I do.", "Day four at home", "Somewhat worse", "Tired",
-    "3.5 pounds", "higher pulse", "[Mia’s phone pings]", "Call Dad", "Hey, hon.",
-    "I just got a ping", "I don’t hear your grinder.", "Had to sit down.", "Want me to call your team?",
-    "Could you call him?", "I’ll call him now.", "Can you come in this morning?", "Save call",
-    "I can get a ride.", "The next morning", "How are you feeling?", "Better.",
-    "They changed one of my pills yesterday.", "[Coffee grinder whirs]", "Coffee’s on me."];
+  const beats = ["Before his heart bypass", "Eight, your time.", "that’s five for you.",
+    "Check code", "See my email?", "Allow family alerts", "Accept alerts", "Day four at home",
+    "163.5 pounds", "higher pulse", "Open Olo for details.", "[Mia’s phone pings]", "Call Dad",
+    "I just got an alert.", "I had to sit down", "Can I call your nurse?", "Yeah. Would you?",
+    "Could you give him a call?", "I’ll call him now.", "Save call", "Can you come in this morning?",
+    "Yeah, I can do that.", "The next morning", "How are you feeling?", "A lot better.",
+    "They changed one of my pills yesterday.", "Did you have coffee this morning?", "I was waiting for you."];
   let previous = -1;
   for (const line of beats) {
     const next = scene.indexOf(line, previous + 1);
@@ -96,7 +97,13 @@ test("a visitor can read the entire narrated story without audio or scripts", ()
   const cues = bytes(stem + ".vtt").toString().trim().split("\n\n");
   assert.equal(cues.shift(), "WEBVTT");
   const text = html.replace(/\s+/g, " ");
-  assert.equal(cues.length, 34);
+  assert.equal(cues.length, 33);
+  const named = cues.filter(cue => /\n<v ([A-Z][a-z]+)>\1 — /.test(cue));
+  assert.equal(named.length, 20);
+  assert.ok(named.some(cue => cue.includes("Mia — Can I call your nurse?")));
+  assert.ok(named.some(cue => cue.includes("Tom — I was waiting for you.")));
+  assert.ok(named.some(cue => cue.includes("Jo — Yeah, I’ll call him now.")));
+  assert.doesNotMatch(text, /<strong>(Tom|Mia|Jo)<\/strong> “\1 — /);
   let at = 0;
   const upper = [];
   for (const cue of cues) {
@@ -109,10 +116,10 @@ test("a visitor can read the entire narrated story without audio or scripts", ()
     }
     assert.ok(start >= at && end > start && end <= 60);
     at = end;
-    const said = words.join(" ").replace(/^<v [A-Z][a-z]+>/, "");
+    const said = words.join(" ").replace(/^<v ([A-Z][a-z]+)>(?:\1 — )?/, "");
     assert.ok(said && !said.includes("<") && text.includes(said), said);
   }
-  assert.deepEqual(upper, [[11.95, "[Soft music]"], [16.2, "[Birds chirp]"]]);
+  assert.deepEqual(upper, [[10.13, "<v Mia>Okay. Tap Allow."], [12.4, "<v Mia>Got it."]]);
   assert.ok(at >= 57);
   assert.match(html, /<track kind="captions"[^>]+ default>/);
   assert.match(html, /data-cc aria-pressed="false" aria-label="English captions"/);
@@ -132,8 +139,8 @@ test("a visitor can read the entire narrated story without audio or scripts", ()
 
 test("the transcript follows Dad’s choices in all three app scenes", () => {
   const story = html.split('<details id="transcript">')[1].split("</details>")[0];
-  const choices = ["Get ready for surgery", "Allow alerts", "Somewhat worse", "Tired", "Save",
-    "Dad’s readings changed", "Call Dad", "I got the call", "Save call"];
+  const choices = ["Check code", "Allow family alerts", "Accept alerts", "Family alerts are on",
+    "Time to check in", "A pulse change", "Call Dad", "I got the call", "Save call"];
   let previous = -1;
   for (const label of choices) {
     const where = story.indexOf(label, previous + 1);
@@ -141,21 +148,22 @@ test("the transcript follows Dad’s choices in all three app scenes", () => {
     previous = where;
   }
   assert.doesNotMatch(story, /the second button on the dial/);
-  assert.match(story, /future concept, Dad taps “Allow alerts/);
+  assert.match(story, /Dad checks her email and taps “Allow family alerts/);
   assert.match(story, /Mia taps “Call Dad/);
-  assert.match(html, /Dad reviews the text in Messages/);
+  assert.match(html, /in Messages and decides whether to send it/);
   assert.match(story, /sample data/);
 });
 
-test("the filmed opening is separate from the uninterrupted app recording", () => {
+test("the teaser and two-person setup demo have lightweight, independent fallbacks", () => {
   assert.match(html, /together\.webp\?cut=[0-9a-f]{12}" width="1122" height="1402" fetchpriority="high"/);
   assert.ok(bytes("devices/media/img/together.webp").length < 135_000);
-  assert.match(html, /iPhone Simulator · Sample data/);
-  assert.match(html, /<video muted playsinline aria-hidden="true" preload="none" data-intro="[^"]+morning.mp4"/);
-  assert.match(html, /<details class="idea">\s*<summary>Family view · Concept only/);
+  assert.match(html, /17 seconds · TEST accounts/);
+  assert.match(html, /<video muted playsinline aria-hidden="true" preload="none" data-intro="[^"]+check-on-dad\.mp4"/);
+  assert.match(html, /<details class="idea">\s*<summary>How to connect/);
+  assert.match(html, /src="\/devices\/media\/film\/family-setup\.mp4"/);
   assert.match(html, /<video width="804" height="1748"[^>]+controls muted playsinline/);
   assert.doesNotMatch(html, /five-fifteen|(?:papers|pen|carolina|sanfrancisco)\.webp|illustrated scenes|Two days home/);
-  for (const name of ["morning", "his-request"]) {
+  for (const name of ["check-on-dad", "family-setup", "morning", "his-request"]) {
     const data = bytes("devices/media/film/" + name + ".mp4");
     assert.ok(data.length < 850_000 && data.includes("avc1") && !data.includes("mp4a"));
     assert.ok(data.indexOf("moov") < data.indexOf("mdat"));
@@ -163,7 +171,25 @@ test("the filmed opening is separate from the uninterrupted app recording", () =
   }
 });
 
-test("the comparison and the fictional family view keep personal information off this page", () => {
+test("personal alerts require a separate app and a choice by each person", () => {
+  const link = 'href="https://app.olomedical.com/family/" rel="noreferrer"';
+  assert.equal(html.split(link).length, 2);
+  const help = html.split('id="family"')[1].split("</section>")[0];
+  for (const word of ["weight or pulse", "Get alerts", "Allow a test alert",
+    "Settings → Family and visits → Family alerts", "Check code", "Allow family alerts", "Accept alerts",
+    "private code", "90 days", "Home Screen", "TEST accounts", "Either can stop"]) {
+    assert.ok(help.includes(word), word);
+  }
+  assert.ok(help.indexOf("Allow family alerts") < help.indexOf("Accept alerts"));
+  assert.doesNotMatch(help, /data-share|data-sample|[0-9]{10}|@|his-request/);
+  for (const path of ["index.html", "devices.html", "about/index.html", "for/patients/index.html", "companion/index.html"]) {
+    const page = bytes(path).toString();
+    assert.doesNotMatch(page, /grinder|Family view · Concept|Family alerts are a concept|No remote monitoring or automatic alerts|doesn’t notify family members/i);
+    assert.ok(page.includes("/devices#family") || path === "devices.html", path);
+  }
+});
+
+test("the comparison and family section keep personal information off this page", () => {
   const code = bytes("devices/site.js").toString();
   assert.doesNotMatch(html + code, /tel:|sms:|<input|<textarea|postMessage|fetch\(|localStorage|sessionStorage|document\.cookie|sendBeacon|getUserMedia|XMLHttpRequest|WebSocket/i);
   assert.doesNotMatch(bytes("index.html").toString(), /See all four in 3D/);

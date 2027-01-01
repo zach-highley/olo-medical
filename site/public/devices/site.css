@@ -29,7 +29,7 @@ button, summary { border: 0; font: inherit; color: inherit; padding: 0; backgrou
 .sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 .skip:focus { position: fixed; inset: 6px auto auto 8px; padding: .85rem; background: white }
 .wrap { width: var(--rail); margin-inline: auto; overflow-wrap: anywhere }
-.heading > *, .moment > *, .future > *, .film-pair > *, .preview p { min-width: 0 }
+.heading > *, .moment > *, .connection > *, .film-pair > * { min-width: 0 }
 .actions, .actions a, .links, .links a, .more, .readout, .details-link, .chapters, .heading, .switch {
   display: flex; align-items: center;
 }
@@ -72,9 +72,9 @@ button, summary { border: 0; font: inherit; color: inherit; padding: 0; backgrou
 .opening { width: var(--rail); margin: 0 auto; padding: 3.75rem 0 }
 .opening h1 {
   font-size: min(11vw, clamp(4.5rem, 8.25vw, 9.6rem)); line-height: .97; margin: 1.2rem 0 1.65rem;
-  letter-spacing: -.052em; font-weight: 460; margin-left: -.34em;
+  letter-spacing: -.052em; font-weight: 460; margin-left: -.035em;
 }
-.opening h1 span { display: block; padding-left: .34em }
+.opening h1 span { display: block }
 .opening .eyebrow { max-width: 40vw; text-wrap: balance; color: #b5eadb; font-size: clamp(1rem, 1.16vw, 1.25rem) }
 .opening h1 + p {
   max-width: min(35vw, 30ch); font-size: clamp(1.25rem, 1.78vw, 1.76rem);
@@ -88,9 +88,9 @@ button, summary { border: 0; font: inherit; color: inherit; padding: 0; backgrou
 .actions a:not(.solid):hover, .links a:hover, .details-link:hover, .more:hover, summary:hover { text-decoration: underline; text-underline-offset: .18em }
 
 /* Leave both versions readable if the switch cannot start. */
-.difference, .future, .label { padding-block: clamp(4rem, 7.5vw, 8.2rem) }
+.difference, .connection, .label { padding-block: clamp(4rem, 7.5vw, 8.2rem) }
 .heading { flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; margin-bottom: clamp(2rem, 3.8vw, 4.2rem) }
-.difference, .idea { container: choices / inline-size }
+.difference { container: choices / inline-size }
 .switch { gap: .1rem; border-radius: 6rem; background: #edf2f2; padding: .24rem; width: fit-content; max-width: 100% }
 .switch button {
   padding: .6rem clamp(1rem, 1.6vw, 2rem); min-height: 46px; border-radius: 5rem; color: #234349;
@@ -98,7 +98,7 @@ button, summary { border: 0; font: inherit; color: inherit; padding: 0; backgrou
 }
 .switch button[aria-pressed=true], .readout { background: var(--ink); color: white }
 .switch button[aria-pressed=false]:hover { background: #d8e5e6 }
-.moment, .future, .film-pair, .missing {
+.moment, .connection, .film-pair, .missing {
   display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 7.4vw, 9rem);
 }
 .moment { grid-template-columns: 52% 1fr; margin-bottom: 2rem }
@@ -114,7 +114,7 @@ button, summary { border: 0; font: inherit; color: inherit; padding: 0; backgrou
 .messages strong { display: block; font-size: .78em; color: var(--teal); margin-bottom: .28em }
 .messages .sent { justify-self: end; background: #0a635d; color: #fff; border-radius: 1.3rem 1.3rem .32rem }
 .steps h3 { color: var(--teal); font-size: clamp(1.02rem, 1.26vw, 1.3rem); line-height: 1.24; font-weight: 615; letter-spacing: -.012em; margin-bottom: .45rem }
-.steps p, .future h2 + p, .label p, .copy h2 + p {
+.steps p, .connection h2 + p, .label p, .copy h2 + p {
   font-size: clamp(1.24rem, 1.83vw, 1.95rem); line-height: 1.29; letter-spacing: -.023em; text-wrap: pretty;
 }
 .steps p + h3 { margin-top: clamp(1.45rem, 3vw, 3rem) }
@@ -126,52 +126,39 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
 .script h3 { margin-block: 1rem; font-size: 1.65rem }
 .script p + p { margin-top: .8em }
 .distance { background: linear-gradient(113deg, #f6faf9, #cfebe6) }
-.future h2 { margin: .9rem 0 1.65rem; max-width: 12ch }
-.future h2 + p { max-width: 32ch }
-.future .eyebrow { color: var(--teal) }
-.idea { margin-top: 1.5rem; border-top: 1px solid #accbc5 }
+.connection h2 { margin: .9rem 0 1.65rem; max-width: 12ch }
+.connection h2 + p { max-width: 32ch }
+.connection .eyebrow { color: var(--teal) }
+.connection .reason { font-size: clamp(1.1rem, 1.28vw, 1.3rem); margin: .7rem 0 .45rem; line-height: 1.36; max-width: 35ch }
+.connection .connect { color: white; background: var(--ink); padding: .9rem 1.35rem; border-radius: 3rem; max-width: 100% }
+.connection .connect:hover { background: var(--teal); text-decoration: none }
+.limit { margin-block: .85rem 1.65rem; max-width: 38ch }
+.idea { border-top: 1px solid #accbc5 }
+.idea ol { padding-left: 1.25rem }
+.idea li, .idea p { max-width: 42ch; margin-bottom: .82rem; font-size: 1.13rem; line-height: 1.42 }
+.idea a { margin-bottom: 1rem }
 .idea summary { padding-block: 1rem; font-weight: 500; font-size: 1.08rem; color: var(--sub) }
 .app-recording { display: grid; justify-items: center; text-align: center }
 .sample-screen {
-  position: relative; width: min(100%, 21rem, max(13rem, (100svh - var(--nav) - 20px) * .46));
+  position: relative; width: min(100%, 21rem, max(166px, (100svh - var(--nav) - 90px - 1.4rem) * .46));
 }
 .sample-screen video {
   display: block; width: 100%; aspect-ratio: 804/1748;
-  height: auto; border: 6px solid #0e2227; border-radius: 13% / 6%; background: #f9f7f3;
-  box-shadow: 0 .5rem .4rem -.3rem #03181f28, 0 2rem 4rem -1.6rem #07564c60; overflow: hidden;
+  height: auto; border: 0; border-radius: 13% / 6%; background: #0a2429;
+  box-shadow: 0 0 0 6px #0e2227, 0 .5rem .4rem -.3rem #03181f28, 0 2rem 4rem -1.6rem #07564c60; overflow: hidden;
 }
-/* The bottom third of this uncut recording is empty. Leave every app action visible. */
+/* Keep controls off the recording, including the stop-sharing link. */
 .sample-screen [data-request] {
-  position: absolute; top: 76%; left: 50%; transform: translate(-50%, -50%);
+  margin: 1.4rem auto 0;
   display: flex; align-items: center; justify-content: center; gap: .38rem;
   min-height: 52px; width: min(8.5rem, 85%); background: var(--ink); color: #fff;
   font-weight: 600; font-size: 1.18rem; border-radius: 3rem;
 }
 .sample-screen [data-request]:hover { background: var(--teal) }
 .sample-screen .direct-film { display: none }
-.app-recording figcaption { margin-top: 1.45rem }
+.app-recording figcaption { margin-top: .85rem }
 .app-recording a { color: var(--teal); display: flex; gap: .5rem; align-items: center; min-height: 44px }
 .app-recording a:hover { text-decoration: underline }
-.idea .eyebrow { font-size: clamp(1rem, 1.24vw, 1.3rem) }
-.idea h3 { font-size: clamp(1.97rem, 3.2vw, 3.45rem); margin-top: .84rem; letter-spacing: -.038em; line-height: 1.06 }
-.phone {
-  background: linear-gradient(115deg, #011217ce, #09294590), url(media/img/written-down.webp) left 20% / 205%;
-  color: #fff; padding: clamp(.9rem, 1.8vw, 1.9rem); border-radius: 1.4rem; text-align: center;
-  margin: 1.5rem 0 1rem; font-weight: 540;
-}
-.clock { font-size: clamp(2.4rem, 4.2vw, 4.3rem); letter-spacing: -.048em; line-height: 1; margin: .2rem 0 1.45rem }
-.preview {
-  padding: .85rem; border-radius: 1.2rem; display: flex; align-items: center; gap: .8rem; text-align: left;
-  color: var(--ink); font-size: clamp(1rem, 1.25vw, 1.22rem); line-height: 1.2; font-weight: 440; background: #fffffff2;
-}
-/* Reserve exactly enough space for the longer choice at any font size. */
-.preview p { display: grid; flex: 1 }
-.preview [data-sample], .preview p::after { grid-area: 2 / 1 }
-.preview p::after { content: attr(data-note); visibility: hidden }
-.preview strong { display: block; margin-bottom: .15rem; font-weight: 660 }
-.initial { width: 2.9rem; aspect-ratio: 1; flex: none; background: #c1e6e0; color: #093e43; display: grid; place-items: center; border-radius: 50% }
-.initial::after { content: "D" }
-.idea .fine { margin-top: 1rem; max-width: 39ch }
 
 .designs { background: #fff }
 .label { text-align: center; padding-bottom: clamp(1.5rem, 3vw, 3rem) }
@@ -217,9 +204,8 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
 .missing a { color: var(--teal); font-size: 1.2rem; display: inline-flex; gap: .6rem; align-items: center; text-decoration: underline }
 
 @media (max-width: 60em) {
-  .moment, .film-pair, .future { gap: 4vw }
+  .moment, .film-pair, .connection { gap: 4vw }
   .conversation { aspect-ratio: 4/5 }
-  .idea .switch button { padding-inline: .8rem }
   .feature { min-height: clamp(32rem, calc(100svh - var(--nav)), 46rem) }
   .opening h1 + p { max-width: 39vw }
   .opening-shot { left: 33% }
@@ -248,17 +234,12 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
   .actions { justify-content: center; max-width: none; gap: .44rem 1.05rem; margin-top: 1.42rem }
   .solid { padding: .82rem 1rem }
   .actions a { gap: .34rem }
-  .moment, .future, .film-pair, .routine:nth-child(odd) .film-pair, .missing { grid-template-columns: minmax(0, 1fr); gap: 2rem }
-  .future, .difference { padding-block: 3.4rem }
+  .moment, .connection, .film-pair, .routine:nth-child(odd) .film-pair, .missing { grid-template-columns: minmax(0, 1fr); gap: 2rem }
+  .connection, .difference { padding-block: 3.4rem }
   .heading { gap: 1.3rem; margin-bottom: 1.4rem }
-  .future h2, .copy h2 { max-width: 18ch; margin-block: .5rem 1rem }
+  .connection h2, .copy h2 { max-width: 18ch; margin-block: .5rem 1rem }
   .conversation { aspect-ratio: 6/5; border-radius: 1.25rem }
   .messages p { font-size: clamp(1.02rem, 4.4vw, 1.36rem) }
-  .idea .fine { margin-top: 1rem }
-  .phone { padding: 1rem .72rem .72rem; margin-top: 1.35rem }
-  .preview { gap: .55rem; padding: .75rem .67rem }
-  .initial { width: 2.25rem }
-  .clock { margin-bottom: 1rem }
   .label { text-align: left; padding-top: 3.4rem }
   .copy h2 + p { max-width: 31ch }
   .film-pair { gap: .9rem; padding-block: 2.8rem }
@@ -274,7 +255,6 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
   .actions a { font-size: .96rem }
   .solid span { display: none }
   .switch button { padding-inline: .85rem }
-  .idea .switch button { padding-inline: .7rem }
 }
 /* When text grows, keep all six chapters visible and leave room for each choice. */
 @container chapters (max-width: 19.5em) {
@@ -284,8 +264,6 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
 @container choices (max-width: 17em) {
   .switch { flex-direction: column; align-items: stretch; width: 100%; border-radius: 1.25rem }
   .switch button { border-radius: 1rem; padding-inline: .5rem }
-  .phone, .preview { padding: .5rem }
-  .initial { display: none }
   .messages { margin: .5rem }
   .messages p { padding: .65em }
   .conversation { aspect-ratio: auto; padding-top: 4rem }
@@ -298,7 +276,12 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
   .opening-shot { min-height: calc(32svh + 32px) }
 }
 @media (max-height: 34em) and (orientation: landscape) {
-  .sample-screen { width: min(100%, 13rem, max(9rem, (100svh - var(--nav)) * .55)) }
+  .sample-screen {
+    display: grid; gap: 1.4rem; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    align-items: center; width: min(100%, max(208px, (100svh - var(--nav) - 8px) * .92))
+  }
+  .sample-screen [data-request] { margin: 0; width: 100%; min-height: 48px; font-size: 1.06rem }
+  .sample-screen [data-request] svg { display: none }
   .feature { min-height: max(15.5rem, 100svh - var(--nav)); align-items: center }
   .opening { padding: 1rem 0; width: var(--rail); text-align: left }
   .opening h1 { font-size: 5.38vw; margin: .45rem 0 .7rem }
@@ -332,5 +315,5 @@ summary { width: fit-content; padding-block: .8rem; font-size: 1.12rem; font-wei
   .opening { padding: 1rem 0 }
   .opening-shot { display: none }
   .versions [hidden] { display: grid !important }
-  .moment, .routine, .future { break-inside: avoid }
+  .moment, .routine, .connection { break-inside: avoid }
 }

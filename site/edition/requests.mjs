@@ -21,7 +21,7 @@ export function forFamily(section) {
     <p>In Olo Heart, tap <strong>Call or ask for help</strong>, then <strong>Ask family or a friend</strong>.</p>
     <p>Check the name and text. You decide whether to send. The draft leaves out readings and photos. Check Messages for delivery.</p>
     <p>Need help now? Call directly. In a US emergency, call 911. Don’t wait for a reply.</p>
-    <p><a href="/companion/#family">How families use Olo</a></p>
+    <p><a href="/devices#family">Set up family alerts</a></p>
   </div>`).replace("<details open>", "<details>")
     .replace("These are examples. This page can’t send messages.", "Example only. Nothing is sent.");
 }

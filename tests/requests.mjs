@@ -47,6 +47,10 @@ for (const [engine, host, device, js] of cases) {
     const clip = page.locator(".app-recording video");
     assert.equal(await clip.evaluate(v => v.paused && !v.autoplay), true);
     if (!js) assert.equal(await clip.evaluate(v => v.controls), true);
+    assert.equal(await page.locator("#family .connect").getAttribute("href"), "https://app.olomedical.com/family/");
+    const texts = "#family details:has(a[href='/for/patients/#family'])";
+    await press(texts + " > summary");
+    assert.match(await page.locator(texts).innerText(), /Messages/);
     await press('#family a[href="/for/patients/#family"]');
     await page.waitForURL(origin + "/for/patients/#family");
     const active = page.locator('#family .family-example:not([aria-hidden="true"])');

@@ -1,5 +1,5 @@
 // TEST cold signed-out visits. Only the browser is throttled.
-// Check the public site, the label on the proposed family view and actual media.
+// Check the public site, the two consent steps and actual media.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -74,7 +74,7 @@ async function visit([engine, profile, origin, mbps]) {
     });
     await page.goto(origin + "/devices", { waitUntil: "commit" });
     await page.waitForFunction(() => window.oloTest.controls && window.oloTest.openingFrame);
-    assert.ok(!paths.some(p => /\.(mp3|mp4|glb)$|model-viewer/.test(p) && !p.endsWith("/morning.mp4")), "Media on initial view");
+    assert.ok(!paths.some(p => /\.(mp3|mp4|glb)$|model-viewer/.test(p) && !p.endsWith("/check-on-dad.mp4")), "Media on initial view");
     await page.locator("[data-watch]").tap();
     await page.waitForFunction(() => document.querySelector("dialog video").currentTime >= .25);
     const cc = page.locator("[data-cc]");
@@ -91,10 +91,18 @@ async function visit([engine, profile, origin, mbps]) {
     await page.locator("dialog [autofocus]").tap();
     await page.waitForFunction(() => document.querySelector("dialog video").paused);
     await page.locator('.chapters [href="#family"]').tap();
-    assert.match(await page.locator(".idea").innerText(), /Concept only/);
-    await page.locator(".idea summary").tap();
-    await page.locator("[data-share=note]").tap();
-    assert.match(await page.locator("[data-sample]").textContent(), /join my call/);
+    const family = page.locator("#family");
+    assert.match(await family.innerText(), /His readings stay private/);
+    assert.equal(await family.locator(".connect").getAttribute("href"), "https://app.olomedical.com/family/");
+    const guide = family.locator("details").first();
+    assert.equal(await guide.evaluate(el => el.open), false);
+    await guide.locator("summary").tap();
+    const steps = await guide.innerText();
+    for (const step of ["Family and visits", "Allow family alerts", "Accept alerts", "Either can stop"]) {
+      assert.ok(steps.includes(step), step);
+    }
+    assert.ok(steps.indexOf("Allow family alerts") < steps.indexOf("Accept alerts"));
+    assert.ok(!paths.some(p => p.endsWith("/family-setup.mp4")), "no automatic setup recording");
     await page.locator('.chapters [href="#scale"]').tap();
     await page.waitForFunction(() => document.querySelector("#scale video").ended, null, { timeout: 25000 });
     const trace = await page.evaluate(() => window.oloTest);

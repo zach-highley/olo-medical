@@ -19,15 +19,15 @@ def reading(g, value, detail, t, delay):
     g.text(value, x, y+17*(1-a), size, MILK, 480, True, align, a)
     g.text(detail, x, y+(82 if g.tall else 67), 57 if g.tall else 48,
            MINT, 610, False, align, a)
-    g.seal()
+    g.tag("Device concept")
     return finish(g)
 
 
 def weighing(w, h, t):
     # The first and second footfalls are about 0.58 s and 1.30 s into this shot.
-    base = frame(7555158, .89+t*1.06)
+    base = frame(7555158, .89+t*1.02)
     view = grade(fill(base, w, h, .405 if h > w else .46, .56, 1 if h > w else 1.04), "home")
-    return reading(Draw(view), "+3.5 lb", "since yesterday", t, 1.17)
+    return reading(Draw(view), "163.5 lb", "Morning weight", t, 1.17)
 
 
 def gradient(canvas, box, radius, stops):

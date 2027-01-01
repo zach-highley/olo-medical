@@ -16,7 +16,7 @@ export const poster = images.opening + cut;
 export const watch = `href="${film}" data-watch data-portrait="${portraitFilm}"`;
 
 export function cinemaDialog(transcript) {
-  return `  <dialog aria-label="Coffee’s on me, a fictional story" class="cinema">
+  return `  <dialog aria-label="Coffee at eight, a fictional story" class="cinema">
     <div class="cinema-bar">
       <a href="${transcript}" data-read>Read story</a>
       <button type="button" data-cc aria-pressed="false" aria-label="English captions" hidden><span aria-hidden="true">CC</span></button>

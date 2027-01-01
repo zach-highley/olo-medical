@@ -1,6 +1,5 @@
 """Footage, framing and grade. Works on moving sources only, without source audio."""
 import json
-import math
 from functools import lru_cache
 from pathlib import Path
 import cv2 as cv
@@ -14,19 +13,13 @@ def ramp(x, a=0, b=1):
     z = min(1, max(0, (x-a)/(b-a)))
     return z*z*(3-2*z)
 
-def between(a,b,f):
-    return a+(b-a)*f
-
-def rectangle(w,h):
-    return np.float32([[0,0],[w,0],[w,h],[0,h]])
-
 def scale(src, width, height):
     mode = cv.INTER_AREA if width < src.shape[1] else cv.INTER_CUBIC
     return cv.resize(src, (width,height), interpolation=mode)
 
 class Media:
     def __init__(self, name):
-        path = f'scratch/{name}.mkv' if name in ('call', 'checkin', 'testAPlan', 'testCFamily') else f'source/{name}.mp4'
+        path = f'scratch/{name}.mkv' if name in ('pair', 'newcall') else f'source/{name}.mp4'
         self.reader = cv.VideoCapture(path, cv.CAP_FFMPEG, [cv.CAP_PROP_N_THREADS, 3])
         if not self.reader.isOpened():
             raise FileNotFoundError(path)
@@ -109,9 +102,8 @@ def inplace(clip,t,app,camera=None):
     roi=src[top:top+h+30,left:left+w+30]
     h,w=roi.shape[:2]
     matrix[:2]-=np.float64([[left],[top]])*matrix[2]
-    screen=app if isinstance(app,np.ndarray) else frame('app',app)
     # Low pass at the plate's effective focus and sensor resolution.
-    scaled=scale(screen,603,1311)
+    scaled=scale(app,603,1311)
     shot=cv.warpPerspective(scaled,matrix@np.diag([2,2,1]),(w,h),borderMode=cv.BORDER_REPLICATE)
     shot=cv.GaussianBlur(shot, (5,5), .80)
     delta=matte(roi)

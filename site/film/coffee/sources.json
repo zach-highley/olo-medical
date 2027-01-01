@@ -15,20 +15,10 @@
       "url": "https://coverr.co/videos/an-old-man-looking-out-of-the-window-czawtxw8ov",
       "sha256": "6961750934fe25819066cc683ee1f2c6383041a80777feb8d7070716b0dde262"
     },
-    "out": {
-      "author": "Coverr",
-      "url": "https://coverr.co/videos/an-old-man-leaving-his-apartment-1sysg5mtjd",
-      "sha256": "7c27d1e86f4d4806e258c29623399e058ecab05b7000e13bb836b3c3d50e2242"
-    },
     "notes": {
       "author": "Coverr",
       "url": "https://coverr.co/videos/old-man-writing-in-a-notebook-jujkfmmbxj",
       "sha256": "266dea9abe2f8f6c5d83561220daa0ee7cb505cbe6ea4efe1701ee54e777dd79"
-    },
-    "grind": {
-      "author": "Coverr",
-      "url": "https://coverr.co/videos/coffee-grinding-process-xtltnwkvvw",
-      "sha256": "6045c29e937e37cfef9cc93cee96fd4829f756b59677ffd80e8be3f74f78bb02"
     },
     "respond": {
       "author": "Coverr",
@@ -39,11 +29,6 @@
       "author": "Coverr",
       "url": "https://coverr.co/videos/a-woman-smiling-while-using-her-smartphone-5kfvzwrrni",
       "sha256": "fa3909480fe3dc9520bd508792fd84d7ccfca5f6df4010282003460d73fba298"
-    },
-    "6620395": {
-      "author": "KoolShooters",
-      "sha256": "6bc427c118af91e03a5d26df631f186346ff7dabeac7bf9f696cf6be5894afd6",
-      "url": "https://www.pexels.com/video/video-of-a-person-using-a-smartphone-6620395/"
     },
     "6620404": {
       "author": "KoolShooters",
@@ -92,10 +77,13 @@
     }
   },
   "app_captures": {
-    "testAPlan": "3826be8131d752c3aabedf4ce74a4578f6097da5da5d1ed1bc0425a164cb1434",
-    "checkin": "81f61172777aa8fb3d0f9d5260861f81928695591324d865cca3552be6354a85",
-    "call": "e61b3c8429e466a62f68fdce1121a306b8e177e867435cf4ff667bad10c0dfeb",
-    "testCFamily": "0d6aa4d410b6b9863fbb429ea15ffedd7c2ddfbecd0ae4006e4e156bd742e061"
+    "raw/filmcalla.mov": "65e196cab5337dfc7ea66357ac527a45bb934829105d13e3eb255030ed4044e7",
+    "raw/pair.mp4": "0ff7889df4eaf8a390979aae86750f0f12a849260a98aa5b4f87100436604e3c",
+    "screens/test.png": "426c2af09ece1756e5413e2986010dd5e8a4d1c77ca8ee24af2d6e8d8e315329",
+    "screens/accept.png": "2d79018230077acf76169fa4fb5f9690ffe33abbc72ca3ca369855d37051f3e6",
+    "screens/linked.png": "3abe9bd247652bf93fad55e14eb7cdd42e013644e1bd3df75c6e679ebb958a1b",
+    "screens/alert.png": "f0513f4f93414d93b09261741efd5242dce33e9cfbfc3a385acf666ea1cff564",
+    "screens/icon.png": "447eb49cb562965080c67f8c5d813db471b0b622f2e0daea27c05faef627c9a2"
   },
-  "mixed_audio": "8f2f7a953e15f6fbed14a6e0059004f49b5afb1f6590dd99ab8dd321dddda188"
+  "mixed_audio": "fbf27e71b67f74c0d6ff17acf83e0f8541ba0377f5508968508b9c03cc472733"
 }

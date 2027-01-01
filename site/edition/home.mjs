@@ -46,12 +46,13 @@ const start = `<section class="opening" aria-labelledby="headline">
 </section>`;
 
 const story = `<section id="example" class="patient-film">
-  <img loading="lazy" src="${poster}" alt="Mia laughs on the phone. Her dad smiles at the window." width="1122" height="1402">
+  <img loading="lazy" src="${poster}" alt="Mia in San Francisco and her dad in North Carolina on a phone call." width="1122" height="1402">
   <div class="story-words">
     <p class="label">Dad’s in North Carolina.<br>Mia’s in San Francisco.</p>
-    <h2>5:15 am.<br>Coffee?</h2>
+    <h2>Coffee<br>at eight.</h2>
     <a class="solid" data-story ${watch}>${play} Watch their story <span>1:00</span></a>
-    <p class="honest">Fictional story · Family alerts are a concept</p>
+    <p class="honest">Fictional story · Olo Heart in private testing</p>
+    <a class="family-link" href="/devices#family">How family alerts work ${arrow}</a>
   </div>
   ${cinemaDialog("/devices#transcript")}
 </section>`;

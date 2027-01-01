@@ -1,14 +1,14 @@
 # Olo Medical
 
-[Watch Dad’s story](https://olomedical.com/devices) · [What can his daughter see?](https://olomedical.com/devices#family) · [Hear the scale](https://olomedical.com/devices#scale) · [Read a wristband screen](https://olomedical.com/wristband/)
+[Watch their story](https://olomedical.com/devices) · [How to connect](https://olomedical.com/devices#family) · [Open Olo Family](https://app.olomedical.com/family/) · [Read a wristband screen](https://olomedical.com/wristband/)
 
-Mia gets up at 5:15 am in San Francisco to have coffee by phone with her dad in North Carolina. Four days after he comes home from bypass surgery, she gets a ping. On the call, something’s missing. She can’t hear his coffee grinder.
+Mia and her dad have coffee by phone. It’s eight in North Carolina and five in San Francisco. Four days after Dad gets home from bypass surgery, Mia wakes up to a ping.
 
-Watch [Coffee’s on me](https://olomedical.com/#example) in [portrait](site/public/devices/media/film/coffee-phone.mp4) or [landscape](site/public/devices/media/film/coffee.mp4). [Read the story](https://olomedical.com/devices#transcript) or see the [uncut request screen](site/public/devices/media/film/his-request.mp4).
+**Coffee at eight** runs one minute. [Watch in portrait](site/public/devices/media/film/coffee-phone.mp4) or [landscape](site/public/devices/media/film/coffee.mp4), [read along](https://olomedical.com/devices#transcript) or [see just the setup](site/public/devices/media/film/family-setup.mp4).
 
-The one-minute story uses licensed footage, synthetic voices and Olo Heart in the iPhone Simulator with sample data. **Family alerts, the scale and the custom wristband are future concepts.** Olo Heart is in private testing. Dad can review a text in Messages and choose whether to send it.
+**Family alerts are in private testing.** Dad chooses one person, and they both agree. A helper can see why to check in. Dad’s readings stay private. Either person can stop. Alerts can be late or missed. A person makes each call.
 
-The four custom devices are design studies. The illustrations show intended use. No call, monitoring, diagnosis or treatment service is available here. The wristband guide covers a separate device.
+This fictional story combines licensed footage, synthetic voices, Olo Heart in the iPhone Simulator and Olo Family in a browser. The screens use TEST accounts and sample data. The calls and notification are staged. The four custom devices are design studies. The wristband guide covers a separate device.
 
 ## Explore
 
@@ -16,7 +16,7 @@ The four custom devices are design studies. The illustrations show intended use.
 - [Practice a call with Thomas](https://olomedical.com/heart/#call) or [read one of Dad’s texts](https://olomedical.com/for/patients/#family).
 - Turn a device in the [gallery](https://olomedical.com/devices/notes). If your browser cannot show 3D, you can still see the device and play the film. [See the comparison and browser checks](reports/gallery/).
 - On the wristband page, tap a number for an explanation. Print the page to keep all three explanations.
-- See [the new film checks](reports/mornings/) for timing, captions, phone layouts and recovery after a stall.
+- The [previous edition](reports/mornings/) includes timing, caption, phone layout and stall recovery checks.
 - See [the previous morning call](https://github.com/zach-highley/olo-medical/tree/685f890b6ffed5871640418ec2e6d8e47a840c0e/reports/conversation/), including playback and caption checks.
 - The [earlier check-in](reports/check-in/) and [first edit](reports/coffee/) are archived.
 - Find the [current edit and credits](site/film/coffee/) and the [earlier illustrated film and production checks](reports/five-fifteen).

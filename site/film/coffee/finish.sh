@@ -11,7 +11,7 @@ for pair in wide:coffee phone:coffee-phone; do
     -maxrate 1580k -bufsize 1950k -x264-params aq-mode=3:aq-strength=0.7 \
     -color_primaries bt709 -colorspace bt709 -color_trc bt709 \
     -c:a aac -ac 2 -ar 48000 -b:a 144k -movflags +faststart \
-    -metadata title="Coffee’s on me · Olo Heart" \
-    -metadata comment="Fictional story. App scenes are Olo Heart with sample data. Wristband, scale and automatic family alerts are future concepts." \
+    -metadata title="Coffee at eight · Olo Heart" \
+    -metadata comment="Fictional story. Olo Heart TEST and sample screens. Device concepts. Calls are made by people. Synthetic voices." \
     -t 60 "$target"
 done

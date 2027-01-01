@@ -2,7 +2,7 @@
 import math
 import cv2 as cv
 import numpy as np
-from rushes import FPS, frame, fill, scale, rectangle
+from rushes import frame, scale
 
 
 
@@ -33,11 +33,11 @@ def rounded(w,h,r):
             pts.append([xx+r*math.cos(math.radians(a)),yy+r*math.sin(math.radians(a))])
     return np.float32(pts)
 
-def detailed(w,h,t,seconds,ratio,cy,roll,tilt,cx=201,light=1,take="app"):
+def detailed(w,h,t,source,ratio,cy,roll,tilt,cx=201,light=1):
     """Keep the app readably large. Only the camera moves between native events."""
     m=project(w,h,ratio,cx,cy,roll,tilt)
     detailed.matrix=m
-    source=seconds if isinstance(seconds,np.ndarray) else frame(take,seconds)
+    assert source.shape==(2622,1206,3)
     def shape(edge,dx=0,dy=0):
         outline=rounded(402+edge*2,874+edge*2,54+edge)-edge
         points=cv.perspectiveTransform(np.array([outline]),m)[0]

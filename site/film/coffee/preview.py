@@ -1,27 +1,28 @@
-"""A single 4.8-second shot for the public Devices page. Requires the cleared sample take."""
+"""Mia taps Call Dad. Tom picks up. A 4.8-second teaser for the Devices page."""
 from pathlib import Path
 import subprocess
 
 import cv2 as cv
 import numpy as np
 
-from rushes import FPS, corners, frame, grade, inplace, ramp
+from rushes import FPS, corners, grade, inplace, ramp
+from sharing import screen
+from locations import live
 
 PHONE = 6620404
-PLATE_IN = 230
-PLAN_IN = 8
-TAP = 65
+PLATE_IN = 47
+TAP = 59
 LENGTH = 120
 SIZE = (1280, 1000)
 SCREEN = np.float32([[-8, 54], [1214, 54], [1214, 2588], [-8, 2588]])
 
 
 def focus():
-    # Follow the button at (201, 275) pt, leaving some of the handheld movement.
+    # Follow the button at (201, 412) pt, leaving some of the handheld movement.
     centers = []
     for q in corners(PHONE):
         matrix = cv.getPerspectiveTransform(SCREEN, q)
-        centers.append(cv.perspectiveTransform(np.float32([[[603, 825]]]), matrix)[0, 0])
+        centers.append(cv.perspectiveTransform(np.float32([[[603, 1236]]]), matrix)[0, 0])
     return np.stack(centers)
 
 
@@ -30,9 +31,9 @@ def camera(points, i):
     x, y = np.mean(points[k-8:k+9], axis=0)
     movement = ramp(i, 4, TAP - 2)
     lift = ramp(i, TAP + 4, LENGTH - 1)
-    zoom = 1.26 + .79 * movement - .18 * lift
+    zoom = 1.45 + .59 * movement - .10 * lift
     angle = 3 + 19 * movement - 2 * lift
-    center = np.array([740 - 15 * movement, 406 + 29 * movement - 26 * lift])
+    center = np.array([749 - 15 * movement, 563 + 63 * movement - 24 * lift])
     affine = cv.getRotationMatrix2D((float(x), float(y)), angle, zoom)
     affine[:, 2] += center - (x, y)
     bounds = np.float64([[[0, 0], [1280, 0], [1280, 1000], [0, 1000]]])
@@ -42,15 +43,15 @@ def camera(points, i):
 
 
 def picture(points, i):
-    # Plate frame 295 and sample frame 73 coincide. No skipped app screens.
+    if i >= 72:
+        return live("pickup",3.28+(i-72)/FPS*1.21,*SIZE,"east",.452,.473,1.12)
     filmed = (PLATE_IN + i) / FPS
-    screen = frame("testAPlan", (PLAN_IN + i) / FPS)
-    shot = inplace(PHONE, filmed, screen, camera(points, i))
+    shot = inplace(PHONE, filmed, screen("alert"), camera(points, i))
     return grade(shot, "glass")
 
 
 def main():
-    path = Path("out/morning.mp4")
+    path = Path("out/check-on-dad.mp4")
     path.parent.mkdir(parents=True, exist_ok=True)
     points = focus()
     cmd = [
@@ -59,11 +60,14 @@ def main():
         "-vf", "scale=out_color_matrix=bt709:flags=lanczos,format=yuv420p",
         "-colorspace", "bt709", "-color_trc", "bt709", "-color_primaries", "bt709",
         "-c:v", "libx264", "-threads", "4", "-preset", "slow", "-g", "50",
-        "-crf", "25", "-map_metadata", "-1", "-an", "-movflags", "+faststart", str(path),
+        "-crf", "26", "-map_metadata", "-1", "-an", "-movflags", "+faststart", str(path),
     ]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as ffmpeg:
         for i in range(LENGTH):
-            ffmpeg.stdin.write(picture(points, i).tobytes())
+            shot = picture(points, i)
+            if i == 42:
+                assert cv.imwrite('out/check-on-dad.webp',shot,[cv.IMWRITE_WEBP_QUALITY,80])
+            ffmpeg.stdin.write(shot.tobytes())
     if ffmpeg.returncode:
         raise RuntimeError("Preview encoding failed")
     print(path, LENGTH, "frames", path.stat().st_size, "bytes")

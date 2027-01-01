@@ -1,8 +1,7 @@
 """Camera plates and editorial overlays. Positions for the two cuts are independent."""
 import skia
 import cv2 as cv
-import numpy as np
-from rushes import frame, scale, ramp
+from rushes import ramp
 from lettering import Titles, color, fontface
 
 MILK='FFF9EE'
@@ -13,12 +12,6 @@ PEACH='FFB794'
 
 def bgr(h):
     return tuple(bytes.fromhex(h)[::-1])
-
-def background(w,h,t,style='morning'):
-    light=frame(8516625,t%10)
-    reduced=cv.GaussianBlur(scale(light,90,116),(23,23),8)
-    ambient=scale(reduced,w,h)
-    return cv.transform(ambient,np.float32([[.21,0,0,16],[0,.22,0,15],[0,0,.13,4]]))
 
 def pen(h,a=1,width=0):
     style=skia.Paint.kStroke_Style if width>0 else skia.Paint.kFill_Style
@@ -64,8 +57,6 @@ class Draw(Titles):
         width=font.measureText(label)+54
         self.box(x,y,x+width,y+size+32,(size+32)/2,DEEP if dark else MILK,.93)
         self.text(label,x+26,y+size+3,size,MILK if dark else DEEP,585,align=0)
-    def seal(self,future=True):
-        self.tag("Future concept" if future else "Olo Heart  ·  Sample data")
     def taps(self,x,y,t,hit,rad=24):
         # Show finger-down, contact and lift. Inner circle is always translucent.
         t-=hit
@@ -80,9 +71,6 @@ class Draw(Titles):
         if t>=0:
             z=ramp(t,0,.57)
             self.dot(x,y,r+rad*1.8*z,'FA6B47',1-z,5-z*4)
-    def tick(self,x,y,r,shade,a=1):
-        self.line(x-r,y,x-r*.29,y+r*.68,shade,a,r*.33)
-        self.line(x-r*.29,y+r*.68,x+r,y-r*.67,shade,a,r*.33)
     def heart(self,x,y,r,shade):
         p=skia.Path().moveTo(0,26)
         p.cubicTo(-9,17,-29,6,-29,-8)

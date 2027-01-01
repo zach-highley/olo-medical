@@ -282,18 +282,11 @@ const chapters = [...document.querySelectorAll(".chapters a")];
 function switches() {
   const groups = document.querySelectorAll(".switch");
   const versions = document.querySelectorAll("[data-version]");
-  const answer = document.querySelector("[data-sample]");
-  const time = answer.textContent;
-  const note = answer.parentElement.dataset.note || time;
   for (const group of groups) {
     const options = group.querySelectorAll("button");
     const select = current => {
       for (const item of options) item.setAttribute("aria-pressed", String(item === current));
-      if (current.dataset.compare) {
-        for (const panel of versions) panel.hidden = panel.dataset.version !== current.dataset.compare;
-      } else {
-        answer.textContent = current.dataset.share === "note" ? note : time;
-      }
+      for (const panel of versions) panel.hidden = panel.dataset.version !== current.dataset.compare;
     };
     select(group.querySelector('[aria-pressed="true"]'));
     for (const item of options) item.addEventListener("click", () => select(item));
@@ -426,7 +419,7 @@ function routine(section) {
 const openingShot = introPanel.querySelector("[data-intro]");
 const picker = document.querySelector(".app-recording video");
 
-// This eight-second, silent screen recording starts only on request. The
+// This 17-second, silent setup tour starts only on request. The
 // full-size file remains available with native transport controls throughout.
 function requestPlayback() {
   const screen = picker.parentElement;
@@ -452,7 +445,7 @@ function requestPlayback() {
   button.addEventListener("click", () => {
     if (!picker.paused) return picker.pause();
     const rect = screen.getBoundingClientRect();
-    if (rect.top < header.offsetHeight || rect.bottom > innerHeight) {
+    if (rect.top < header.offsetHeight + 10 || rect.bottom > innerHeight - 10) {
       screen.scrollIntoView({ block: "center", behavior: "instant" });
     }
     if (picker.ended) picker.currentTime = 0;

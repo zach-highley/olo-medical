@@ -116,12 +116,13 @@ function rehearsal([intro, exercise, repeat]) {
 }
 
 function about([hero, people, heart, privacy, images, contact]) {
-  const credit = `<p>Coffee’s on me uses licensed footage and synthetic voices to tell a fictional story. The app scenes show Olo Heart in the iPhone Simulator with sample data. We placed one recording on a filmed phone. The four devices and automatic family alerts are design ideas. Olo Heart doesn’t notify family members. Other films use AI illustrations and a synthetic Scale voice.</p>
+  const credit = `<p>Coffee at eight uses licensed footage and synthetic voices. The people play fictional roles. App scenes use the iPhone Simulator and a browser with isolated TEST accounts and sample data. The notification and phone calls are staged. The four device designs are concepts. Other films use AI illustrations and a synthetic Scale voice.</p>
       <p><a href="https://github.com/zach-highley/olo-medical/tree/main/site/film" rel="noreferrer">Film credits</a></p>`;
   return [
     edit(hero, "Between visits.", "We’re building Olo Heart to help people explain what changed after bypass surgery."),
     people, fold("Why start with the heart?", heart),
-    fold("Privacy and sharing", privacy), fold("About the images", images.replace(/<p>The scenes on this site[\s\S]*?<\/p>/, credit)), contact,
+    fold("Privacy and sharing", privacy.replace("No one is watching for a change in your readings.",
+      'No clinic receives alerts. In Olo Heart, you can choose one person for <a href="/devices#family">family alerts</a>. They can see why you need a call. Your readings stay private.')), fold("About the images", images.replace(/<p>The scenes on this site[\s\S]*?<\/p>/, credit)), contact,
   ];
 }
 
@@ -139,7 +140,8 @@ function companion([hero, family, intro, week]) {
   const words = edit(hero, "Pair your band.", "Start in Olo. Use Olo Heart for your recovery after bypass.")
     .replace('<section class="measure teach">', '<section class="measure origin"><div class="stack">')
     .replace('</section>', `</div>${photo}</section>`);
-  const text = family.replace(photo, "").replace("measure block morning-story", "measure block family-copy");
+  const text = family.replace(photo, "").replace("measure block morning-story", "measure block family-copy")
+    .replace("There are no automatic texts.", 'Texts are separate from <a href="/devices#family">family alerts</a>. Both people must agree to alerts.');
   return [
     words, fold("Sharing with family", text),
     swap(intro, '<p class="lead"', '<p class="lead">Explore a fictional week in the Olo app, separate from Olo Heart.</p>'),

@@ -1,6 +1,8 @@
 # Olo films
 
-[Coffee’s on me](coffee/) is the current family film. It runs 60 seconds and combines licensed live-action footage, synthetic voices and three recordings of Olo Heart in the iPhone Simulator with sample data. Dad gives permission for Mia to get an alert. She calls from San Francisco, then calls again the next morning. The wristband, scale and automatic alerts are future concepts. The [portrait film](../public/devices/media/film/coffee-phone.mp4) and [landscape film](../public/devices/media/film/coffee.mp4) share the same audio and captions.
+[Coffee at eight](coffee/) is the current family film. Mia gets a ping at five in San Francisco. Her dad, three hours ahead in North Carolina, has already been up for a while. She calls to check on him.
+
+The [portrait](../public/devices/media/film/coffee-phone.mp4) and [landscape](../public/devices/media/film/coffee.mp4) edits share a one-minute soundtrack and English captions. Both use licensed footage, synthetic voices, actual TEST screens and a recreated notification. The [17-second walkthrough](../public/devices/media/film/family-setup.mp4) shows Dad and Mia choosing family alerts. The custom wristband and scale are design concepts.
 
 [The morning call](morning/) is the earlier 45-second film. Its [portrait](../public/devices/media/film/their-call-phone.mp4) and [landscape](../public/devices/media/film/their-call.mp4) cuts stay at their original addresses.
 
@@ -10,7 +12,7 @@
 
 A daughter in San Francisco gets a text from her dad in North Carolina. This 51-second fictional story follows their calls before and after his heart bypass. The dialogue and family are invented. Character illustrations were made with OpenAI image generation. The daughter's voice is synthetic, generated with Sound. The screen illustrations are examples. Its transcript is available in [the English caption file](../public/devices/media/film/five-fifteen.vtt).
 
-The current [family request](https://olomedical.com/for/patients/#family) lets Dad choose a fixed message and review it in Messages. He decides whether to send it. The optional family view on the website demonstrates an idea with fictional text. There is no remote monitoring or automatic alert.
+Dad can still [review a text](https://olomedical.com/for/patients/#family) and decide whether to send it. [Family alerts](https://olomedical.com/devices#family) have a separate opt-in for both people in private testing. Only a person calls the care team.
 
 Four seven-second silent edits pair everyday footage with illustrated designs for [Band](../public/devices/media/film/band-home.mp4), [Scale](../public/devices/media/film/scale-home.mp4), [Pill Box](../public/devices/media/film/pillbox-home.mp4) and [Mirror](../public/devices/media/film/mirror-home.mp4). The custom devices are unbuilt. No patient testimonials, clinical tests or working Olo prototypes appear. The photographs and moving shots of people doing everyday things imply no illness or endorsement.
 

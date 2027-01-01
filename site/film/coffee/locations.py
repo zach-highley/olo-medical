@@ -1,118 +1,93 @@
-"""Mia on the Pacific side, Tom on the Atlantic. Both are on a voice call."""
-import cv2 as cv
+"""The two sides of a voice call. No other actor supplies a family face."""
 import numpy as np
-from rushes import frame, grade, fill, ramp
-from scene import Draw, finish, DEEP, MILK
-from lettering import Titles
-
+from rushes import grade, frame, fill, ramp
+from scene import Draw, finish, MILK, DEEP, MINT
 
 def live(name, when, w, h, style, x=.5, y=.5, z=1):
-    return grade(fill(frame(name, when), w, h, x, y, z), style)
+    return grade(fill(frame(name,when),w,h,x,y,z),style)
 
+def pair(w,h,left,right):
+    side = (w,h//2) if h>w else (w//2,h)
+    return np.concatenate([left(*side),right(*side)],axis=0 if h>w else 1)
 
-def start(w, h, t):
-    """Let Tom's eyebrows answer the invitation. He is listening here."""
-    img = live('pickup', 7.71+t, w,h, 'east', .50 if h>w else .411,.42,1 if h>w else 1.18)
-    g = Draw(img)
+def headline(img,line,extra=None,right=False,tag=False):
+    g=Draw(img)
     if g.tall:
-        g.fade(0,1465,0,732,DEEP,.92)
-        g.text('Before his bypass',540,1314,92,MILK,440,True)
+        g.fade(0,1533,0,765,DEEP,.93)
+        g.text(line,540,1271,86,MILK,465,True,maxw=973)
+        if extra:g.text(extra,540,1357,52,MINT,570,maxw=1000)
     else:
-        g.fade(0,930,885,351,DEEP,.92)
-        g.text('Before his',86,568,99,MILK,440,True,0)
-        g.text('bypass',86,671,99,MILK,440,True,0)
-    g.tag('Fictional story')
+        x,anchor=(1820,1) if right else (100,0)
+        g.fade(1920*anchor,600,759 if right else 1161,499,DEEP,.93)
+        g.fade(1920*anchor,540,968 if right else 952,540,DEEP,.48)
+        g.text(line,x,552,86,MILK,476,True,anchor,maxw=1104)
+        if extra:g.text(extra,x,637,51,MINT,564,False,anchor,maxw=1000)
+    if tag:g.tag("Fictional story")
     return finish(g)
 
-
-def both(w, h, left, right):
-    """Stack on mobile. A person or object can move inside each half."""
-    shape = (w,h//2) if h>w else (w//2,h)
-    return np.concatenate([left(*shape),right(*shape)], axis=0 if h>w else 1)
-
-
-def clocks(g, smaller=False):
-    if g.tall:
-        anchors = ((540, 598), (540, 1340))
-    else:
-        anchors = ((480, 630), (1440, 630))
-    g.box(0,0,g.W,g.H,0,DEEP,.27 if smaller else .21)
-    if g.tall:
-        g.fade(0,1460,0,971,DEEP,.70 if not smaller else .32)
-    if not smaller and not g.tall:
-        g.fade(0,811,0,212,DEEP,.80)
-    for (x,y), place, time in zip(anchors,['San Francisco','North Carolina'],['5:15 am','8:15 am']):
-        g.text(time,x,y,97 if smaller else 124,MILK,460,True)
-        g.text(place,x,y+72,54 if smaller else 57,MILK,610)
-
+def before(w,h,t):
+    # The viewer hears his first line from just behind his shoulder.
+    if t<2.64:
+        img=live("pickup",19.29+t*1.07,w,h,"east",.53 if h>w else .32,.48,1.16)
+        return headline(img,"Before his bypass","Tom  ·  North Carolina",tag=True)
+    if t<4.52:
+        return live('pickup',7.91+(t-2.64)*.96,w,h,'east',.502,.426,1.04 if h>w else 1.26)
+    img=live("smile",1.36+(t-4.52)*1.02,w,h,"west",.47 if h>w else .34,.45,1.035 if h>w else 1.30)
+    return headline(img,"Mia, his daughter","San Francisco")
 
 def morning(w,h,t):
-    sunset = lambda x,y:live(34024355,1+t*1.34,x,y,'pacific',.458,.48,1.12)
-    sunrise = lambda x,y:live(12742745,11.2+t*1.48,x,y,'morning',.322,.49,1.04)
-    g = Draw(both(w,h,sunset,sunrise))
-    clocks(g)
+    west=lambda x,y:live(34024355,2.48+1.36*t,x,y,'pacific',.47,.50,1.05)
+    east=lambda x,y:live(12742745,14.62+1.5*t,x,y,'morning',.324,.51,1.08)
+    g=Draw(pair(w,h,west,east))
+    g.fade(0,1420 if g.tall else 806,0,190,DEEP,.70)
+    g.text("Four days home",g.W/2,1002 if g.tall else 564,106 if g.tall else 122,MILK,435,True,maxw=g.W-72)
     return finish(g)
 
+def conversation(w,h,t):
+    # He has answered. Match Mia's two opening syllables, then stay on the listener.
+    if t<27.99:
+        return live("pickup",3.29+(t-26.36)*1.26,w,h,'east',.509,.445,1.025)
+    if t<28.80:
+        f=np.interp(t,[27.99,28.17,28.37,28.57,28.80],[5.63,5.84,5.99,6.18,6.44])
+        return live("respond",f,w,h,"west",.451,.45,1.07 if h>w else 1.42)
+    if t<31.48:
+        return live('pickup',9.45+(t-28.8)*.897,w,h,'east',.503,.456,1.095 if h>w else 1.38)
+    if t<32.83:
+        return live("make",8.19+(t-31.48),w,h,"cardigan",.536,.43,1.18 if h>w else 1.27)
+    if t<34.46:
+        return live("respond",7.15+(t-32.83)*.85,w,h,"west",.454,.464,1.05 if h>w else 1.55)
+    # Stay seated with him through the offer and his reply.
+    return live("make",10.35+(t-34.46)*1.17,w,h,"cardigan",.543,.433,1.10 if h>w else 1.04)
 
-def hello(w,h,t):
-    # Match two mouth openings to the stressed vowels in Tom's 'Hey, hon'.
-    f = np.interp(t, [0,.42,.60,1.05,1.39,1.56],[5.97,6.56,6.78,7.15,7.42,7.66])
-    return live('pickup',f,w,h,'east',.513,.435,1.02 if h>w else 1.25)
+def return_call(w,h,t):
+    # Tom is writing it down while the team calls.
+    return live("notes",17.88+(t-44.97)*1.19,w,h,'east',.415,.523,1.07)
 
+def tomorrow(w,h,t):
+    if t<53.14:
+        v=live('window',19.76+(t-49.95)*1.21,w,h,'east',.545 if h>w else .35,.458,1.1)
+        return headline(v,'The next morning')
+    if t<55.55:
+        # Relief only after "A lot better".
+        f=np.interp(t,[53.14,54.07,55.55],[14.2,15.12,16.54])
+        return live("respond",f,w,h,"west",.475,.484,1.04 if h>w else 1.19)
+    if t<57.57:
+        return live('pickup',14.28+(t-55.56)*.94,w,h,'east',.51,.464,1.09 if h>w else 1.28)
+    return coffee(w,h,t-57.57)
 
-def answer(w,h,t):
-    # Mia opens on 'Hey', the jaw drops further on 'Dad', closes on the final d.
-    f = np.interp(t,[0,.07,.34,.55,.70],[5.67,5.80,6.03,6.22,6.40])
-    return live('respond',f,w,h,'west',.453,.458,1.08 if h>w else 1.39)
-
-
-def quiet(w,h,t):
-    """On 'I'm okay', stay on Mia knowing something is wrong."""
-    return live('respond',7.27+t*.94,w,h,'west',.455,.501,1.24 if h>w else 1.55)
-
-
-def listens(w,h,t,first):
-    f = (9.78+t*1.07) if first else (13.91+t*1.03)
-    return live('pickup',f,w,h,'east',.522,.412,1.08 if h>w else 1.40)
-
-
-def visit(w,h,t):
-    """Start the next call on the notebook, before Tom mentions yesterday."""
-    img = live('notes',17.87+t*1.13,w,h,'east',.393 if h>w else .45,.52,1.05)
-    g = Draw(img)
-    if g.tall:
-        g.fade(0,1530,0,530,DEEP,.93)
-        g.text('The next morning',540,1317,97,MILK,450,True)
-    else:
-        g.fade(1920,900,801,450,DEEP,.94)
-        g.text('The next',1829,525,103,MILK,450,True,1)
-        g.text('morning',1829,640,103,MILK,450,True,1)
+def coffee(w,h,t):
+    west=lambda x,y:live(852348,1.15+t*1.48,x,y,'morning',.38,.5,1.06)
+    east=lambda x,y:live(7301093,4.76+t*1.58,x,y,'morning',.50,.51,1.42 if h>w else 1.15)
+    g=Draw(pair(w,h,west,east))
+    g.box(0,0,g.W,g.H,0,DEEP,.45)
+    for idx,(city,hour) in enumerate([("San Francisco","5 am"),("North Carolina","8 am")]):
+        x,y=((540,556+idx*803) if g.tall else (480+960*idx,571))
+        g.text(hour,x,y,115,MILK,455,True)
+        g.text(city,x,y+72,55,MILK,577)
+    g.c.save()
+    g.c.scale(1/g.scale,1/g.scale)
+    g.mark(.5 if g.tall else .185,168,1)
+    g.c.restore()
+    fade=ramp(t,2.17,2.44)
+    if fade>0:g.box(0,0,g.W,g.H,0,DEEP,fade)
     return finish(g)
-
-
-def reunion(w,h,t):
-    # Her laugh begins with the grinder's spin down. Both faces appear at once.
-    mia = lambda x,y: live('respond',np.interp(t,[0,.21,.55,1.2],[16.80,17.24,17.86,19.17]),
-                          x,y,'west',.444,.454,1.46 if h>w else 1.19)
-    tom = lambda x,y: live('window',20.68+t*1.17,x,y,'east',.549,.391,1.30 if h>w else 1.07)
-    return both(w,h,mia,tom)
-
-
-def pour(w,h,t):
-    # Two different kitchens and two cups, both moving underneath the titles.
-    west = lambda x,y: live(852348, 1.22+t*1.32,x,y,'pacific',.384,.49,1.03)
-    east = lambda x,y: live(7301093, 4.44+t*1.62,x,y,'morning',.522,.55,1.62 if h>w else 1.17)
-    base = both(w,h,west,east)
-    if t < 1.86:
-        g = Draw(base)
-        g.fade(0,1490 if g.tall else 916,0,68,DEEP,.56)
-        clocks(g,True)
-        return finish(g)
-    u = ramp(t,1.86,2.20)
-    screen = np.full_like(base, (43,36,7))
-    g = Titles(cv.addWeighted(base,1-.88*u,screen,.88*u,0))
-    z = min(1,max(0,(t-1.86)/1.90))
-    g.end(z)
-    g.word('Future concepts  ·  Devices and family alerts',.5,.721 if h>w else .81,
-           37 if h>w else 34,ramp(t,1.88,2.26),False,530,'e2eeea')
-    return g.composite()

@@ -64,7 +64,7 @@ async function film(page, interact) {
   assert.ok(await page.evaluate(() => window.pausedOnRead));
   await page.waitForFunction(() => !document.querySelector("dialog").open &&
     document.querySelector(".cinema video").paused && document.querySelector("#transcript").open);
-  assert.match(await page.locator("#transcript").innerText(), /Coffee’s on me/);
+  assert.match(await page.locator("#transcript").innerText(), /Coffee at eight/);
 }
 
 async function compare(page, interact) {
@@ -88,18 +88,23 @@ async function compare(page, interact) {
   await page.waitForFunction(() => document.querySelector(".app-recording video").paused &&
     document.querySelector("[data-request]").textContent.trim() === "Play", undefined, { timeout: 1000 });
   assert.equal(await control.getAttribute("aria-label"), "Play app recording");
-  assert.equal(await page.locator(".phone").isVisible(), false);
-  await interact(".idea summary");
-  assert.match(await page.locator(".phone").innerText(), /San Francisco/);
-  const text = page.locator("[data-sample]");
-  const height = await page.locator(".preview").evaluate(e => e.offsetHeight);
-  for (const [key, expected] of [["note", /join my call with the nurse/], ["time", /8:15 am/]]) {
-    await interact("[data-share=" + key + "]");
-    assert.match(await text.textContent(), expected);
-    assert.equal(await page.locator(".preview").evaluate(e => e.offsetHeight), height);
-    assert.equal(await page.locator("[data-share=" + key + "]").getAttribute("aria-pressed"), "true");
+  assert.ok(await clip.evaluate(v => Math.abs(v.duration - 17) < .05));
+  assert.ok(await control.evaluate(b => {
+    const button = b.getBoundingClientRect();
+    const screen = b.parentElement.querySelector("video").getBoundingClientRect();
+    return button.top >= screen.bottom || button.left >= screen.right;
+  }));
+  assert.equal(await page.locator("#family .connect").getAttribute("href"), "https://app.olomedical.com/family/");
+  for (const [i, words] of [[1, /Accept alerts/], [2, /Messages/]]) {
+    const item = "#family details:nth-of-type(" + i + ")";
+    assert.equal(await page.locator(item).evaluate(d => d.open), false);
+    await interact(item + " summary");
+    assert.equal(await page.locator(item).evaluate(d => d.open), true);
+    assert.match(await page.locator(item).innerText(), words);
+    await interact(item + " summary");
+    assert.equal(await page.locator(item).evaluate(d => d.open), false);
   }
-  assert.match(await page.locator("#family").innerText(), /No remote monitoring/);
+  assert.match(await page.locator("#family").innerText(), /His readings stay private/);
 }
 
 async function routines(page, interact) {
@@ -184,7 +189,7 @@ async function run(engine, profile) {
         }, { once: true });
       }
     });
-    assert.equal(requests.some(p => p.endsWith(".mp4") && !p.endsWith("/morning.mp4")), false,
+    assert.equal(requests.some(p => p.endsWith(".mp4") && !p.endsWith("/check-on-dad.mp4")), false,
       "only the brief muted introduction may play without a gesture");
     const interact = async selector => {
       const node = page.locator(selector);
