@@ -98,7 +98,9 @@ async function visit([engine, profile, origin, mbps]) {
     assert.equal(await guide.evaluate(el => el.open), false);
     await guide.locator("summary").tap();
     const steps = await guide.innerText();
-    for (const step of ["Family and visits", "Allow family alerts", "Accept alerts", "Either can stop"]) {
+    assert.doesNotMatch(steps, /Family and visits/);
+    for (const step of ["Olo Family on the web", "Share my alerts", "Allow family alerts", "Accept alerts",
+      "Either can stop", "My record", "Save check-in"]) {
       assert.ok(steps.includes(step), step);
     }
     assert.ok(steps.indexOf("Allow family alerts") < steps.indexOf("Accept alerts"));

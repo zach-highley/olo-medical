@@ -12,6 +12,8 @@ Before his bypass surgery, Tom checks that their coffee date is still on. Eight 
 
 **Family alerts are in private testing.** One helper. Both people agree. They can stop at any time. The helper can see the reason without seeing the reading. Alerts can arrive late or be missed. A person makes each call.
 
+The [setup instructions](https://olomedical.com/devices#family) use **Olo Family on the web**. The film shows a test version of the iPhone app and a simulated pulse change. For the web check-in, Dad opens **My record → Olo Heart**, chooses how he feels and taps **Save check-in**. A worse answer can send a ping.
+
 The [17-second setup](../../site/public/devices/media/film/family-setup.mp4) shows the two sides. We captured Olo Heart in iPhone Simulator and Olo Family in a browser with fictional TEST accounts. We used synthetic pulse data with an isolated service and tested a real Web Push to desktop Firefox with the tab closed. The film stages the phone notification and calls. The devices in the story are concepts.
 
 Tom’s recovery is fictional. His story makes no treatment recommendation or promise about outcomes. We used licensed footage, synthetic voices and a separate sample call log. Actors did not speak this script. Mouth timing is approximate.

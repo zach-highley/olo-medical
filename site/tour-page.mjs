@@ -127,21 +127,22 @@ const familyStory = `<section id="family" class="distance" aria-labelledby="near
     <div>
       <p class="eyebrow">Family alerts · Private testing</p>
       <h2 id="near">A reason to call.</h2>
-      <p>With Dad’s permission, Mia can get a ping if he feels worse at check-in or Olo Heart flags a change in weight or pulse.</p>
+      <p>If Dad checks in feeling worse, Mia can get a ping. They both have to say yes first.</p>
       <p class="reason">She sees the reason. His readings stay private.</p>
       <a class="more connect" href="https://app.olomedical.com/family/" rel="noreferrer">Open Family alerts ${arrow}</a>
       <p class="fine limit">Alerts can be late or missed. Your care team won’t get them.</p>
       <details class="idea">
         <summary>How to connect</summary>
         <ol>
-          <li>Use separate Olo accounts. On iPhone, Mia adds Olo Family to her Home Screen in Safari and opens it there.</li>
-          <li>Mia signs in, taps <strong>Get alerts</strong>, then <strong>Allow a test alert</strong>. After the test, she reads Dad her private code.</li>
-          <li>In Olo Heart, Dad opens <strong>Settings → Family and visits → Family alerts</strong>. On the web, he taps <strong>Share my alerts</strong>.</li>
-          <li>He enters the code and taps <strong>Check code</strong>. If the email is Mia’s, he taps <strong>Allow family alerts</strong>.</li>
-          <li>Mia checks his email and taps <strong>Accept alerts</strong>. She can add a call button on her phone.</li>
+          <li>Use separate accounts. On iPhone, Mia adds Olo Family to her Home Screen in Safari and opens it there.</li>
+          <li>She signs in and taps <strong>Get alerts</strong>, then <strong>Allow a test alert</strong>. She reads Dad her private code.</li>
+          <li>Dad signs in to Olo Family on the web. He taps <strong>Share my alerts</strong>.</li>
+          <li>He enters her code and taps <strong>Check code</strong>. If he sees Mia’s email, he taps <strong>Allow family alerts</strong>.</li>
+          <li>Mia checks Dad’s email and taps <strong>Accept alerts</strong>.</li>
         </ol>
-        <p>Both see <strong>Family alerts are on</strong>. Either can stop at any time. Sharing lasts up to 90 days.</p>
-        <p>Only the signed-in helper can see the reason. Call directly if you need help. In an emergency, call your local emergency number.</p>
+        <p>Both see <strong>Family alerts are on</strong>. Either can stop. Sharing lasts up to 90 days.</p>
+        <p>Dad taps <strong>My record → Olo Heart</strong>, picks how he feels and taps <strong>Save check-in</strong>.</p>
+        <p>Call directly if you need help. In an emergency, call your local emergency number.</p>
       </details>
       <details class="idea">
         <summary>Prefer a text?</summary>
@@ -152,12 +153,12 @@ const familyStory = `<section id="family" class="distance" aria-labelledby="near
     <figure class="app-recording">
       <div class="sample-screen">
         <video width="804" height="1748" src="${setupFilm}" poster="${images.setup}"
-          controls muted playsinline preload="none" aria-label="Mia tests notifications. Dad checks her email and allows alerts. Mia accepts. Later, a pulse alert lets her call Dad."></video>
+          controls muted playsinline preload="none" aria-label="In a test version, Mia tries a notification. Dad checks her email and allows alerts. Mia accepts. She sees a simulated pulse change and taps Call Dad."></video>
         <button type="button" data-request hidden aria-label="Play app recording">
           ${icon("play")}${icon("pause")}<span>Play</span>
         </button>
       </div>
-      <figcaption class="fine">17 seconds · TEST accounts</figcaption>
+      <figcaption class="fine">17 seconds · TEST accounts<br>iPhone test version · Simulated pulse change</figcaption>
       <a href="${setupFilm}">Open full size ${arrow}</a>
     </figure>
   </div>

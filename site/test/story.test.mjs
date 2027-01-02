@@ -171,16 +171,24 @@ test("the teaser and two-person setup demo have lightweight, independent fallbac
   }
 });
 
-test("personal alerts require a separate app and a choice by each person", () => {
+test("both people agree on the web before Dad saves a check-in", () => {
   const link = 'href="https://app.olomedical.com/family/" rel="noreferrer"';
   assert.equal(html.split(link).length, 2);
   const help = html.split('id="family"')[1].split("</section>")[0];
-  for (const word of ["weight or pulse", "Get alerts", "Allow a test alert",
-    "Settings → Family and visits → Family alerts", "Check code", "Allow family alerts", "Accept alerts",
-    "private code", "90 days", "Home Screen", "TEST accounts", "Either can stop"]) {
-    assert.ok(help.includes(word), word);
+  const how = help.split("How to connect</summary>")[1].split("</details>")[0];
+  let position = -1;
+  for (const step of ["separate accounts", "Home Screen", "Get alerts", "Allow a test alert", "private code",
+    "Olo Family on the web", "Share my alerts", "Check code", "Mia’s email", "Allow family alerts",
+    "Dad’s email", "Accept alerts", "Family alerts are on", "My record → Olo Heart", "Save check-in"]) {
+    const next = how.indexOf(step, position + 1);
+    assert.ok(next > position, step);
+    position = next;
   }
-  assert.ok(help.indexOf("Allow family alerts") < help.indexOf("Accept alerts"));
+  assert.match(how, /Either can stop.*90 days/);
+  assert.match(help, /iPhone test version · Simulated pulse change/);
+  assert.match(help, /checks in feeling worse/);
+  assert.doesNotMatch(how, /Settings|Family and visits|weight or pulse/);
+  assert.match(bytes("about/index.html").toString(), /Olo Family on the web[^<]+<a href="\/devices#family">/);
   assert.doesNotMatch(help, /data-share|data-sample|[0-9]{10}|@|his-request/);
   for (const path of ["index.html", "devices.html", "about/index.html", "for/patients/index.html", "companion/index.html"]) {
     const page = bytes(path).toString();

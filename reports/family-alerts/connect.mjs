@@ -5,8 +5,9 @@ import { createRequire } from "node:module";
 const pw = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || "@playwright/test");
 const app = "https://app.olomedical.com";
 const begin = app + "/family/";
-const steps = ["Get alerts", "Allow a test alert", "Family and visits", "Share my alerts",
-               "Check code", "Allow family alerts", "Accept alerts", "Family alerts are on"];
+const steps = ["Get alerts", "Allow a test alert", "Olo Family on the web", "Share my alerts",
+               "Check code", "Allow family alerts", "Accept alerts", "Family alerts are on",
+               "My record", "Olo Heart", "Save check-in"];
 const scenarios = [
   ["chromium", "Pixel 7", "olomedical.com"],
   ["webkit", "iPhone 13", "www.olomedical.com"],
@@ -48,6 +49,7 @@ for (const [engine, profile, host] of scenarios) {
     await page.locator("#family").waitFor();
     await act(page.locator("#family summary", { hasText: "How to connect" }));
     const instructions = await page.locator("#family details[open]").innerText();
+    assert.doesNotMatch(instructions, /Family and visits/);
     let last = -1;
     for (const step of steps) {
       last = instructions.indexOf(step, last + 1);

@@ -122,7 +122,7 @@ function about([hero, people, heart, privacy, images, contact]) {
     edit(hero, "Between visits.", "We’re building Olo Heart to help people explain what changed after bypass surgery."),
     people, fold("Why start with the heart?", heart),
     fold("Privacy and sharing", privacy.replace("No one is watching for a change in your readings.",
-      'No clinic receives alerts. In Olo Heart, you can choose one person for <a href="/devices#family">family alerts</a>. They can see why you need a call. Your readings stay private.')), fold("About the images", images.replace(/<p>The scenes on this site[\s\S]*?<\/p>/, credit)), contact,
+      'No clinic receives alerts. In Olo Family on the web, you and one person you trust can turn on <a href="/devices#family">family alerts</a>. They see the reason. Your readings stay private.')), fold("About the images", images.replace(/<p>The scenes on this site[\s\S]*?<\/p>/, credit)), contact,
   ];
 }
 
