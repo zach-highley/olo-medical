@@ -23,6 +23,17 @@ On January 1, 2027 UTC, we tested the [film release](https://github.com/zach-hig
 **The public browser checks were signed out on Linux.** Phone profiles use emulation. We verified the link to [Olo Family](https://app.olomedical.com/family/) and stopped before sign-in. These checks didn’t pair production accounts, use a physical iPhone or band, test VoiceOver or involve patients.
 
 <details>
+<summary>January 2, 2027 UTC · Easier taps and a playback recheck</summary>
+
+On the [Family setup screen](family-entry.png), the link for sharing alerts grew from 25 to 54 CSS pixels tall in the 390-pixel iPhone profile. The shortest links on Privacy grew from 22 to 48. At 320 pixels wide with the root font doubled, “Welcome” now fits on one line and the text below it scales up.
+
+The [signed-out check](phone-entry.mjs) visited Family, sign-in, Privacy and About, then went back to Family. Across 24 layouts in WebKit and Chromium, every visible link, button and disclosure measured at least 48 CSS pixels tall. None extended off the side of the screen. We stopped before choosing a sign-in method. Changing the root font size only approximates larger text on a phone.
+
+We played the full film four more times on the public site. All 33 captions appeared on each play. The browsers reported 6,000 frames, zero drops and no stalls or mid-play waits. In eight fresh jumps to Scale with WebKit’s iPhone 13 profile, the first frame arrived in 250–394 ms. All 16 returns advanced from the paused position in 171–379 ms. The earlier missed jump is documented below.
+
+</details>
+
+<details>
 <summary>Picture, conversation and captions</summary>
 
 - The two 60-second edits have 1,500 frames each. Olo screens occupy 14.96 seconds, with six highlighted taps. The notification appears for another 2.28 seconds. We shortened waits and checked every frame showing the code field. All 181 showed only the expected dots or an empty field.
@@ -91,6 +102,7 @@ These commands expect the published edition above. They use empty browser contex
 report=reports/family-alerts
 python3 -B "$report/delivery.py"
 node "$report/connect.mjs"
+node "$report/phone-entry.mjs"
 node "$report/play.mjs"
 node "$report/tour.mjs"
 node "$report/retry.mjs"
